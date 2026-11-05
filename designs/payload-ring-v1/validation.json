@@ -1,0 +1,222 @@
+{
+  "parameters": {
+    "base_x": 60.0,
+    "base_y": 40.0,
+    "base_z": 12.0,
+    "ring_outer": 96.0,
+    "ring_inner": 76.0,
+    "ring_y": 10.0,
+    "ring_center_z": 80.0,
+    "start_deg": -15.0,
+    "arc_deg": 300.0,
+    "ring_section_diameter": 10.0,
+    "stem_diameter": 10.0,
+    "stem_exposed": 20.0,
+    "plug_x": 8.0,
+    "plug_y": 6.0,
+    "plug_r": 1.0,
+    "plug_depth": 8.0,
+    "socket_x": 8.3,
+    "socket_y": 6.3,
+    "socket_r": 1.15,
+    "socket_depth": 8.2,
+    "bolt_diameter": 3.4,
+    "bolt_z": 8.0,
+    "root_radius": 2.0
+  },
+  "parts": {
+    "hook_ring_stem": {
+      "valid_solid": true,
+      "solid_count": 1,
+      "volume_mm3": 20164.97702770338,
+      "bounds_mm": {
+        "min": [
+          -48.0000001,
+          -5.000000100000005,
+          4.0
+        ],
+        "max": [
+          48.0000001,
+          5.000000100000005,
+          128.0000001
+        ],
+        "size": [
+          96.0000002,
+          10.00000020000001,
+          124.0000001
+        ]
+      },
+      "step_roundtrip_volume_mm3": 20165.020944305998,
+      "stl": {
+        "vertices": 365898,
+        "triangles": 121966,
+        "closed": true,
+        "consistent_winding": true,
+        "connected_components": 1,
+        "signed_volume_mm3": 20159.80456466548,
+        "weld_check_resolution_mm": 1e-05
+      }
+    },
+    "payload_block": {
+      "valid_solid": true,
+      "solid_count": 1,
+      "volume_mm3": 28074.561865157077,
+      "bounds_mm": {
+        "min": [
+          -30.0,
+          -20.0,
+          0.0
+        ],
+        "max": [
+          30.0,
+          20.0,
+          12.0
+        ],
+        "size": [
+          60.0,
+          40.0,
+          12.0
+        ]
+      },
+      "step_roundtrip_volume_mm3": 28074.561865157062,
+      "stl": {
+        "vertices": 7692,
+        "triangles": 2564,
+        "closed": true,
+        "consistent_winding": true,
+        "connected_components": 1,
+        "signed_volume_mm3": 28074.612237300305,
+        "weld_check_resolution_mm": 1e-05
+      }
+    }
+  },
+  "assembly_step_solids": 2,
+  "assembly_bounds_mm": {
+    "min": [
+      -48.00000010000001,
+      -20.0,
+      0.0
+    ],
+    "max": [
+      48.0000001,
+      20.0,
+      128.0000001
+    ],
+    "size": [
+      96.00000020000002,
+      40.0,
+      128.0000001
+    ]
+  },
+  "assembly_interference_mm3": 0.0,
+  "opening_gap_mm": 33.00000000773549,
+  "plug_min_distance_to_block_mm": 0.14999999999999858,
+  "bolt_axis_check": {
+    "axis": [
+      0,
+      1,
+      0
+    ],
+    "point": [
+      0,
+      0,
+      8.0
+    ],
+    "diameter_mm": 3.4,
+    "hook_obstruction_mm3": 0.0,
+    "block_obstruction_mm3": 0.0
+  },
+  "minimum_nominal_ligaments_mm": {
+    "plug_side_of_bolt": 2.3,
+    "plug_above_below_bolt": 2.3,
+    "socket_floor": 3.8000000000000007
+  },
+  "stem_shoulder_seating_area_mm2": 27.385060055372417,
+  "mass": {
+    "total_parts_cm3": 48.23953889286045,
+    "PLA_density_g_cm3": 1.24,
+    "PETG_density_g_cm3": 1.27,
+    "PLA_parts_g": 59.81702822714696,
+    "PETG_parts_g": 61.264214393932775,
+    "hardware_reserve_g": 8.0,
+    "PLA_total_g": 67.81702822714696,
+    "PETG_total_g": 69.26421439393278
+  },
+  "geometric_overhang_screen": {
+    "hook_ring_stem": {
+      "downward_faces_steeper_than_45_deg": 25898,
+      "candidate_surface_area_mm2": 1664.02913638828,
+      "note": "Conservative geometric screen, not sliced supports. Check bed contact, bridging and support accessibility."
+    },
+    "payload_block": {
+      "downward_faces_steeper_than_45_deg": 208,
+      "candidate_surface_area_mm2": 89.13072001662945,
+      "note": "Conservative geometric screen, not sliced supports. Check bed contact, bridging and support accessibility."
+    }
+  },
+  "3mf": {
+    "unit": "millimeter",
+    "object_count": 2,
+    "build_items": 2,
+    "objects": [
+      {
+        "name": "hook_ring_stem",
+        "bounds_mm": [
+          [
+            8e-05,
+            0.00374,
+            0.0
+          ],
+          [
+            95.99891,
+            124.0,
+            10.0
+          ]
+        ],
+        "mesh": {
+          "vertices": 60983,
+          "triangles": 121966,
+          "closed": true,
+          "consistent_winding": true,
+          "connected_components": 1,
+          "signed_volume_mm3": 20159.805664326756,
+          "weld_check_resolution_mm": 1e-05
+        }
+      },
+      {
+        "name": "payload_block",
+        "bounds_mm": [
+          [
+            106.0,
+            0.0,
+            0.0
+          ],
+          [
+            166.0,
+            40.0,
+            12.0
+          ]
+        ],
+        "mesh": {
+          "vertices": 1280,
+          "triangles": 2564,
+          "closed": true,
+          "consistent_winding": true,
+          "connected_components": 1,
+          "signed_volume_mm3": 28074.612237136495,
+          "weld_check_resolution_mm": 1e-05
+        }
+      }
+    ]
+  },
+  "print_combined_size_mm": [
+    165.99992,
+    124.0,
+    12.0
+  ],
+  "notes": [
+    "Mass and hardware reserve are estimates, not sliced/measured weights.",
+    "No structural load, fatigue, actual attachment or printer qualification performed.",
+    "Support requirements are geometric assessment; no machine-specific slicing performed."
+  ]
+}
