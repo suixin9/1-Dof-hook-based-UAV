@@ -2,6 +2,8 @@
 
 ## 仿真与动态抓取研究
 
+**HookTrans 下一篇论文研究：** [Phase 0 被动挂钩运输动力学与规划需求分析（完整实验、图表和下一阶段决策）](quadcopter_hook_onedof/tests/results/hooktrans_phase0_20261230/README.md)。
+
 项目实现四旋翼单自由度挂钩的轨迹规划、动力学控制、接触仿真及动态抓取实验。源项目为 [AIMotionLab-SZTAKI/quadrotor-hook-1DoF](https://github.com/AIMotionLab-SZTAKI/quadrotor-hook-1DoF)。
 
 - [轨迹规划](quadcopter_hook_onedof/planning/)、[控制器](quadcopter_hook_onedof/ctrl/)、[仿真模型](quadcopter_hook_onedof/assets/)

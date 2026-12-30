@@ -1,0 +1,4 @@
+category,nominal_reference_vertical_gap_m,physical_run_payload_gap_m,physical_contact_count
+refined_false_safe,0.017554367020933548,-0.0009798941747513057,13
+false_blocked,-0.04744563297906629,0.09897568428751505,0
+both_overlap,-0.0474456329790664,-0.03925415543792912,213

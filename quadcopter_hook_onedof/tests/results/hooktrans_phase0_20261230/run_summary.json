@@ -1,0 +1,11 @@
+{
+  "cases": 70,
+  "hover_cases": 3,
+  "grid_cases": 216,
+  "false_safe_grid_count": 0,
+  "false_blocked_grid_count": 29,
+  "refined_false_safe_count": 3,
+  "physical_obstacle_cases": 4,
+  "observed_transport_losses": 0,
+  "transport_warning_count": 0
+}
