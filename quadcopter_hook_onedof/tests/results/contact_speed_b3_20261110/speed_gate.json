@@ -1,0 +1,37 @@
+{
+  "passed": false,
+  "criterion": "Each adjacent planned X speed must increase actual normal closing speed by at least 0.01 m/s within the same seed",
+  "failures": [
+    {
+      "seed_index": 0,
+      "low_speed": 1.2,
+      "high_speed": 1.3,
+      "actual_closing_speed_change_mps": -0.04120641090766253
+    },
+    {
+      "seed_index": 1,
+      "low_speed": 1.2,
+      "high_speed": 1.3,
+      "actual_closing_speed_change_mps": -0.03740935657564326
+    },
+    {
+      "seed_index": 1,
+      "low_speed": 1.3,
+      "high_speed": 1.4,
+      "actual_closing_speed_change_mps": -0.04384980717538478
+    },
+    {
+      "seed_index": 2,
+      "low_speed": 1.2,
+      "high_speed": 1.3,
+      "actual_closing_speed_change_mps": -0.03923678739438702
+    },
+    {
+      "seed_index": 2,
+      "low_speed": 1.3,
+      "high_speed": 1.4,
+      "actual_closing_speed_change_mps": -0.04545087087186278
+    }
+  ],
+  "pilot_trials": 9
+}

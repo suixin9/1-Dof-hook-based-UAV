@@ -1,0 +1,4 @@
+method,number_of_trials,number_of_successful_trials,success_rate_pct
+CoM with hovering,50,44,88.0
+CoM without hovering,50,50,100.0
+Hook tip without hovering,50,50,100.0

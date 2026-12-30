@@ -1,0 +1,33 @@
+{
+  "frozen_model_copy": "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/tests/results/dynamic_inner_entry_full_horizon_20261110/consistent_mass_harder.xml",
+  "end_time_s": 13.39,
+  "seed_indices": [
+    0,
+    1,
+    2
+  ],
+  "timesteps_s": [
+    0.0005,
+    0.00025
+  ],
+  "phase2_label": {
+    "contact_detection": "any hook0 vs hook1/load1 MuJoCo contact",
+    "first_window_s": [
+      4.2,
+      6.2
+    ],
+    "threshold": 0.8,
+    "final_window_s": 0.5,
+    "final_threshold_strictly_greater_than": 0.8,
+    "E_N_legacy_site_margin": "same Phase-2 payload-frame site margin"
+  },
+  "a3_label": {
+    "inner_region": "depth >=15 mm, inner pair force >=0.2 N, instantaneous penetration <=3 mm",
+    "longest_region_span_min_s": 0.2,
+    "last_half_region_ratio_gt": 0.8,
+    "last_half_physical_contact_ratio_gt": 0.8,
+    "final_load_z_gt_m": 0.2,
+    "whole_run_penetration_lt_mm": 8
+  },
+  "reference_debug_warning": "Hook-tip debug and quadrotor CoM references are different physical points. The local quadrotor splice is not a full flatness-trajectory reconstruction."
+}

@@ -1,0 +1,4 @@
+requested_time_offset_ms,local_x_speed_for_initial_conversion_mps,x_plateau_shift_mm,start_s,rise_end_s,fall_start_s,end_s,max_abs_position_change_mm,max_abs_velocity_change_mps,max_abs_acceleration_change_mps2,local_max_x_speed_mps,local_max_x_acceleration_mps2,yz_position_identical,yz_velocity_identical,yz_acceleration_identical,mode_sequence_identical,planned_event_s,analytic_C2_at_pulse_knots
+-10,1.3014223965816638,13.014223965816639,3.6,4.0,4.24,4.55,13.01422396581664,0.07855133047057938,0.778967360499913,1.4639185526425151,1.3047754430624772,True,True,True,True,4.2,True
+0,1.3014223965816638,-0.0,3.6,4.0,4.24,4.55,0.0,0.0,0.0,1.4639185526425151,1.0159375022502348,True,True,True,True,4.2,True
+10,1.3014223965816638,-13.014223965816639,3.6,4.0,4.24,4.55,13.01422396581664,0.07855133047057938,0.778967360499913,1.4721601689216155,1.1158596735078796,True,True,True,True,4.2,True

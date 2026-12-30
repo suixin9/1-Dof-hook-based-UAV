@@ -1,0 +1,36 @@
+{
+  "tracking": {
+    "hook_tip_rms_mm": 17.687037652991908,
+    "hook_tip_peak_mm": 30.33721871997964,
+    "com_rms_mm": 13.015010910550691,
+    "com_peak_mm": 29.16091162478362
+  },
+  "events": [
+    {
+      "method": "CoM without hovering",
+      "first_contact_s": 2.1305,
+      "first_contact_x_m": 1.0294866635680635,
+      "first_contact_z_m": 0.1839557356883419,
+      "first_contact_tip_vx_mps": 0.4425974197536401,
+      "last_precontact_tip_vx_mps": 0.44079218408991483,
+      "target_center_x_m": 1.0,
+      "target_center_z_m": 0.17327223230631356,
+      "first_forward_target_plane_crossing_s": 2.0208116552163418,
+      "first_forward_target_plane_crossing_vx_mps": 0.12282863916463088,
+      "window_end_s": 2.3805
+    },
+    {
+      "method": "Hook tip without hovering",
+      "first_contact_s": 1.955,
+      "first_contact_x_m": 1.0049844081217316,
+      "first_contact_z_m": 0.1710721844985963,
+      "first_contact_tip_vx_mps": 1.042023813066043,
+      "last_precontact_tip_vx_mps": 1.0415026350917833,
+      "target_center_x_m": 1.0,
+      "target_center_z_m": 0.17327223230631356,
+      "first_forward_target_plane_crossing_s": 1.9502062075746718,
+      "first_forward_target_plane_crossing_vx_mps": 1.0369656263031304,
+      "window_end_s": 2.3805
+    }
+  ]
+}

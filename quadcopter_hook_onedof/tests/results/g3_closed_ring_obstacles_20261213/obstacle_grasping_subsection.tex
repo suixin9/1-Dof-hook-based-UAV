@@ -1,0 +1,31 @@
+\subsection{Dynamic Grasping in an Obstacle Course}
+\label{subsec:obstacle-grasping}
+
+In the nominal MuJoCo trial shown in Fig.~\ref{fig:obstacle-grasping},
+the quadrotor started \(1.45\,\mathrm{m}\) laterally from the
+ring-aligned approach line. The obstacle radii were \(0.20\,\mathrm{m}\)
+and \(0.22\,\mathrm{m}\), and both obstacles were \(0.95\,\mathrm{m}\)
+high. A piecewise polynomial reference for the quadrotor's center of
+mass was generated from manually selected waypoints. At
+\(t=4.80\,\mathrm{s}\), this reference joined the planar HT-PVA approach
+along the ring normal with continuity through snap. At the target plane,
+the nominal forward hook-tip velocity and acceleration were
+\(1.00\,\mathrm{m\,s^{-1}}\) and \(+0.75\,\mathrm{m\,s^{-2}}\),
+respectively.
+
+The hook tip crossed the target plane with a radial error of
+\(1.61\,\mathrm{mm}\) and first contacted the ring at
+\(t=6.016\,\mathrm{s}\). The payload reached a sustained ground
+clearance of \(0.10\,\mathrm{m}\) at \(t=7.254\,\mathrm{s}\).
+Throughout the trial, the minimum horizontal clearance from the
+quadrotor, hook assembly, and payload to either obstacle was bounded
+below by \(0.127\,\mathrm{m}\).
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/keyframes_single_column.pdf}
+    \caption{Simulation keyframes of the quadrotor turning,
+    engaging the ring, and lifting the payload. The sequence runs
+    from right to left with the obstacles hidden for clarity.}
+    \label{fig:obstacle-grasping}
+\end{figure}

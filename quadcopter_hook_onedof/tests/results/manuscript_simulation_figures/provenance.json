@@ -1,0 +1,45 @@
+{
+  "font_family": "Times New Roman",
+  "regular_font_sha256": "4e98adeff8ccc8ef4e3ece8d4547e288ff85fdc9c7ca711a4599c234874bbe86",
+  "figure_width_mm": 180,
+  "png_dpi": 600,
+  "source": "phase24_maneuver_20261206",
+  "inputs": {
+    "COM": {
+      "tracking": {
+        "path": "tracking/d0.75_a0_COM.npz",
+        "sha256": "dec16952f0675bdc112dd068c4a627df7d84d6e21c27353540a2477370e7adc9"
+      },
+      "reference": {
+        "path": "reference/d0.75_a0_COM.npz",
+        "sha256": "40fe6927c031376c0ff91caa66a5dccb2e7ff51968371ff1c7390eddc5edab39"
+      },
+      "dynamic": {
+        "path": "dynamic/d0.75_a0_COM_0.5ms.npz",
+        "sha256": "6beddb8f2b48cf06c5d01908dea03f7a63cf07ab141571b5f45ca0c2bc7bc757"
+      },
+      "fine": {
+        "path": "dynamic/d0.75_a0_COM_0.25ms.npz",
+        "sha256": "f7d7d1c4799519dc267a42b93889343f1daf04f06f34464573fe725a29fe71f1"
+      }
+    },
+    "Hook Tip": {
+      "tracking": {
+        "path": "tracking/d0.75_a0_HT-PVA.npz",
+        "sha256": "45003bbe8e6c215e541a1d78ad56ea8fe087afe5f23d681854f4ead4c46b4025"
+      },
+      "reference": {
+        "path": "reference/d0.75_a0_HT-PVA.npz",
+        "sha256": "4d190234022e5d79aa2a3ba343ba4e0161608f2b451ef82f07138ef29ffc76e5"
+      },
+      "dynamic": {
+        "path": "dynamic/d0.75_a0_HT-PVA_0.5ms.npz",
+        "sha256": "aed6c5520de495b758549d376125da729fe526d042c5d775d12cdbc311a798ff"
+      },
+      "fine": {
+        "path": "dynamic/d0.75_a0_HT-PVA_0.25ms.npz",
+        "sha256": "ded4cf15372e664c9b2b7a41de0ae0fad4b8199767b18458614607a8fc4c4f7d"
+      }
+    }
+  }
+}

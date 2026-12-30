@@ -1,0 +1,37 @@
+{
+  "analysis": {
+    "contact_half_window_s": 0.25,
+    "time_tolerance_s": 1e-8,
+    "boundary_halo_rows": 2,
+    "boundary_fit_rows": 6,
+    "velocity_step_screen_mps": 0.05,
+    "acceleration_step_screen_mps2": 1.0,
+    "jerk_screen_mps3": 100.0,
+    "position_seam_tolerance_m": 0.002,
+    "velocity_seam_tolerance_mps": 0.02,
+    "acceleration_seam_tolerance_mps2": 0.5,
+    "velocity_consistency_tolerance_mps": 0.005,
+    "acceleration_consistency_tolerance_mps2": 0.05,
+    "terminal_stop_speed_tolerance_mps": 0.02
+  },
+  "model": {
+    "gravity_mps2": 9.81,
+    "total_mass_kg": null,
+    "mass_by_phase_kg": {}
+  },
+  "vehicle_limits": {
+    "speed_norm_mps": null,
+    "speed_axis_mps": [null, null, null],
+    "acceleration_norm_mps2": null,
+    "acceleration_axis_mps2": [null, null, null],
+    "jerk_norm_mps3": null,
+    "tilt_deg": null,
+    "thrust_min_n": null,
+    "thrust_max_n": null
+  },
+  "space": {
+    "min_xyz_m": [null, null, null],
+    "max_xyz_m": [null, null, null],
+    "clearance_margin_m": null
+  }
+}

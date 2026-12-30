@@ -1,0 +1,553 @@
+--- /dev/null
++++ sitl/build_magnetic_variant.py
+@@ -0,0 +1,102 @@
++"""Build only a private magnetic-lookup replacement; never rebuild PX4/plugins.
++
++The original magnetometer .o is copied verbatim. ECL's exact lookup source,
++tables, header and math helpers are copied into a standalone compilation unit.
++Only the three legacy lookup functions are adapted to the caller's units.
++"""
++import argparse
++import hashlib
++import json
++from pathlib import Path
++import shlex
++import shutil
++import subprocess
++
++
++def sha(path):
++    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
++
++
++def build(output, px4):
++    output, px4 = Path(output).resolve(), Path(px4).resolve()
++    output.mkdir(parents=True, exist_ok=False)
++    source = output / 'source'
++    source.mkdir()
++    original = px4 / 'build/px4_sitl_default/build_gazebo'
++    evidence = {}
++    copies = {
++        px4/'src/lib/ecl/geo_lookup/geo_mag_declination.cpp': source/'geo_mag_declination.cpp',
++        px4/'src/lib/ecl/geo_lookup/geo_mag_declination.h': source/'geo_mag_declination.h',
++        px4/'src/lib/ecl/geo_lookup/geo_magnetic_tables.hpp': source/'geo_magnetic_tables.hpp',
++        px4/'src/lib/mathlib/math/Limits.hpp': source/'Limits.hpp',
++        original/'CMakeFiles/gazebo_magnetometer_plugin.dir/src/gazebo_magnetometer_plugin.cpp.o': output/'original_magnetometer.o',
++        original/'CMakeFiles/gazebo_magnetometer_plugin.dir/src/geo_mag_declination.cpp.o': output/'original_lookup.o',
++    }
++    for src, dst in copies.items():
++        shutil.copy2(src, dst)
++        evidence[str(src)] = dict(copy=str(dst), sha256=sha(src))
++    (source/'mathlib').mkdir()
++    (source/'mathlib/mathlib.h').write_text('#include "../Limits.hpp"\n')
++    (source/'legacy_units.cpp').write_text('''#include "geo_mag_declination.h"
++// Legacy caller: degrees for angles; 0.01 * strength is Gauss.
++float get_mag_declination(float lat, float lon) { return get_mag_declination_degrees(lat, lon); }
++float get_mag_inclination(float lat, float lon) { return get_mag_inclination_degrees(lat, lon); }
++float get_mag_strength(float lat, float lon) { return get_mag_strength_gauss(lat, lon) * 100.f; }
++''')
++    (source/'probe.cpp').write_text('''#include <cstdio>
++float get_mag_declination(float,float); float get_mag_inclination(float,float); float get_mag_strength(float,float);
++int main() { float lat=47.397742f,lon=8.545594f;
++printf("{\\"declination_deg\\":%.10g,\\"inclination_deg\\":%.10g,\\"strength_gauss\\":%.10g}\\n",
++get_mag_declination(lat,lon), get_mag_inclination(lat,lon), .01f*get_mag_strength(lat,lon)); }
++''')
++    commands = []
++    def run(args):
++        commands.append(args)
++        with (output/'build.log').open('a') as log:
++            subprocess.run(args, cwd=str(output), check=True, stdout=log, stderr=subprocess.STDOUT)
++    objects = []
++    for name in ['geo_mag_declination', 'legacy_units']:
++        obj = output/(name+'.o')
++        run(['/usr/bin/c++', '-std=c++14', '-fPIC', '-O2', '-g', '-DNDEBUG', '-I'+str(source), '-c', str(source/(name+'.cpp')), '-o', str(obj)])
++        objects.append(str(obj))
++    ninja = subprocess.check_output(['ninja', '-C', str(original), '-t', 'commands', 'gazebo_magnetometer_plugin'], text=True)
++    (output/'original_ninja_commands.txt').write_text(ninja)
++    link = next(shlex.split(line) for line in ninja.splitlines() if '-shared' in shlex.split(line) and 'libgazebo_magnetometer_plugin.so' in shlex.split(line))
++    assert link[:2] == [':', '&&'] and link[-2:] == ['&&', ':']
++    link = link[2:-2]
++    libdir = output/'lib'
++    libdir.mkdir()
++    library = libdir/'libgazebo_magnetometer_plugin.so'
++    converted = []
++    for arg in link:
++        if arg.endswith('/gazebo_magnetometer_plugin.cpp.o'):
++            converted.append(str(output/'original_magnetometer.o'))
++        elif arg.endswith('/geo_mag_declination.cpp.o'):
++            converted.extend(objects)
++        elif arg == 'libgazebo_magnetometer_plugin.so':
++            converted.append(str(library))
++        elif arg.endswith('.so') and not arg.startswith('-') and not Path(arg).is_absolute():
++            converted.append(str(original/arg))
++        else:
++            converted.append(arg)
++    run(converted)
++    static = {}
++    for label, obs in [('legacy', [str(original/library.name), '-Wl,-rpath,'+str(original)]), ('matched', objects)]:
++        probe = output/('probe_'+label)
++        run(['/usr/bin/c++', str(source/'probe.cpp'), *obs, '-o', str(probe)])
++        static[label] = json.loads(subprocess.check_output([str(probe)], text=True))
++    manifest = dict(library=str(library), library_sha256=sha(library), original_library=str(original/library.name),
++        original_library_sha256=sha(original/library.name), copied_inputs=evidence, static_values=static,
++        generated_sources={str(p):sha(p) for p in source.rglob('*') if p.is_file()},
++        commands=commands, original_sensor_object_reused_verbatim=True,
++        unchanged='PX4, iris/world SDF, GPS/IMU/magnetic noise, all timing/control code; only magnetic reference lookup changed')
++    (output/'build_manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
++    print(json.dumps(dict(manifest=str(output/'build_manifest.json'), static=static), indent=2))
++
++
++if __name__ == '__main__':
++    p=argparse.ArgumentParser()
++    p.add_argument('--output', type=Path, required=True)
++    p.add_argument('--px4', type=Path, default=Path('/home/sx/PX4-Autopilot'))
++    a=p.parse_args()
++    build(a.output, a.px4)
+--- /dev/null
++++ sitl/compare_magnetic_validation.py
+@@ -0,0 +1,148 @@
++"""One-pair magnetic-reference comparison; no error-fitted time/bias shifts."""
++import argparse
++import csv
++import json
++from pathlib import Path
++import numpy as np
++from .audit_estimator_inputs import rotate
++from .estimator_validation_analysis import gazebo_quaternion_to_ned
++from .xy_tracking_analysis import sample,dump
++
++
++def get_run(root,analysis_name='analysis_final'):
++    from pyulog import ULog
++    result=json.loads((root/analysis_name/'estimator_validation.json').read_text())
++    with(root/analysis_name/'aligned_observation_and_flight.csv').open()as f:table=list(csv.DictReader(f))
++    data={k:np.array([float(r[k])for r in table])for k in table[0]}
++    windows={}
++    for name,w in result['windows'].items():
++        t=data['ros_s'];lo,hi=w['ros_start_s'],w['ros_end_s'];mask=(t>=lo)&(t<=hi)
++        y=data['truth_p_y'];yr=sample(t,y[:,None],[lo,hi])[:,0]
++        windows[name]=dict(ros_start_s=lo,ros_end_s=hi,attitude=w['attitude_bias_deg'],velocity_bias=w['velocity_bias'],
++            true_position_error=w['true_position_error'],estimated_position_error=w['estimated_position_error'],
++            true_y=dict(start_m=float(yr[0]),end_m=float(yr[1]),change_m=float(yr[1]-yr[0]),mean_m=float(y[mask].mean()),max_abs_m=float(abs(y[mask]).max()),min_m=float(y[mask].min()),max_m=float(y[mask].max()),range_m=float(np.ptp(y[mask])),rms_m=float(np.sqrt(np.mean(y[mask]**2)))),
++            estimated_y_consistency=w['estimate_consistency'],true_y_consistency=w['truth_consistency'],instances=w['estimator_instances'])
++    marker={}
++    for source in ['estimate','truth']:
++        pe=np.array(result['marker'][source+'_p'])-result['marker']['reference_p']
++        ve=np.array(result['marker'][source+'_v'])-result['marker']['reference_v']
++        marker[source]=dict(position_error_xyz=pe.tolist(),position_error_norm=float(np.linalg.norm(pe)),velocity_error_xyz=ve.tolist(),velocity_error_norm=float(np.linalg.norm(ve)))
++    u=ULog(result['ulog']);offset=result['clocks']['ros_minus_hrt_s']
++    selectors=next(a.data for a in u.data_list if a.name=='estimator_selector_status');st=selectors['timestamp']/1e6+offset
++    # Raw magnetic samples converted with TRUE attitude, never estimated attitude.
++    mag=next(a.data for a in u.data_list if a.name=='sensor_mag'and a.multi_id==0)
++    with(root/'flight/gazebo_truth.csv').open()as f:gt=list(csv.DictReader(f))
++    gr=np.array([float(r['source_ros_s'])for r in gt]);gq=gazebo_quaternion_to_ned(np.array([[float(r['q_'+a])for a in'xyzw']for r in gt]))
++    mt=mag['timestamp']/1e6+offset
++    overlap=(mt>=gr[0])&(mt<=gr[-1]);mt=mt[overlap]
++    world=rotate(sample(gr,gq,mt),np.c_[mag['x'],mag['y'],mag['z']][overlap])
++    magnetic=np.c_[np.rad2deg(np.arctan2(world[:,1],world[:,0])),np.rad2deg(np.arctan2(world[:,2],np.linalg.norm(world[:,:2],axis=1))),np.linalg.norm(world,axis=1)]
++    magstats={};fusion={}
++    bits=dict(gps=2,mag_heading=4,mag_3d=5,mag_declination=6,baro_height=9,range_height=10,gps_height=11,mag_fault=18)
++    for name,w in result['windows'].items():
++        lo,hi=w['ros_start_s'],w['ros_end_s'];mask=(mt>=lo)&(mt<=hi)
++        magstats[name]=dict(samples=int(mask.sum()),mean_decl_incl_strength=np.mean(magnetic[mask],axis=0).tolist(),std_decl_incl_strength=np.std(magnetic[mask],axis=0).tolist())
++        flags=[];faults=[];innovation=[];devices={k:set()for k in ['accel_device_id','gyro_device_id','mag_device_id','baro_device_id']}
++        for topic in u.data_list:
++            if topic.name!='estimator_status':continue
++            v=topic.data;t=v['timestamp']/1e6+offset
++            primary=selectors['primary_instance'][np.clip(np.searchsorted(st,t,side='right')-1,0,len(st)-1)]
++            hit=(t>=lo)&(t<=hi)&(primary==topic.multi_id)
++            flags.extend(v['control_mode_flags'][hit]);faults.extend(v['filter_fault_flags'][hit]);innovation.extend(v['innovation_check_flags'][hit])
++            for k in devices:devices[k].update(int(value)for value in v[k][hit])
++        flags=np.array(flags,dtype=np.uint32)
++        fusion[name]=dict(active_fraction={k:float(((flags&(1<<b))!=0).mean())for k,b in bits.items()},primary_devices={k:sorted(v)for k,v in devices.items()},max_fault_flags=int(max(faults,default=0)),max_innovation_check_flags=int(max(innovation,default=0)))
++    gps=next(a.data for a in u.data_list if a.name=='vehicle_gps_position')
++    return dict(windows=windows,marker=marker,magnetic=magstats,fusion=fusion,clocks=result['clocks'],coordinates=result['coordinates'],
++        selector_events=result['selector_events'],strict_confirmation=result['strict_confirmation'],hover=result['hover'],
++        c5_true_position_error=result['c5_true_position_error'],c5_true_velocity_error=result['c5_true_velocity_error'],
++        completed=result['completed'],armed_at_exit=result['armed_at_exit'],gps_median_period_s=float(np.median(np.diff(gps['timestamp']))/1e6),
++        source_csv_sha256=result['source_csv_sha256'],ulog_dropout_count=len(u.dropouts)),data
++
++
++def compare(root,baseline,analysis_name='analysis_final',baseline_analysis='analysis_final'):
++    out=root/'comparison';out.mkdir(exist_ok=False)
++    runs={};tables={}
++    for label,path,folder in [('baseline',baseline,baseline_analysis),('matched',root,analysis_name)]:runs[label],tables[label]=get_run(path,folder)
++    pa=json.loads((baseline/baseline_analysis/'px4_parameters.json').read_text());pb=json.loads((root/analysis_name/'px4_parameters.json').read_text())
++    common_changes={k:[pa[k],pb[k]]for k in pa.keys()&pb.keys()if pa[k]!=pb[k]}
++    coverage={k:[pa.get(k),pb.get(k)]for k in pa.keys()^pb.keys()}
++    output=dict(runs=runs,common_recorded_parameter_changes=common_changes,parameter_coverage_difference=coverage,
++        same_reference=runs['baseline']['source_csv_sha256']==runs['matched']['source_csv_sha256'],
++        limitations=['One independent startup each; distinct EKF selection and stochastic timing are confounders.',
++            'Magnetic declination, inclination and strength lookup changed together as one reference-model factor; not an isolated declination perturbation.',
++            'Same per-run geographic-origin conversion and input-identity clock mapping; no fitted phase or position alignment.',
++            'Extra unarmed magnetic verification changes boot-to-arm history; durations recorded, not claimed identical noise realizations.'])
++    dump(out/'magnetic_comparison.json',output)
++    with(out/'window_summary.csv').open('w',newline='')as f:
++        writer=csv.writer(f);writer.writerow(['run','window','roll_mean_deg','pitch_mean_deg','yaw_mean_deg','roll_rms_deg','pitch_rms_deg','yaw_rms_deg','vy_bias_mean_mps','vy_bias_rms_mps','true_y_start_m','true_y_end_m','true_y_max_abs_m','estimated_y_residual_m','true_y_residual_m','ekf_instances'])
++        for label,run in runs.items():
++            for name,w in run['windows'].items():
++                writer.writerow([label,name,*w['attitude']['mean_xyz'],*w['attitude']['rmse_xyz'],w['velocity_bias']['mean_xyz'][1],w['velocity_bias']['rmse_xyz'][1],w['true_y']['start_m'],w['true_y']['end_m'],w['true_y']['max_abs_m'],w['estimated_y_consistency']['residual'][1],w['true_y_consistency']['residual'][1],str(w['instances'])])
++    plots(out,tables,runs)
++    print(json.dumps(dict(parameter_changes=common_changes,coverage=coverage,marker={k:v['marker']for k,v in runs.items()}),indent=2))
++
++
++def plots(out,tables,runs):
++    import matplotlib
++    matplotlib.use('Agg')
++    import matplotlib.pyplot as plt
++    for kind in ['position','velocity','attitude']:
++        fig,axes=plt.subplots(3,2,figsize=(15,10))
++        for col,label in enumerate(['baseline','matched']):
++            d=tables[label];t=d['relative_hover_s'];run=runs[label];c5=run['windows']['c5_precontact']['ros_start_s']-run['hover']['ros_start_s']
++            end=run['windows']['c5_precontact']['ros_end_s']-run['hover']['ros_start_s']
++            for i,a in enumerate('xyz'):
++                ax=axes[i,col]
++                if kind=='attitude':
++                    for source in ['estimate','truth']:ax.plot(t,d[source+'_rpy_ned_deg_'+a],label=source)
++                    unit=['roll','pitch','yaw'][i]+' deg NED/FRD'
++                else:
++                    suffix='p'if kind=='position'else'v'
++                    for source in ['reference','estimate','truth']:ax.plot(t,d[source+'_'+suffix+'_'+a],label=source)
++                    unit=a+(' m ENU'if kind=='position'else' m/s ENU')
++                ax.axvspan(5,10,color='green',alpha=.07);ax.axvspan(20,30,color='orange',alpha=.07)
++                ax.axvline(c5,color='k',ls=':',label='C5 start');ax.axvline(c5+1,color='gray',ls=':',label='acceleration');ax.axvline(end,color='red',ls=':',label='virtual contact')
++                for event in run['selector_events']:
++                    x=event['relative_hover_s']
++                    if t[0]<=x<=t[-1]:ax.axvline(x,color='purple',lw=.7,alpha=.6)
++                ax.set_title(label+' '+unit);ax.set_xlabel('actual sim time relative to observation start s');ax.grid(alpha=.2);ax.legend(fontsize=7)
++        fig.tight_layout();fig.savefig(out/('full_'+kind+'.png'),dpi=150);plt.close(fig)
++    fig,axes=plt.subplots(4,2,figsize=(15,12))
++    for col,label in enumerate(['baseline','matched']):
++        d=tables[label];run=runs[label];c5=run['windows']['c5_precontact']['ros_start_s']-run['hover']['ros_start_s']
++        for i in range(4):
++            ax=axes[i,col];key='attitude_error_deg_'+'xyz'[i]if i<3 else'velocity_bias_y'
++            ax.plot(d['relative_hover_s'],d[key]);ax.axvline(c5,color='k',ls=':');ax.axvline(c5+3.67,color='red',ls=':')
++            for e in run['selector_events']:
++                if -6<=e['relative_hover_s']<=d['relative_hover_s'][-1]:ax.axvline(e['relative_hover_s'],color='purple',alpha=.5)
++            ax.set_title(label+' '+(['Roll bias deg','Pitch bias deg','Yaw bias deg','Vy bias m/s'][i]));ax.set_xlabel('actual sim time relative to observation start s');ax.grid(alpha=.2)
++    fig.tight_layout();fig.savefig(out/'full_estimation_bias.png',dpi=150);plt.close(fig)
++    plot_c5_errors(out,tables,runs)
++
++
++def plot_c5_errors(out,tables,runs):
++    import matplotlib
++    matplotlib.use('Agg')
++    import matplotlib.pyplot as plt
++    fig,axes=plt.subplots(3,2,figsize=(14,10))
++    for label,d in tables.items():
++        t=d['relative_c5_s'];hit=(t>=0)&(t<=7.37)
++        for i,a in enumerate('xyz'):
++            for j,suffix in enumerate(['p','v']):
++                ax=axes[i,j]
++                for source,style in [('truth','-'),('estimate','--')]:
++                    error=d[source+'_'+suffix+'_'+a]-d['reference_'+suffix+'_'+a]
++                    ax.plot(t[hit],error[hit],ls=style,label=label+' '+source)
++                ax.set_ylabel(a+(' position error m'if j==0 else' velocity error m/s'))
++    for ax in axes.flat:
++        ax.axvline(1,color='gray',ls=':',label='C5 acceleration');ax.axvline(3.67,color='red',ls=':',label='virtual contact')
++        ax.axvline(3.77,color='orange',ls=':',label='braking starts');ax.axvline(5.37,color='green',ls=':',label='terminal hold')
++        ax.set_xlabel('actual sim time relative to each recorded C5 start s');ax.grid(alpha=.2);ax.legend(fontsize=6)
++    fig.tight_layout();fig.savefig(out/'c5_tracking_errors.png',dpi=150);plt.close(fig)
++
++
++if __name__=='__main__':
++    p=argparse.ArgumentParser();p.add_argument('directory',type=Path);p.add_argument('--baseline',type=Path,required=True)
++    p.add_argument('--analysis-name',default='analysis_final');p.add_argument('--baseline-analysis',default='analysis_final')
++    a=p.parse_args();compare(a.directory.resolve(),a.baseline.resolve(),a.analysis_name,a.baseline_analysis)
+--- implementation_before/estimator_validation_analysis.py
++++ sitl/estimator_validation_analysis.py
+@@ -10,7 +10,7 @@
+ import numpy as np
+ 
+ from .diagnose_tracking import enu,array,nearest_matches
+-from .xy_tracking_analysis import project,sample,consistency,quaternion_observables,export_csv,dump
++from .xy_tracking_analysis import project,sample,consistency,quaternion_observables,export_csv,dump,R_EARTH
+ from .analyze_tracking import metric
+ 
+ 
+@@ -25,11 +25,24 @@
+     return quaternion_product(q,[0,1,0,0])
+ 
+ 
++def unproject(north,east,latitude,longitude):
++    """Inverse spherical azimuthal-equidistant projection, including far origins."""
++    north,east,latitude,longitude=np.broadcast_arrays(north,east,latitude,longitude)
++    p0,l0=np.deg2rad(latitude),np.deg2rad(longitude)
++    radius=np.hypot(north,east);c=radius/R_EARTH
++    ratio=np.ones_like(radius,dtype=float)/R_EARTH
++    np.divide(np.sin(c),radius,out=ratio,where=radius>0)
++    p=np.arcsin(np.clip(np.cos(c)*np.sin(p0)+north*ratio*np.cos(p0),-1,1))
++    l=l0+np.arctan2(east*ratio,np.cos(p0)*np.cos(c)-north*ratio*np.sin(p0))
++    return np.rad2deg(p),np.rad2deg(l)
++
++
+ def local_position_in_origin(data,origin):
+     valid=np.isfinite(array(data,['ref_lat','ref_lon','ref_alt'])).all(axis=1)
+     result=np.full((len(valid),3),np.nan)
+-    ne=project(data['ref_lat'][valid],data['ref_lon'][valid],origin[0],origin[1])
+-    result[valid]=enu(data)[valid]+np.c_[ne[:,1],ne[:,0],data['ref_alt'][valid]-origin[2]]
++    lat,lon=unproject(data['x'][valid],data['y'][valid],data['ref_lat'][valid],data['ref_lon'][valid])
++    ne=project(lat,lon,origin[0],origin[1])
++    result[valid]=np.c_[ne[:,1],ne[:,0],data['ref_alt'][valid]-origin[2]-data['z'][valid]]
+     return result
+ 
+ 
+@@ -102,6 +115,14 @@
+     gt=d['vehicle_local_position_groundtruth'];gtp=local_position_in_origin(gt,origin);gtros=tm('vehicle_local_position_groundtruth')+offset
+     hit=(gtros>=hs)&(gtros<=qe)
+     gt_compare=dict(position=stats(gtp[hit]-sample(gr,gp,gtros[hit])),velocity=stats(enu(gt,'v')[hit]-sample(gr,gv,gtros[hit])))
++    gt_compare['local_origin_note']='Exact inverse native projection then forward fixed-origin projection; far native origins amplify float32 local-position quantization.'
++    gt_compare['local_origin_ranges']={k:[float(np.min(gt[k][hit])),float(np.max(gt[k][hit]))]for k in ['ref_lat','ref_lon','ref_alt','ref_timestamp']}
++    if 'vehicle_global_position_groundtruth'in d:
++        global_gt=d['vehicle_global_position_groundtruth'];global_t=tm('vehicle_global_position_groundtruth')+offset
++        global_hit=(global_t>=hs)&(global_t<=qe)
++        ne=project(global_gt['lat'][global_hit],global_gt['lon'][global_hit],origin[0],origin[1])
++        global_position=np.c_[ne[:,1],ne[:,0],global_gt['alt'][global_hit]-origin[2]]
++        gt_compare['global_position']=stats(global_position-sample(gr,gp,global_t[global_hit]))
+     aq,atilt=quaternion_observables(array(d['vehicle_attitude_groundtruth'],['q['+str(i)+']'for i in range(4)]))
+     aq_t=tm('vehicle_attitude_groundtruth')+offset;aq_hit=(aq_t>=hs)&(aq_t<=qe)
+     gt_compare['attitude_deg']=stats((aq[aq_hit]-sample(gr,gat,aq_t[aq_hit])+180)%360-180)
+@@ -155,7 +176,7 @@
+             timesync_offset_median_s=float(np.median(sync[:,1])),max_timesync_roundtrip_ms=float(np.max(sync[:,2])),
+             gazebo_source='GetModelState server header stamp; full request/response bounds in original CSV',truth_comparison=gt_compare),
+         coordinates=dict(fixed_ekf_geographic_origin=origin,gazebo_home_lat_lon_alt=home,world_to_fixed_ekf_enu_translation=translation.tolist(),
+-            position_origin_handling='Each PX4/HIL native sample transformed from its own recorded geographic origin into the fixed C5-start origin; no bias anchoring'),
++            position_origin_handling='Each PX4/HIL sample inverse-projected from its recorded native origin then projected into fixed C5-start origin; no bias anchoring'),
+         windows=summaries,selected_ekf=ekf,selector_events=events,parameter_differences=paramdiff,initial_parameter_count=len(u.initial_parameters),
+         marker=marker_values,bag_topics=bag_topics,ulog_topic_counts={a.name+'_'+str(a.multi_id):len(a.data['timestamp'])for a in u.data_list},
+         logging_quality=dict(effective_rates=rates,ulog_dropouts=[dict(timestamp=int(x.timestamp),duration_ms=int(x.duration))for x in u.dropouts]),
+--- implementation_before/launch_sitl.py
++++ sitl/launch_sitl.py
+@@ -39,6 +39,7 @@
+     p=argparse.ArgumentParser();p.add_argument('--px4',type=Path,default=Path('/home/sx/PX4-Autopilot'))
+     p.add_argument('--output',type=Path,default=OUTPUT/'sitl_instance')
+     p.add_argument('--logger-topics',type=Path,help='Optional logging-only topic file in this isolated rootfs')
++    p.add_argument('--magnetic-build-manifest',type=Path,help='Private magnetic-lookup-only plugin build; original model/firmware unchanged')
+     a=p.parse_args()
+     root=a.px4.resolve();out=a.output.resolve();out.mkdir(parents=True,exist_ok=True)
+     build=root/'build/px4_sitl_default';binary=build/'bin/px4';world=root/'Tools/sitl_gazebo/worlds/empty.world'
+@@ -61,6 +62,15 @@
+         GAZEBO_RESOURCE_PATH=str(root/'Tools/sitl_gazebo')+':/usr/share/gazebo-11',
+         GAZEBO_PLUGIN_PATH=str(build/'build_gazebo')+':/opt/ros/noetic/lib',
+         GAZEBO_LOG_PATH=str(out/'gazebo_logs'),XDG_CACHE_HOME=str(out/'cache'),LIBGL_ALWAYS_SOFTWARE='1')
++    magnetic=None
++    if a.magnetic_build_manifest:
++        magnetic=json.loads(a.magnetic_build_manifest.read_text())
++        library=Path(magnetic['library']).resolve()
++        if sha256(library)!=magnetic['library_sha256']:raise RuntimeError('Private magnetic library hash mismatch')
++        if library.name!='libgazebo_magnetometer_plugin.so':raise RuntimeError('Unexpected magnetic plugin filename')
++        if list(library.parent.glob('*.so'))!=[library]:raise RuntimeError('Private plugin overlay must contain only the magnetic library')
++        if sha256(build/'build_gazebo'/library.name)!=magnetic['original_library_sha256']:raise RuntimeError('Original magnetic plugin changed since preparation')
++        env['GAZEBO_PLUGIN_PATH']=str(library.parent)+':'+env['GAZEBO_PLUGIN_PATH']
+     processes={};streams=[];stop=[False]
+     def start(key,cmd,cwd=None):
+         f=(out/(key+'.log')).open('a');streams.append(f)
+@@ -101,6 +111,7 @@
+             source_hashes={str(f):sha256(f)for f in(binary,world,model)},no_capture_objects=True,
+             output_root=str(out),parameters_changed=False)
+         manifest['diagnostic_environment']={k:env.get(k)for k in('PX4_HOME_LAT','PX4_HOME_LON','PX4_HOME_ALT','PX4_SIM_SPEED_FACTOR')}
++        if magnetic:manifest['magnetic_variant']=dict(build_manifest=str(a.magnetic_build_manifest.resolve()),library=magnetic['library'],sha256=magnetic['library_sha256'])
+         if a.logger_topics:manifest['diagnostic_logger']=dict(path=str(work/'etc/logging/logger_topics.txt'),sha256=sha256(work/'etc/logging/logger_topics.txt'))
+         (out/'sitl_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+         print('Verified isolated SITL ready:',out/'sitl_manifest.json',flush=True)
+--- /dev/null
++++ sitl/magnetic_preflight.py
+@@ -0,0 +1,111 @@
++"""Unarmed-only, read-only runtime magnetic model gate. No FCU services.
++
++MAVROS magnetic_field is FLU Tesla. Gazebo's model quaternion maps FLU to
++world ENU. Rotate and permute to NED Gauss, using true attitude, never the EKF
++attitude being tested. Keep all timestamps/request bounds and raw messages.
++"""
++import argparse
++import csv
++import hashlib
++import json
++import os
++from pathlib import Path
++import threading
++import time
++import numpy as np
++from .audit_estimator_inputs import rotate
++from .guard import verify_sitl
++
++
++def loaded_library(manifest):
++    variant=manifest['magnetic_variant'];library=Path(variant['library']).resolve()
++    maps=Path('/proc')/str(manifest['processes']['gazebo']['pid'])/'maps'
++    text=maps.read_text()
++    paths=sorted(set(line.split()[-1]for line in text.splitlines()if 'libgazebo_magnetometer_plugin.so'in line))
++    if paths != [str(library)]:raise RuntimeError('Unexpected loaded magnetometer libraries: '+str(paths))
++    digest=hashlib.sha256(library.read_bytes()).hexdigest()
++    if digest!=variant['sha256']:raise RuntimeError('Mapped library no longer matches build')
++    return dict(mapped_library_paths=paths,sha256=digest,gazebo_maps=text)
++
++
++def summarize(fields, expected, limits):
++    fields=np.asarray(fields)
++    decl=np.rad2deg(np.arctan2(fields[:,1],fields[:,0]))
++    incl=np.rad2deg(np.arctan2(fields[:,2],np.linalg.norm(fields[:,:2],axis=1)))
++    strength=np.linalg.norm(fields,axis=1)
++    result={name:dict(mean=float(x.mean()),std=float(x.std()),samples=len(x))for name,x in [('declination_deg',decl),('inclination_deg',incl),('strength_gauss',strength)]}
++    checks={name:abs(result[name]['mean']-expected[name])<=tolerance for name,tolerance in limits.items()}
++    return result,checks
++
++
++def main():
++    import rospy
++    import rosbag
++    from gazebo_msgs.srv import GetModelState
++    from geometry_msgs.msg import PoseStamped
++    from sensor_msgs.msg import MagneticField
++    from mavros_msgs.msg import State
++    p=argparse.ArgumentParser();p.add_argument('--sitl-manifest',type=Path,required=True)
++    p.add_argument('--protocol',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
++    args=p.parse_args();m=json.loads(args.sitl_manifest.read_text());verify_sitl(args.sitl_manifest,m['fcu_url'],os.environ.get('ROS_MASTER_URI',''))
++    args.output.mkdir(parents=True,exist_ok=False)
++    mapped=loaded_library(m);(args.output/'gazebo_maps_before.txt').write_text(mapped.pop('gazebo_maps'))
++    build=json.loads(Path(m['magnetic_variant']['build_manifest']).read_text());expected=build['static_values']['matched']
++    protocol=json.loads(args.protocol.read_text())['ground_verification']
++    rospy.init_node('hook_tip_unarmed_magnetic_validation',anonymous=True)
++    state=[None];rows=[];errors=[];lock=threading.Lock()
++    rospy.Subscriber('/mavros/state',State,lambda x:state.__setitem__(0,x),queue_size=10)
++    rospy.wait_for_service('/gazebo/get_model_state',timeout=20)
++    service=rospy.ServiceProxy('/gazebo/get_model_state',GetModelState,persistent=True)
++    fields=['request_ros_s','mag_header_ros_s','truth_header_ros_s','response_ros_s','receive_monotonic_s','response_monotonic_s','armed','mode']
++    fields += ['mag_flu_tesla_'+a for a in 'xyz']+['q_flu_to_enu_'+a for a in 'xyzw']+['mag_ned_gauss_'+a for a in 'xyz']
++    fp=(args.output/'ground_magnetic.csv').open('w',newline='');writer=csv.writer(fp);writer.writerow(fields)
++    bag=rosbag.Bag(str(args.output/'ground_magnetic.bag'),'w')
++    origin=time.monotonic()
++    def callback(message):
++        with lock:
++            s=state[0]
++            if s is None:return
++            if s.armed:errors.append('Armed state seen during unarmed validation');return
++            if not s.connected:return
++            try:
++                begin=time.monotonic();request=rospy.Time.now()
++                truth=service(model_name='iris',relative_entity_name='world')
++                end=time.monotonic();receive=rospy.Time.now()
++                if not truth.success:raise RuntimeError(truth.status_message)
++                q=truth.pose.orientation;mag=message.magnetic_field
++                v=np.array([[mag.x,mag.y,mag.z]])*1e4
++                world=rotate(np.array([[q.w,q.x,q.y,q.z]]),v)[0]
++                ned=world[[1,0,2]]*[1,1,-1]
++                row=[request.to_sec(),message.header.stamp.to_sec(),truth.header.stamp.to_sec(),receive.to_sec(),begin,end,s.armed,s.mode,mag.x,mag.y,mag.z,q.x,q.y,q.z,q.w,*ned]
++                writer.writerow(row);fp.flush();rows.append(row)
++                pose=PoseStamped();pose.header=truth.header;pose.header.frame_id='gazebo_world_enu';pose.pose=truth.pose
++                bag.write('/mavros/imu/mag',message,receive);bag.write('/mavros/state',s,receive);bag.write('/diagnostics/true_pose',pose,receive)
++            except Exception as exc:errors.append(str(exc))
++    subscriber=rospy.Subscriber('/mavros/imu/mag',MagneticField,callback,queue_size=100)
++    try:
++        while time.monotonic()-origin<protocol['duration_wall_s']:
++            if errors:raise RuntimeError(errors[0])
++            time.sleep(.1)
++    finally:
++        subscriber.unregister()
++        with lock:fp.close();bag.close()
++    valid=[r for r in rows if r[4]>=origin+protocol['skip_initial_s']]
++    if len(valid)<protocol['min_samples']:raise RuntimeError('Too few magnetic samples')
++    limits=dict(declination_deg=protocol['declination_tolerance_deg'],inclination_deg=protocol['inclination_tolerance_deg'],strength_gauss=protocol['strength_tolerance_gauss'])
++    values,checks=summarize([r[-3:]for r in valid],expected,limits)
++    errors_at_stamp=[abs(r[2]-r[1])for r in valid]
++    checkmap=loaded_library(m)
++    (args.output/'gazebo_maps_after.txt').write_text(checkmap.pop('gazebo_maps'))
++    passed=all(checks.values())and not errors and not any(r[6]for r in rows)
++    result=dict(passed=passed,sitl_manifest=str(args.sitl_manifest.resolve()),process_identity=m['processes'],mapped=mapped,
++        expected=expected,observed=values,checks=checks,limits=limits,samples=len(rows),analyzed_samples=len(valid),errors=errors,
++        max_mag_truth_stamp_difference_s=max(errors_at_stamp),armed_seen=any(r[6]for r in rows),
++        frames='MAVROS FLU Tesla -> true FLU-to-world ENU quaternion -> NED Gauss',
++        no_mode_or_arm_commands=True,source='independent unarmed ROS bag and true pose; not estimated attitude')
++    (args.output/'preflight_validation.json').write_text(json.dumps(result,indent=2)+'\n')
++    print(json.dumps(result,indent=2))
++    if not passed:raise RuntimeError('Magnetic runtime check failed; no flight permitted')
++
++
++if __name__=='__main__':main()
+--- implementation_before/run_estimator_validation.py
++++ sitl/run_estimator_validation.py
+@@ -16,14 +16,26 @@
+ from .reference import DEFAULT_CSV
+ 
+ 
++def require_magnetic_preflight(manifest,report):
++    if not report.get('passed')or report.get('armed_seen')is not False:raise RuntimeError('Unarmed magnetic validation did not pass')
++    if report.get('process_identity')!=manifest['processes']:raise RuntimeError('Magnetic check belongs to a different SITL instance')
++    if report.get('mapped',{}).get('sha256')!=manifest['magnetic_variant']['sha256']:raise RuntimeError('Magnetic check belongs to a different plugin')
++
++
+ def main():
+     p=argparse.ArgumentParser();p.add_argument('--sitl-manifest',type=Path,required=True)
+     p.add_argument('--config',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
++    p.add_argument('--magnetic-preflight',type=Path,help='Required passing same-instance unarmed check for magnetic variant')
+     p.add_argument('--csv',type=Path,default=DEFAULT_CSV);a=p.parse_args()
+     a.output.mkdir(parents=True,exist_ok=True)
+     if(a.output/'implementation_at_run').exists():raise RuntimeError('Use a new output directory')
+     m=json.loads(a.sitl_manifest.read_text());verify_sitl(a.sitl_manifest,m['fcu_url'],m['ros_master_uri'])
+     if'diagnostic_logger'not in m:raise RuntimeError('Diagnostic ULog configuration required before flight')
++    if 'magnetic_variant'in m:
++        if not a.magnetic_preflight:raise RuntimeError('Magnetic variant needs independent unarmed validation before any player')
++        require_magnetic_preflight(m,json.loads(a.magnetic_preflight.read_text()))
++        from .magnetic_preflight import loaded_library
++        loaded_library(m)
+     cfg=json.loads(a.config.read_text())
+     if cfg.get('estimator_observation_hover_s')!=30. or cfg.get('acceleration_feedforward')!='horizontal':raise RuntimeError('This protocol requires 30s observation and unchanged horizontal FF')
+     env=os.environ.copy();env.update(ROS_MASTER_URI=m['ros_master_uri'],ROS_IP='127.0.0.1')
+@@ -31,6 +43,7 @@
+     for src in Path(__file__).parent.glob('*.py'):shutil.copy2(src,snap/src.name)
+     shutil.copy2(a.config,snap/'precontact_config.json');shutil.copy2(a.csv,snap/'reference.csv')
+     shutil.copy2(m['diagnostic_logger']['path'],snap/'logger_topics.txt')
++    if a.magnetic_preflight:shutil.copy2(a.magnetic_preflight,snap/'magnetic_preflight.json')
+     (snap/'source_sha256.json').write_text(json.dumps({x.name:hashlib.sha256(x.read_bytes()).hexdigest()for x in snap.iterdir()},indent=2)+'\n')
+     topics=['/clock','/mavros/state','/mavros/extended_state','/mavros/estimator_status',
+         '/mavros/local_position/pose','/mavros/local_position/velocity_local','/mavros/local_position/odom',
+--- /dev/null
++++ quadcopter_hook_onedof/tests/test_sitl_magnetic_validation.py
+@@ -0,0 +1,47 @@
++import copy
++import unittest
++import numpy as np
++from quadcopter_hook_onedof.sitl.magnetic_preflight import summarize
++from quadcopter_hook_onedof.sitl.run_estimator_validation import require_magnetic_preflight
++from quadcopter_hook_onedof.sitl.estimator_validation_analysis import local_position_in_origin,unproject
++from quadcopter_hook_onedof.sitl.xy_tracking_analysis import project
++
++
++class MagneticValidationTests(unittest.TestCase):
++    def test_distant_hil_origin_requires_inverse_projection(self):
++        ne=project([47.397742],[8.545594],0,0)
++        data=dict(x=ne[:,0],y=ne[:,1],z=np.array([-488.]),ref_lat=np.array([0.]),ref_lon=np.array([0.]),ref_alt=np.array([0.]))
++        actual=local_position_in_origin(data,[47.397742,8.545594,488.])
++        np.testing.assert_allclose(actual,0,atol=1e-8)
++
++    def test_inverse_projection_at_native_zero(self):
++        lat,lon=unproject(np.array([0.]),np.array([0.]),np.array([47.]),np.array([8.]))
++        np.testing.assert_allclose(lat,[47.],atol=1e-12)
++        np.testing.assert_allclose(lon,[8.],atol=1e-12)
++
++    def test_runtime_gate_accepts_target_but_rejects_legacy_declination(self):
++        def vector(decl):
++            d,i=np.deg2rad([decl,63.0993042]);return [.4807801247*np.cos(i)*np.cos(d),.4807801247*np.cos(i)*np.sin(d),.4807801247*np.sin(i)]
++        target=dict(declination_deg=2.88828969,inclination_deg=63.0993042,strength_gauss=.4807801247)
++        limits=dict(declination_deg=.12,inclination_deg=.12,strength_gauss=.0006)
++        _,checks=summarize([vector(2.88828969)]*100,target,limits)
++        self.assertTrue(all(checks.values()))
++        _,checks=summarize([vector(2.563678265)]*100,target,limits)
++        self.assertFalse(checks['declination_deg'])
++
++    def test_failed_or_armed_magnetic_gate_cannot_start_player(self):
++        manifest=dict(processes=dict(px4=123),magnetic_variant=dict(sha256='digest'))
++        report=dict(passed=True,armed_seen=False,process_identity=dict(px4=123),mapped=dict(sha256='digest'))
++        require_magnetic_preflight(manifest,report)
++        for key,value in [('passed',False),('armed_seen',True)]:
++            bad=copy.deepcopy(report);bad[key]=value
++            with self.assertRaises(RuntimeError):require_magnetic_preflight(manifest,bad)
++
++    def test_foreign_instance_or_plugin_cannot_reuse_ground_check(self):
++        manifest=dict(processes=dict(px4=123),magnetic_variant=dict(sha256='digest'))
++        for process,digest in [(124,'digest'),(123,'other')]:
++            report=dict(passed=True,armed_seen=False,process_identity=dict(px4=process),mapped=dict(sha256=digest))
++            with self.assertRaises(RuntimeError):require_magnetic_preflight(manifest,report)
++
++
++if __name__=='__main__':unittest.main()

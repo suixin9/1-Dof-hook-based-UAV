@@ -1,0 +1,32 @@
+{
+  "mujoco": "2.1.5",
+  "control_dt_s": 0.01,
+  "dynamic_solref": [
+    0.005,
+    1.0
+  ],
+  "short_tp_s": 0.4,
+  "long_tp_s": 2.67,
+  "long_initial_beta_deg": 0.36588056978072814,
+  "long_distance_m": 2.0,
+  "payload_mass_kg": 0.0608,
+  "target_center": [
+    1.0,
+    0.0,
+    0.17327223230631356
+  ],
+  "target_radius": 0.014697674136651257,
+  "target_normal_tolerance": 0.005,
+  "short_gate_passed": true,
+  "candidate_minimum_including_center": "center",
+  "selected_distinct_region_candidate": "upper",
+  "timestep_recheck": "upper",
+  "frozen_source_sha256": {
+    "hook_scenario_phase1.xml": "4a869ee4e8a18849c2026eeb837d034970ddeee331d671d4d6b7bd619596dd38",
+    "protocol.json": "ef5cf342a203ee8774f04883f187a36b36f6a2091986d2581cf12afafcbdc026",
+    "reference_HT-Center.npz": "838ff906625883d00415e3d6488cd21f193b5ac5a1e5d3aa26ed18c205a97f13",
+    "reference_HT-Region.npz": "4e287990b84a17e46729780d2f2037fc5ba98e5aac418d549fb9334c7e5d49dc",
+    "GeomControl.py": "e0ddd725eea80fbe5e14bd6846041f34a963f51dcc1a8a6573db69cf6b8dd14f",
+    "RobustGeomControl.py": "7ea6f29963d202a5d1e97096be96d637029fffb6ed8c58670af503f85a2e4dab"
+  }
+}

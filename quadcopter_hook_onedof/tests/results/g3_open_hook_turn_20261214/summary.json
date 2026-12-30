@@ -1,0 +1,335 @@
+{
+  "success": {
+    "trial": 0,
+    "method_key": "ht",
+    "method": "Hook tip without hovering",
+    "source_npz": "rollout.npz",
+    "success": true,
+    "primary_failure": "",
+    "failure_flags": "",
+    "warning_count": 0,
+    "approach_grasp_s": 6.836382881293908,
+    "lifting_s": 0.4009887163570225,
+    "total_s": 7.23737159765093,
+    "metric_window_end_s": 7.23737159765093,
+    "planned_end_s": 8.4,
+    "planned_lift_start_s": 6.15,
+    "hover_departure_s": null,
+    "com_rmse_mm": 26.440896970932574,
+    "crossing_radial_mm": 1.6149507085141643,
+    "crossing_time_s": 6.010400253767919,
+    "crossing_left_s": 6.01,
+    "crossing_right_s": 6.0105,
+    "crossing_disk_y_mm": 0.35163823237491965,
+    "crossing_disk_z_mm": -1.5762031418769105,
+    "crossing_tip_vx_mps": 1.1781800851029247,
+    "first_hook_contact_s": 6.0235,
+    "first_contact_tip_vx_mps": 1.1944509257104787,
+    "first_contact_com_vx_mps": 1.0082160130000222,
+    "first_contact_tip_speed_mps": 1.194505364435041,
+    "peak_contact_force_N": 2.62013597891473,
+    "peak_joint_deg": 33.51679461690521,
+    "peak_inertial_rod_deg": 29.360335880178727,
+    "min_axial_force_N": -0.11284886441231734,
+    "max_penetration_full_rollout_mm": 0.810244774722739,
+    "contact_fraction_after_planned_lift": 0.9605,
+    "contact_fraction_final": 1.0,
+    "height_target_held_final_window": true,
+    "max_payload_clearance_m": 0.3260479390496568,
+    "final_payload_clearance_m": 0.3260479390496568
+  },
+  "validation": {
+    "obstacle_contact_count": 0,
+    "obstacle_horizontal_clearance_lower_bound_m": {
+      "drone": {
+        "obstacle_1": 0.12727542159459765,
+        "obstacle_2": 0.40742785680158977
+      },
+      "rod": {
+        "obstacle_1": 0.3358803703875715,
+        "obstacle_2": 0.6413438361593213
+      },
+      "hook": {
+        "obstacle_1": 0.3391904801865699,
+        "obstacle_2": 0.6772306438180038
+      },
+      "load": {
+        "obstacle_1": 2.825239577521092,
+        "obstacle_2": 1.5157352195991771
+      }
+    },
+    "actuator_control_ranges": [
+      [
+        0.0,
+        20.0
+      ],
+      [
+        -0.3,
+        0.3
+      ],
+      [
+        -0.3,
+        0.3
+      ],
+      [
+        -0.3,
+        0.3
+      ]
+    ],
+    "applied_thrust_min_N": 5.841494655928456,
+    "applied_thrust_max_N": 6.866985143100963,
+    "applied_absolute_body_torque_max_Nm": [
+      0.022984427562677923,
+      0.05121376082509932,
+      0.007638338023070307
+    ],
+    "precontact_min_axial_force_N": 0.01158145158723773,
+    "ht_pva_precontact_min_axial_force_N": 0.013379364202498245,
+    "reference_joins": [
+      {
+        "time_s": 1.45,
+        "continuous_through_derivative": 4,
+        "xyz_derivative_difference_norm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time_s": 2.4,
+        "continuous_through_derivative": 4,
+        "xyz_derivative_difference_norm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time_s": 3.5,
+        "continuous_through_derivative": 4,
+        "xyz_derivative_difference_norm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time_s": 4.05,
+        "continuous_through_derivative": 4,
+        "xyz_derivative_difference_norm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time_s": 4.8,
+        "continuous_through_derivative": 4,
+        "xyz_derivative_difference_norm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time_s": 6.15,
+        "continuous_through_derivative": 2,
+        "xyz_derivative_difference_norm": [
+          0.0,
+          0.0,
+          0.0,
+          2.2662308949301275,
+          4.786813161897338
+        ]
+      },
+      {
+        "time_s": 6.199999999999999,
+        "continuous_through_derivative": 3,
+        "xyz_derivative_difference_norm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          58.13907348207751
+        ]
+      }
+    ],
+    "actual_phase_transitions": [
+      {
+        "event": "ht_pva_join",
+        "time_s": 4.8,
+        "attitude_xyz_deg": [
+          -0.3136697064565006,
+          -0.16524850273088057,
+          -0.0043796573471990945
+        ],
+        "rod_angle_deg": -15.649282896210646,
+        "hinge_rate_rad_s": -2.0107493192489136,
+        "body_step_rotation_deg": 0.031303935669563486
+      },
+      {
+        "event": "first_hook_contact",
+        "time_s": 6.0235,
+        "attitude_xyz_deg": [
+          0.014801355521140746,
+          -2.1953106110128435,
+          -0.0006002486960654096
+        ],
+        "rod_angle_deg": -6.9497625072958185,
+        "hinge_rate_rad_s": -0.9896952032671791,
+        "body_step_rotation_deg": 0.01731603126815646
+      },
+      {
+        "event": "planned_lift_start",
+        "time_s": 6.15,
+        "attitude_xyz_deg": [
+          -0.02108692155360322,
+          -1.8901309034141174,
+          0.0028203523866596808
+        ],
+        "rod_angle_deg": -18.469728048487397,
+        "hinge_rate_rad_s": 1.3199502154993874,
+        "body_step_rotation_deg": 0.003846590726263407
+      }
+    ],
+    "reference_peak_thrust_N": 6.3148460591568,
+    "actual_max_airborne_lateral_deviation_to_capture_m": 0.0050024236558335634,
+    "final_half_second_payload_clearance_range_m": [
+      0.2837339940934628,
+      0.3260479390496568
+    ],
+    "final_payload_speed_mps": 0.3408266957876222
+  },
+  "mujoco_version": "2.1.5",
+  "physics_step_s": 0.0005,
+  "control_period_s": 0.01,
+  "nominal_pva_join_time_s": 4.8,
+  "nominal_plane_time_s": 6.0,
+  "planned_lift_start_s": 6.15,
+  "compact_lift_join_s": 6.199999999999999,
+  "manual_waypoints": [
+    [
+      0.0,
+      [
+        -2.35,
+        1.45
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      1.45,
+      [
+        -1.66,
+        1.4
+      ],
+      [
+        0.57,
+        -0.27
+      ],
+      [
+        -0.17,
+        -0.39
+      ]
+    ],
+    [
+      2.4,
+      [
+        -1.24,
+        0.78
+      ],
+      [
+        0.36,
+        -0.75
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      3.5,
+      [
+        -0.85,
+        0.08
+      ],
+      [
+        0.41,
+        -0.34
+      ],
+      [
+        0.15,
+        0.55
+      ]
+    ],
+    [
+      4.05,
+      [
+        -0.635,
+        0.0
+      ],
+      [
+        0.57,
+        0.0
+      ],
+      [
+        0.1,
+        0.0
+      ]
+    ]
+  ],
+  "yaw_waypoints_time_angle_rate_deg": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.45,
+      -25.0,
+      -27.0
+    ],
+    [
+      2.4,
+      -58.0,
+      0.0
+    ],
+    [
+      3.5,
+      -14.0,
+      32.0
+    ],
+    [
+      4.05,
+      0.0,
+      0.0
+    ]
+  ],
+  "archived_reference_join_time_s": 0.75,
+  "paper_target_velocity_mps": 1.0,
+  "paper_target_acceleration_mps2": 0.75,
+  "scene_path": "assets/g3_open_hook_turn.xml",
+  "payload_model_path": "tests/results/hook_aperture_validation_20261208/models/G3.xml",
+  "paper_keyframe_transparency": 0.2,
+  "inputs_sha256": {
+    "assets/g3_open_hook_turn.xml": "b868e334314840702c0210ebb37d16aa2457b679e5bb4803098921f74767ca3f",
+    "tests/results/hook_aperture_validation_20261208/models/G3.xml": "5441b02e76fc61dd766754fd297152c6b755feb0b69164852f57c7925d640709",
+    "tests/results/g3_closed_ring_optimized_paper_20261208/references/ax+0.75_t00_0.5ms.npz": "158c1f1b4ed9cfe6f6f56e8e362d41e1f8a74016d296564f79aa3441b604fa5e"
+  }
+}

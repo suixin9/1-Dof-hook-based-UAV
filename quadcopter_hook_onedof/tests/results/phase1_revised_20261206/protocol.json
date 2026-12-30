@@ -1,0 +1,59 @@
+{
+  "geometry": {
+    "length": 0.3999999999999999,
+    "pivot_offset": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "tip_offset": [
+      0.0285784131894717,
+      3.880108957148159e-18,
+      -0.08349992365397352
+    ],
+    "axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "hanging_mass": 0.0014000000000000002
+  },
+  "disk": {
+    "center": [
+      1.0,
+      0.0,
+      0.17327223230631356
+    ],
+    "basis": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "normal": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "radius": 0.014697674136651257,
+    "normal_tolerance": 0.005,
+    "opening_radius": 0.019697674136651258,
+    "tip_radius": 0.005
+  },
+  "selected_candidate": "upper",
+  "rejected_candidates": {},
+  "approach_time_s": 0.4,
+  "initial_speed_mps": 1.5,
+  "control_period_s": 0.01,
+  "mujoco_version": "2.1.5",
+  "payload_mass_kg": 0.0608,
+  "timestep_recheck": "HT-Region"
+}

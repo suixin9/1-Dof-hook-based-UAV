@@ -1,0 +1,44 @@
+{
+  "protected_file_count": 263,
+  "protected_changed": [],
+  "assets": {
+    "/home/sx/PX4-Autopilot/build/px4_sitl_default/bin/px4": {
+      "old": "84ce6e4338f9bf082cedfdff9d925547e20ab36807fb57e7040bd2df74576eaf",
+      "new": "84ce6e4338f9bf082cedfdff9d925547e20ab36807fb57e7040bd2df74576eaf",
+      "current": "84ce6e4338f9bf082cedfdff9d925547e20ab36807fb57e7040bd2df74576eaf"
+    },
+    "/home/sx/PX4-Autopilot/Tools/sitl_gazebo/worlds/empty.world": {
+      "old": "26fa1651862737227d1fcaf3ac4808d06609c74debe733ad313fd93c7a29134b",
+      "new": "26fa1651862737227d1fcaf3ac4808d06609c74debe733ad313fd93c7a29134b",
+      "current": "26fa1651862737227d1fcaf3ac4808d06609c74debe733ad313fd93c7a29134b"
+    },
+    "/home/sx/PX4-Autopilot/Tools/sitl_gazebo/models/iris/iris.sdf": {
+      "old": "366bf1264ce86c0c65b837a5323410c7cd695b0ffa23cdd29e6c52f6315dc00e",
+      "new": "366bf1264ce86c0c65b837a5323410c7cd695b0ffa23cdd29e6c52f6315dc00e",
+      "current": "366bf1264ce86c0c65b837a5323410c7cd695b0ffa23cdd29e6c52f6315dc00e"
+    }
+  },
+  "assets_unchanged": true,
+  "owned_process_status": {
+    "px4": {
+      "recorded_pid": 59954,
+      "same_process_still_running": false
+    },
+    "gazebo": {
+      "recorded_pid": 59953,
+      "same_process_still_running": false
+    },
+    "mavros": {
+      "recorded_pid": 60518,
+      "same_process_still_running": false
+    }
+  },
+  "history_and_planner_controller_unchanged": true,
+  "completed_flight_count": 1,
+  "extra_trial_executed": false,
+  "source_seal_scope": "Current reviewed sources; actual flight implementation separately frozen in flight/implementation_at_run",
+  "notes": [
+    "No truth input to control; tests and archived player confirm source separation.",
+    "Parameter events at HRT0.2s are startup configuration; no observation or flight parameter events."
+  ]
+}

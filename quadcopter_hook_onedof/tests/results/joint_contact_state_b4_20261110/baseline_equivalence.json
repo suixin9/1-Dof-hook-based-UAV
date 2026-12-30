@@ -1,0 +1,16 @@
+[
+  {
+    "seed_index": 0,
+    "contact_time_error_s": 0.0,
+    "qpos_max_abs_error": 0.0,
+    "qvel_max_abs_error": 0.0,
+    "normal_speed_error_mps": 0.0
+  },
+  {
+    "seed_index": 1,
+    "contact_time_error_s": 0.0,
+    "qpos_max_abs_error": 0.0,
+    "qvel_max_abs_error": 0.0,
+    "normal_speed_error_mps": 0.0
+  }
+]

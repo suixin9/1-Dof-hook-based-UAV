@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1097.28pt" height="553.247687pt" viewBox="0 0 1097.28 553.247687" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-12T16:10:46.294634</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.5.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 553.247687 
+L 1097.28 553.247687 
+L 1097.28 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 223.34043 293.883048 
+Q 207.823494 264.526326 193.508217 237.44304 
+" clip-path="url(#p6ae355d1ad)" style="fill: none; stroke: #0072b2; stroke-width: 2.3; stroke-linecap: round"/>
+    <path d="M 193.669845 244.596632 
+L 193.508217 237.44304 
+L 199.328067 241.605893 
+L 193.669845 244.596632 
+z
+" clip-path="url(#p6ae355d1ad)" style="fill: #0072b2; stroke: #0072b2; stroke-width: 2.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 226.727735 294.283188 
+Q 241.664684 277.327526 254.901819 262.301406 
+" clip-path="url(#p6ae355d1ad)" style="fill: none; stroke: #e69f00; stroke-width: 2.3; stroke-linecap: round"/>
+    <path d="M 248.270091 264.988446 
+L 254.901819 262.301406 
+L 253.072414 269.219012 
+L 248.270091 264.988446 
+z
+" clip-path="url(#p6ae355d1ad)" style="fill: #e69f00; stroke: #e69f00; stroke-width: 2.3; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 97.44 138.6144 
+L 123.222857 211.17312 
+L 120 296.53632 
+L 152.228571 343.48608 
+L 210.24 339.21792 
+L 229.577143 296.53632 
+" clip-path="url(#p6ae355d1ad)" style="fill: none; stroke: #0072b2; stroke-width: 10; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 242.468571 424.58112 
+L 239.245714 343.48608 
+L 219.908571 296.53632 
+L 187.68 279.46368 
+L 161.897143 305.07264 
+" clip-path="url(#p6ae355d1ad)" style="fill: none; stroke: #e69f00; stroke-width: 10; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <!-- $v_n$ -->
+    <g style="fill: #0072b2" transform="translate(145.782857 219.70944)">
+     <text>
+      <tspan style="font: oblique 17px 'DejaVu Sans'" x="0" y="-0.703125">v</tspan>
+      <tspan style="font: oblique 11.9px 'DejaVu Sans'" x="10.060547" y="2.0859375">n</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_2">
+    <!-- $v_t$ -->
+    <g style="fill: #e69f00" transform="translate(261.805714 253.85472)">
+     <text>
+      <tspan style="font: oblique 17px 'DejaVu Sans'" x="0" y="-0.703125">v</tspan>
+      <tspan style="font: oblique 11.9px 'DejaVu Sans'" x="10.060547" y="2.0859375">t</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_4">
+    <path d="M 263.961186 158.111941 
+Q 247.009983 226.354636 230.516971 292.752728 
+" style="fill: none; stroke: #009e73; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 234.003326 288.672859 
+L 230.516971 292.752728 
+L 229.344889 287.515723 
+" style="fill: none; stroke: #009e73; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <text style="fill: #009e73; font: 12px 'sans-serif'; text-anchor: start" x="242.468571" y="151.41888" transform="rotate(-0, 242.468571, 151.41888)">开口方向</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #666666; font: 14px 'sans-serif'; text-anchor: middle" x="168.342857" y="497.13984" transform="rotate(-0, 168.342857, 497.13984)">接触位置 · 法向/切向相对速度</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #263238; font: 700 21px 'sans-serif'; text-anchor: middle" x="168.342857" y="64.592" transform="rotate(-0, 168.342857, 64.592)">① 首次物理接触</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 224.742857 304.219008 
+C 226.281338 304.219008 227.757014 303.409512 228.844885 301.968801 
+C 229.932755 300.52809 230.544 298.573793 230.544 296.53632 
+C 230.544 294.498847 229.932755 292.54455 228.844885 291.103839 
+C 227.757014 289.663128 226.281338 288.853632 224.742857 288.853632 
+C 223.204376 288.853632 221.7287 289.663128 220.64083 291.103839 
+C 219.552959 292.54455 218.941714 294.498847 218.941714 296.53632 
+C 218.941714 298.573793 219.552959 300.52809 220.64083 301.968801 
+C 221.7287 303.409512 223.204376 304.219008 224.742857 304.219008 
+z
+" clip-path="url(#p6ae355d1ad)" style="fill: #d55e00; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_6">
+    <path d="M 542.194286 304.219008 
+C 543.732767 304.219008 545.208443 303.409512 546.296313 301.968801 
+C 547.384184 300.52809 547.995429 298.573793 547.995429 296.53632 
+C 547.995429 294.498847 547.384184 292.54455 546.296313 291.103839 
+C 545.208443 289.663128 543.732767 288.853632 542.194286 288.853632 
+C 540.655805 288.853632 539.180129 289.663128 538.092258 291.103839 
+C 537.004388 292.54455 536.393143 294.498847 536.393143 296.53632 
+C 536.393143 298.573793 537.004388 300.52809 538.092258 301.968801 
+C 539.180129 303.409512 540.655805 304.219008 542.194286 304.219008 
+z
+" clip-path="url(#p9a2cbc4e31)" style="fill: #d55e00; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 580.868571 298.243584 
+C 582.065168 298.243584 583.212916 297.613976 584.059037 296.493423 
+C 584.905159 295.37287 585.380571 293.852861 585.380571 292.26816 
+C 585.380571 290.683459 584.905159 289.16345 584.059037 288.042897 
+C 583.212916 286.922344 582.065168 286.292736 580.868571 286.292736 
+C 579.671975 286.292736 578.524227 286.922344 577.678106 288.042897 
+C 576.831984 289.16345 576.356571 290.683459 576.356571 292.26816 
+C 576.356571 293.852861 576.831984 295.37287 577.678106 296.493423 
+C 578.524227 297.613976 579.671975 298.243584 580.868571 298.243584 
+z
+" clip-path="url(#p9a2cbc4e31)" style="fill: #d55e00; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 477.737143 138.6144 
+L 503.52 211.17312 
+L 500.297143 296.53632 
+L 532.525714 343.48608 
+L 590.537143 339.21792 
+L 609.874286 296.53632 
+" clip-path="url(#p9a2cbc4e31)" style="fill: none; stroke: #0072b2; stroke-width: 10; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 609.874286 416.0448 
+L 606.651429 330.6816 
+L 584.091429 279.46368 
+L 548.64 266.6592 
+L 526.08 292.26816 
+" clip-path="url(#p9a2cbc4e31)" style="fill: none; stroke: #e69f00; stroke-width: 10; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 622.216631 222.211247 
+Q 586.172659 254.440067 551.795581 285.178428 
+" style="fill: none; stroke: #d55e00; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 558.267986 283.415483 
+L 551.795581 285.178428 
+L 554.268668 278.942737 
+" style="fill: none; stroke: #d55e00; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <text style="fill: #d55e00; font: 15px 'sans-serif'; text-anchor: start" x="619.542857" y="215.44128" transform="rotate(-0, 619.542857, 215.44128)">滑移</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 644.258329 158.111941 
+Q 627.307126 226.354636 610.814114 292.752728 
+" style="fill: none; stroke: #009e73; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 614.300469 288.672859 
+L 610.814114 292.752728 
+L 609.642032 287.515723 
+" style="fill: none; stroke: #009e73; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="fill: #009e73; font: 12px 'sans-serif'; text-anchor: start" x="622.765714" y="151.41888" transform="rotate(-0, 622.765714, 151.41888)">开口方向</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #666666; font: 14px 'sans-serif'; text-anchor: middle" x="548.64" y="497.13984" transform="rotate(-0, 548.64, 497.13984)">接触几何变化 · 滑移 · 进入历时</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #263238; font: 700 21px 'sans-serif'; text-anchor: middle" x="548.64" y="64.592" transform="rotate(-0, 548.64, 64.592)">② 内侧进入</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_10">
+    <path d="M 912.822857 306.336363 
+Q 912.822857 268.790054 912.822857 234.03883 
+" clip-path="url(#p45f6cea34d)" style="fill: none; stroke: #009e73; stroke-width: 2.5; stroke-linecap: round"/>
+    <path d="M 909.622857 240.43883 
+L 912.822857 234.03883 
+L 916.022857 240.43883 
+L 909.622857 240.43883 
+z
+" clip-path="url(#p45f6cea34d)" style="fill: #009e73; stroke: #009e73; stroke-width: 2.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 964.388571 393.432722 
+Q 964.388571 424.579129 964.388571 452.930452 
+" clip-path="url(#p45f6cea34d)" style="fill: none; stroke: #d55e00; stroke-width: 2.5; stroke-linecap: round"/>
+    <path d="M 967.588571 446.530452 
+L 964.388571 452.930452 
+L 961.188571 446.530452 
+L 967.588571 446.530452 
+z
+" clip-path="url(#p45f6cea34d)" style="fill: #d55e00; stroke: #d55e00; stroke-width: 2.5; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 858.034286 138.6144 
+L 883.817143 211.17312 
+L 880.594286 296.53632 
+L 912.822857 343.48608 
+L 970.834286 339.21792 
+L 990.171429 296.53632 
+" clip-path="url(#p45f6cea34d)" style="fill: none; stroke: #0072b2; stroke-width: 10; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 970.834286 424.58112 
+L 967.611429 334.94976 
+L 945.051429 296.53632 
+L 912.822857 300.80448 
+L 893.485714 330.6816 
+" clip-path="url(#p45f6cea34d)" style="fill: none; stroke: #e69f00; stroke-width: 10; stroke-linecap: round"/>
+   </g>
+   <g id="text_10">
+    <text style="fill: #009e73; font: 14px 'sans-serif'; text-anchor: start" x="922.491429" y="223.9776" transform="rotate(-0, 922.491429, 223.9776)">承载接触力</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #d55e00; font: 14px 'sans-serif'; text-anchor: start" x="974.057143" y="458.7264" transform="rotate(-0, 974.057143, 458.7264)">重力/摆动</text>
+   </g>
+   <g id="patch_12">
+    <path d="M 1024.555472 158.111941 
+Q 1007.604269 226.354636 991.111257 292.752728 
+" style="fill: none; stroke: #009e73; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 994.597612 288.672859 
+L 991.111257 292.752728 
+L 989.939175 287.515723 
+" style="fill: none; stroke: #009e73; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="text_12">
+    <text style="fill: #009e73; font: 12px 'sans-serif'; text-anchor: start" x="1003.062857" y="151.41888" transform="rotate(-0, 1003.062857, 151.41888)">开口方向</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #666666; font: 14px 'sans-serif'; text-anchor: middle" x="928.937143" y="497.13984" transform="rotate(-0, 928.937143, 497.13984)">内侧承载 · 载荷摆动 · 持续保持</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #263238; font: 700 21px 'sans-serif'; text-anchor: middle" x="928.937143" y="64.592" transform="rotate(-0, 928.937143, 64.592)">③ 持续承载</text>
+   </g>
+   <g id="patch_13">
+    <path d="M 912.822857 317.023488 
+C 914.361338 317.023488 915.837014 316.213992 916.924885 314.773281 
+C 918.012755 313.33257 918.624 311.378273 918.624 309.3408 
+C 918.624 307.303327 918.012755 305.34903 916.924885 303.908319 
+C 915.837014 302.467608 914.361338 301.658112 912.822857 301.658112 
+C 911.284376 301.658112 909.8087 302.467608 908.72083 303.908319 
+C 907.632959 305.34903 907.021714 307.303327 907.021714 309.3408 
+C 907.021714 311.378273 907.632959 313.33257 908.72083 314.773281 
+C 909.8087 316.213992 911.284376 317.023488 912.822857 317.023488 
+z
+" clip-path="url(#p45f6cea34d)" style="fill: #009e73; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+  </g>
+  <g id="text_15">
+   <text style="fill: #263238; font: 38px 'sans-serif'; text-anchor: middle" x="366.624" y="281.922625" transform="rotate(-0, 366.624, 281.922625)">→</text>
+  </g>
+  <g id="text_16">
+   <text style="fill: #263238; font: 38px 'sans-serif'; text-anchor: middle" x="736.416" y="281.922625" transform="rotate(-0, 736.416, 281.922625)">→</text>
+  </g>
+  <g id="text_17">
+   <text style="font: 700 27px 'sans-serif'; text-anchor: middle" x="548.64" y="28.745156" transform="rotate(-0, 548.64, 28.745156)">动态捕获的三个力学阶段</text>
+  </g>
+  <g id="text_18">
+   <text style="fill: #666666; font: 11px 'sans-serif'; text-anchor: middle" x="548.64" y="543.528" transform="rotate(-0, 548.64, 543.528)">蓝色：无人机挂钩；橙色：载荷挂钩。示意方向依据当前胶囊几何简化，实验状态见 B3。</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p6ae355d1ad">
+   <rect x="7.2" y="74.592" width="322.285714" height="426.816"/>
+  </clipPath>
+  <clipPath id="p9a2cbc4e31">
+   <rect x="387.497143" y="74.592" width="322.285714" height="426.816"/>
+  </clipPath>
+  <clipPath id="p45f6cea34d">
+   <rect x="767.794286" y="74.592" width="322.285714" height="426.816"/>
+  </clipPath>
+ </defs>
+</svg>

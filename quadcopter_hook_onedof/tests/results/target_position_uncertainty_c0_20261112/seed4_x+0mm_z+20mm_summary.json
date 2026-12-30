@@ -1,0 +1,142 @@
+{
+  "trial": "seed4_x+0mm_z+20mm",
+  "seed_index": 4,
+  "random_seed": 14179632074611195678,
+  "target_dx_mm": 0,
+  "target_dz_mm": 20,
+  "support_plane_dz_mm": 20,
+  "physics_timestep_s": 0.0005,
+  "end_time_s": 4.8,
+  "initial_disturbance": {
+    "drone_pos": [
+      -0.00618845339877387,
+      0.0007627273710163526,
+      0.008901965141297158
+    ],
+    "drone_vel": [
+      -0.027005932656136582,
+      0.02676712885738665,
+      0.028849813554917177
+    ],
+    "theta": -0.019551213122001948,
+    "alpha": 0.05064803668635212
+  },
+  "initial_load_qpos_xyz_m": [
+    0.0,
+    0.0,
+    0.02
+  ],
+  "load_at_3p9": {
+    "qpos_xyz_m": [
+      -2.93235018327605e-09,
+      -2.3349591045292382e-12,
+      0.06989222366141239
+    ],
+    "qvel_xyz_mps": [
+      -5.772510415835503e-18,
+      5.1174598259223505e-17,
+      6.8778315477414736e-15
+    ]
+  },
+  "first_detected_contact_s": 4.20300000000039,
+  "first_physical_contact_s": 4.2025000000003905,
+  "first_contact_pair": "4/16",
+  "first_contact_point_world_m": [
+    -0.029551334548154316,
+    0.0009833133254031803,
+    0.2031191144998345
+  ],
+  "first_contact_point_target_hook_m": [
+    -0.0010068455306641764,
+    -0.029550657364735465,
+    0.08322686463033632
+  ],
+  "first_contact_normal_world": [
+    0.9030533425629925,
+    -0.21124570679984084,
+    -0.3739918606660342
+  ],
+  "first_contact_normal_target_hook": [
+    0.21196476531845204,
+    0.9028851673233987,
+    -0.37399105990770976
+  ],
+  "first_contact_normal_closing_speed_mps": 1.1176423339843853,
+  "first_contact_tangential_speed_mps": 0.5367404787963489,
+  "first_contact_hinge_angle_rad": -0.0526410829878095,
+  "first_contact_hinge_rate_rad_s": -0.5354798457960493,
+  "first_contact_normal_force_n": 0.17721207508858322,
+  "first_contact_penetration_mm": 0.49987832504603225,
+  "first_contact_tracking_position_error_m": 0.006207675365144899,
+  "first_contact_tracking_velocity_error_mps": 0.05258921714445445,
+  "first_contact_preimpact_qpos": [
+    -0.029895918079587934,
+    0.0010221544638629398,
+    0.6454351487211826,
+    0.9995257825699266,
+    -1.0003825596681468e-07,
+    0.03079301833049922,
+    2.5168233958065607e-07,
+    -0.0526410829878095,
+    -2.932350184583473e-09,
+    -2.334943130404251e-12,
+    0.06989222366141239,
+    0.9999999999999017,
+    -3.5312648436982843e-10,
+    4.434441093043273e-07,
+    7.261353638719134e-18
+  ],
+  "first_contact_preimpact_qvel": [
+    1.2491324006213178,
+    5.269604383750305e-07,
+    0.0053412535387375405,
+    -1.970901008816983e-05,
+    0.5565038086407954,
+    1.9432886032471563e-07,
+    -0.5354798457960493,
+    -6.412947342471216e-18,
+    5.10889777385758e-17,
+    6.8772801375795156e-15,
+    -9.463257541478282e-16,
+    -7.954141811102697e-17,
+    2.8916678878441607e-18
+  ],
+  "first_contact_control": [
+    7.064060094911064,
+    3.324642401452335e-05,
+    -0.013163723045621255,
+    1.8846629123033797e-06
+  ],
+  "first_inner_region_s": NaN,
+  "contact_to_inner_entry_ms": NaN,
+  "ever_inner_region": false,
+  "longest_inner_span_s": 0.0,
+  "last_0p1s_inner_ratio": 0.0,
+  "short_window_inner_held": false,
+  "last_physical_hook_contact_before_4p8_s": 4.22150000000038,
+  "physical_hook_contact_duration_4to4p8_ms": 19.5,
+  "final_0p1s_physical_hook_contact_ratio": 0.0,
+  "short_window_status": "no_inner_by_4p8",
+  "first50_resultant_peak_n": 0.3563542113459532,
+  "first50_resultant_integral_ns": 0.0035205115036167855,
+  "entry_window_resultant_peak_n": NaN,
+  "entry_window_resultant_integral_ns": NaN,
+  "max_physics_contact_penetration_mm": 3.891150442056911,
+  "max_sampled_capsule_penetration_mm": 3.890261036618564,
+  "max_weighted_slip_mps": 0.46128612207462993,
+  "contact_pairs_seen": [
+    "3/15",
+    "3/16",
+    "4/15",
+    "4/16"
+  ],
+  "max_control_fraction_of_limit": 0.7138667526862347,
+  "min_control_thrust_n": 5.191891323186216,
+  "final_load_xyz_m": [
+    1.1635509351890231e-05,
+    7.647146178301021e-07,
+    0.06989222366141506
+  ],
+  "final_inside_depth_mm": 226.1457547219134,
+  "final_inner_force_n": 0
+}

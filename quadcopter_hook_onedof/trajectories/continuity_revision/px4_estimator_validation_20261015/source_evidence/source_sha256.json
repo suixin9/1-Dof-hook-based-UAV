@@ -1,0 +1,12 @@
+{
+  "/home/sx/PX4-Autopilot/Tools/sitl_gazebo/models/gps/gps.sdf": "ed28b2b88fb667218d2e9c360fac77bd7cd73b4c620a1bd4237b690ddb146a99",
+  "/home/sx/PX4-Autopilot/Tools/sitl_gazebo/models/iris/iris.sdf": "366bf1264ce86c0c65b837a5323410c7cd695b0ffa23cdd29e6c52f6315dc00e",
+  "/home/sx/PX4-Autopilot/Tools/sitl_gazebo/src/gazebo_gps_plugin.cpp": "128a20dc01e140ebba7e7c889cce5c729aa1a013bcafd3b272ea0360f7a42c75",
+  "/home/sx/PX4-Autopilot/Tools/sitl_gazebo/include/gazebo_gps_plugin.h": "fcaa736262d89575a6084e659500cb8889d6a927c91f1c044eab5587e74f357f",
+  "/opt/ros/noetic/share/mavros/launch/px4_config.yaml": "b515401ae6ba04b5c33731658607044cb5463b33e209914992fe9e6379901a89",
+  "/opt/ros/noetic/share/gazebo_msgs/srv/GetModelState.srv": "a57a6a705779ff62828ed236e291b789b25886feee1d6a7261e009f87e15bd07",
+  "/home/sx/PX4-Autopilot/Tools/sitl_gazebo/src/geo_mag_declination.cpp": "14589d54c8580b25289cd2e928e655e247eeb75f12054f7c709f3e7129679352",
+  "/home/sx/PX4-Autopilot/Tools/sitl_gazebo/src/gazebo_magnetometer_plugin.cpp": "1d5b30ca8849b21f340a46533c1642a6c1a0e61347ccba259ec08a3a6e6e4698",
+  "/home/sx/PX4-Autopilot/src/lib/ecl/geo_lookup/geo_magnetic_tables.hpp": "82c4ed436ca0e4719cbe9f9265a33394fb11139fecb2f7a0f8be743dafb8b575",
+  "/home/sx/PX4-Autopilot/src/lib/ecl/geo_lookup/geo_mag_declination.cpp": "aa777e969104f3dd580ce56ce440a2242cdf0d1d515ccac5254b3afa5f0de003"
+}

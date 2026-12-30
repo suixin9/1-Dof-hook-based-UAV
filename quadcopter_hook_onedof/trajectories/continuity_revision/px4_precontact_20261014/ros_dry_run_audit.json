@@ -1,0 +1,15 @@
+{
+  "default_mode": "dry-run",
+  "exit_code": 0,
+  "reference_nodes": [
+    "/hook_tip_precontact_player_99872_1791990912764"
+  ],
+  "mavros_published_topics": [],
+  "armed_before": false,
+  "armed_after": false,
+  "mode_before": "AUTO.LAND",
+  "mode_after": "AUTO.LAND",
+  "sample_coordinate_frame": 1,
+  "type_mask": 2496,
+  "acceleration_ignored": true
+}

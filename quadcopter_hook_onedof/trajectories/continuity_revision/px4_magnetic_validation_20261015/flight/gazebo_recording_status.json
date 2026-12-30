@@ -1,0 +1,12 @@
+{
+  "samples": 7116,
+  "errors": [],
+  "max_call_wall_s": 0.0021300389998941682,
+  "source_stamp_outside_request_bounds_count": 0,
+  "source_time": "Gazebo ROS API server stamp (sim time); not a client receipt stamp",
+  "accuracy": "Server callback state read; source/physics substep latency checked against ULog HIL truth offline",
+  "pose_frame": "Gazebo world ENU, iris root model origin",
+  "quaternion": "world ENU <- body FLU, xyzw",
+  "linear_and_angular_velocity_frame": "Gazebo world ENU",
+  "no_fcu_commands": true
+}

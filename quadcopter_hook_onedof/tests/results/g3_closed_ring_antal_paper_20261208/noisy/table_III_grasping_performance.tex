@@ -1,0 +1,15 @@
+\begin{table*}[t]
+\centering
+\caption{Comparison of Grasping Performance}
+\label{tab:grasping_performance}
+\begin{tabular}{lrrrr}
+\toprule
+Method & \shortstack{CoM tracking\\RMSE (mm)} & \shortstack{Radial error at target-plane\\crossing (mm) (\(n\))} & \shortstack{Peak contact\\force (N)} & \shortstack{Peak joint\\angle (deg)} \\
+\midrule
+CoM with hovering & \(13.980\pm0.753\) & \(3.597\pm1.131\) (36) & \(0.844\pm0.175\) & \(9.381\pm0.407\) \\
+CoM without hovering & \(36.626\pm0.801\) & \(2.650\pm1.414\) (18) & \(2.646\pm0.308\) & \(27.842\pm1.096\) \\
+Hook tip without hovering & \(34.371\pm0.711\) & \(2.123\pm1.053\) (50) & \(4.951\pm1.272\) & \(28.041\pm1.353\) \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize Mean \(\pm\) sample standard deviation over successful trials. \(n\) is the number of successful trials with a target-plane crossing.}
+\end{table*}

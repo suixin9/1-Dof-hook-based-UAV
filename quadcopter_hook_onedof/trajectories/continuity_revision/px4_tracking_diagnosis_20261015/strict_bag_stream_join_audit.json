@@ -1,0 +1,73 @@
+{
+  "matched_count": 5457,
+  "differing_payload_count": 0,
+  "reference_without_raw": [],
+  "raw_without_reference": 0,
+  "note": "All 5457 unique-header payloads agree; one extra reference-topic message has duplicated header. See complete duplicate payloads.",
+  "duplicate_reference_headers": [
+    {
+      "ros_s": 181.3,
+      "reference": [
+        {
+          "payload": [
+            0.0,
+            8.673617379884035e-19,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2496,
+            1
+          ],
+          "receipt": 181.3,
+          "seq": 4636
+        },
+        {
+          "payload": [
+            0.0,
+            8.673617379884035e-19,
+            1.0,
+            -6.653650905812878e-22,
+            1.5594494310498947e-23,
+            -1.9073634223079297e-21,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2496,
+            1
+          ],
+          "receipt": 181.3,
+          "seq": 4637
+        }
+      ],
+      "raw": [
+        {
+          "payload": [
+            0.0,
+            8.673617379884035e-19,
+            1.0,
+            -6.653650905812878e-22,
+            1.5594494310498947e-23,
+            -1.9073634223079297e-21,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2496,
+            1
+          ],
+          "receipt": 181.3,
+          "seq": 4637
+        }
+      ],
+      "phase": "initial_settle",
+      "trajectory_time": "-1",
+      "identical": false
+    }
+  ]
+}

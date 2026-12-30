@@ -1,0 +1,6 @@
+condition,trial,method_key,success,source_npz
+noisy,1,hover,True,raw/noisy_01_hover.npz
+noisy,9,hover,False,raw/noisy_09_hover.npz
+noisy,3,com,True,raw/noisy_03_com.npz
+noisy,1,com,False,raw/noisy_01_com.npz
+noisy,1,ht,True,raw/noisy_01_ht.npz

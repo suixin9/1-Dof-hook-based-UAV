@@ -1,0 +1,20 @@
+<mujoco model="G3_open_hook_turn_demo">
+  <include file="../tests/results/hook_aperture_validation_20261208/models/G3.xml"/>
+  <compiler meshdir="."/>
+  <asset>
+    <texture name="obstacle_floor_tiles" type="2d" builtin="flat"
+             rgb1="0.99 0.99 0.99" mark="edge" markrgb="0.87 0.88 0.90" width="96" height="96"/>
+    <material name="obstacle_floor_grid" texture="obstacle_floor_tiles" texuniform="true"
+              texrepeat="2 2" reflectance="0" specular="0" emission="0.5"/>
+  </asset>
+  <worldbody>
+    <geom name="obstacle_visual_floor" type="plane" pos="0 0 0.001" size="50 50 0.05"
+          material="obstacle_floor_grid" contype="0" conaffinity="0"/>
+    <geom name="obstacle_1" type="cylinder" pos="-1.98 0.92 0.475" size="0.20 0.475"
+          rgba="0.72 0.74 0.77 1" contype="1" conaffinity="1"/>
+    <geom name="obstacle_2" type="cylinder" pos="-0.43 1.16 0.475" size="0.22 0.475"
+          rgba="0.72 0.74 0.77 1" contype="1" conaffinity="1"/>
+    <camera name="obstacle_side" mode="fixed" pos="0.66 5.22 2.35"
+            xyaxes="-0.98593856 0.16710823 0 -0.06276108 -0.37029035 0.92679345" fovy="37.3"/>
+  </worldbody>
+</mujoco>

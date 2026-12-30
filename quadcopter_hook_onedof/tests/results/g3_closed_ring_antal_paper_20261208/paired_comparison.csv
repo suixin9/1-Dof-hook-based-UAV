@@ -1,0 +1,8 @@
+comparison,left,right,both_success,left_only,right_only,both_fail,paired_exact_p
+clean,com,hover,21,0,29,0,3.725290298461914e-09
+clean,com,ht,21,0,29,0,3.725290298461914e-09
+noisy,com,hover,15,3,21,11,0.0002771615982055664
+noisy,com,ht,18,0,32,0,4.656612873077393e-10
+hover,clean,noisy,36,14,0,0,0.0001220703125
+com,clean,noisy,18,3,0,29,0.25
+ht,clean,noisy,50,0,0,0,1.0

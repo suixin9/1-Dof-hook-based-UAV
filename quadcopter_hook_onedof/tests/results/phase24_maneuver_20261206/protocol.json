@@ -1,0 +1,57 @@
+{
+  "mujoco": "2.1.5",
+  "solref": [
+    0.005,
+    1
+  ],
+  "control_dt_s": 0.01,
+  "payload_mass_kg": 0.0608,
+  "target_center": [
+    1.0,
+    0.0,
+    0.17327223230631356
+  ],
+  "target_radius": 0.014697674136651257,
+  "terminal_vx_mps": 1.5,
+  "transition_s": 0.15,
+  "near_plane_half_width_m": 0.05,
+  "a_distances": [
+    2.0,
+    1.5,
+    1.0,
+    0.75,
+    0.5
+  ],
+  "extra_distance_gate_passed": true,
+  "b_methods": [
+    "COM",
+    "HT-PVA"
+  ],
+  "b_dynamic_terminal_ax_mps2": 2.0,
+  "figure_dynamic_group": [
+    0.75,
+    0.0
+  ],
+  "fine_recheck_group": [
+    0.75,
+    0.0
+  ],
+  "phase23_reused_files": {
+    "tracking/d2.00_a0_COM": "tracking_COM.npz",
+    "tracking/d2.00_a0_HT-PVA": "tracking_HT-PVA.npz",
+    "tracking/d2.00_a0_HT-PVAJS": "tracking_HT-PVAJS.npz",
+    "dynamic/d2.00_a0_COM_0.5ms": "grasp_COM_0.5ms.npz",
+    "dynamic/d2.00_a0_HT-PVA_0.5ms": "grasp_HT-PVA_0.5ms.npz",
+    "dynamic/d2.00_a0_HT-PVAJS_0.5ms": "grasp_HT-PVAJS_0.5ms.npz"
+  },
+  "frozen_sha256": {
+    "scene": "4a869ee4e8a18849c2026eeb837d034970ddeee331d671d4d6b7bd619596dd38",
+    "phase23_protocol": "5df7af6ae3b9d42e9628672c6bbe9890e0f47f6c71ea3684ee89c87b94ada1dc",
+    "phase23_initial": "4d35b29a50276f07457161f7b7e35bcb0bd6bd012c084a7aac07bf8fbeb85c14",
+    "phase21_protocol": "ef5cf342a203ee8774f04883f187a36b36f6a2091986d2581cf12afafcbdc026",
+    "base_controller": "e0ddd725eea80fbe5e14bd6846041f34a963f51dcc1a8a6573db69cf6b8dd14f",
+    "robust_controller": "7ea6f29963d202a5d1e97096be96d637029fffb6ed8c58670af503f85a2e4dab",
+    "approx_reconstruction": "4b131b06d0ceadf30d62453e164e9cb4eac7006e6b5f38fd7650611c3522db13"
+  },
+  "fine_recheck_extra_failure": "d1.00_a0_HT-PVAJS"
+}

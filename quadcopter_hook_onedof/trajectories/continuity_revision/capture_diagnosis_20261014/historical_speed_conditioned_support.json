@@ -1,0 +1,74 @@
+[
+  {
+    "speed": 1.25,
+    "entered_cases": 144,
+    "successful_cases": 38,
+    "observed_success_support_ranges": {
+      "entry_vn": [
+        -0.40787628053838776,
+        0.9238667897166812
+      ],
+      "entry_vt": [
+        -0.5512566321408765,
+        0.01713310518507998
+      ],
+      "entry_beta": [
+        0.18447252859371777,
+        0.5626985360687428
+      ],
+      "entry_dbeta": [
+        -0.3610933090598216,
+        2.655255352613373
+      ]
+    },
+    "warning": "min/max ranges are NOT a rectangular acceptance region; development data, overlap remains"
+  },
+  {
+    "speed": 1.5,
+    "entered_cases": 134,
+    "successful_cases": 41,
+    "observed_success_support_ranges": {
+      "entry_vn": [
+        -0.280001308227095,
+        0.6681528011985928
+      ],
+      "entry_vt": [
+        -0.2726971520260113,
+        0.04546079778295539
+      ],
+      "entry_beta": [
+        0.21064871358122084,
+        0.6142298653030216
+      ],
+      "entry_dbeta": [
+        0.17263875896671604,
+        2.850766715284799
+      ]
+    },
+    "warning": "min/max ranges are NOT a rectangular acceptance region; development data, overlap remains"
+  },
+  {
+    "speed": 1.75,
+    "entered_cases": 133,
+    "successful_cases": 35,
+    "observed_success_support_ranges": {
+      "entry_vn": [
+        -0.6815809072779954,
+        0.9555825626470866
+      ],
+      "entry_vt": [
+        -0.26431807911005456,
+        0.3587649516047712
+      ],
+      "entry_beta": [
+        0.2056716196404656,
+        0.5766368878629714
+      ],
+      "entry_dbeta": [
+        0.5041867264042532,
+        3.3282912522921926
+      ]
+    },
+    "warning": "min/max ranges are NOT a rectangular acceptance region; development data, overlap remains"
+  }
+]

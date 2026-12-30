@@ -1,0 +1,30 @@
+{
+  "source_sha256": {
+    "/home/sx/PX4-Autopilot/Tools/sitl_gazebo/models/iris/iris.sdf": "366bf1264ce86c0c65b837a5323410c7cd695b0ffa23cdd29e6c52f6315dc00e",
+    "/home/sx/PX4-Autopilot/Tools/sitl_gazebo/models/gps/gps.sdf": "ed28b2b88fb667218d2e9c360fac77bd7cd73b4c620a1bd4237b690ddb146a99",
+    "/home/sx/PX4-Autopilot/Tools/sitl_gazebo/worlds/empty.world": "26fa1651862737227d1fcaf3ac4808d06609c74debe733ad313fd93c7a29134b",
+    "/home/sx/PX4-Autopilot/Tools/sitl_gazebo/src/gazebo_gps_plugin.cpp": "128a20dc01e140ebba7e7c889cce5c729aa1a013bcafd3b272ea0360f7a42c75",
+    "/home/sx/PX4-Autopilot/Tools/sitl_gazebo/include/gazebo_gps_plugin.h": "fcaa736262d89575a6084e659500cb8889d6a927c91f1c044eab5587e74f357f",
+    "/home/sx/PX4-Autopilot/Tools/sitl_gazebo/src/gazebo_motor_model.cpp": "bf5c3ee5ee01dcfbbb17a5832c2fb7b98f9f8fcc307b6dc059ede55d0cdb69b1",
+    "/home/sx/PX4-Autopilot/Tools/sitl_gazebo/src/gazebo_mavlink_interface.cpp": "85d26a3640f9514093ed7f332870b32d363f7946ab77b12965c5f977069532de",
+    "/home/sx/PX4-Autopilot/Tools/sitl_gazebo/src/gazebo_groundtruth_plugin.cpp": "8dd9d6bd2c7619f38fa0104b730c8bf5653243d80762bf26ade0eec4b94266a3",
+    "/home/sx/PX4-Autopilot/src/modules/simulator/simulator_mavlink.cpp": "843c1cb93c0046cc39c7d332015e52eec4f0db6c2000cfb24535e7b821196212",
+    "/home/sx/PX4-Autopilot/src/modules/ekf2/EKF2.cpp": "a604a3807d10208d7145546aa63ab83edae483c93b9492a7cbee457f856a0962",
+    "/home/sx/PX4-Autopilot/src/lib/ecl/EKF/ekf.cpp": "f7fa3c1c249dc02f2cd1d9a226972f38723a1dfbdf831038056f84b10060c93c",
+    "/home/sx/PX4-Autopilot/src/lib/ecl/EKF/estimator_interface.h": "176fe05ae05c43106d9c5f1e4cd488f9e72f96687b5661429bcd76fec6d3abb5",
+    "/home/sx/PX4-Autopilot/src/lib/ecl/EKF/control.cpp": "bab7e77d326c6b0def6334bf131941eb9eb8c995de2a6681b0bb99304f35fb3f",
+    "/home/sx/PX4-Autopilot/src/modules/mc_pos_control/PositionControl/PositionControl.cpp": "8bc5a6509b0bbb8df05b2348552d0dc639e72280cc0e5448c6b082018bfad499",
+    "/home/sx/PX4-Autopilot/src/modules/mc_pos_control/MulticopterPositionControl.cpp": "14def4699f764c1ec8ce1d775e5d0e49240a6aa213d51b2b16ddae6343fd8195"
+  },
+  "flight_model_sha_matches": true,
+  "flight_world_sha_matches": true,
+  "model_mass_kg": 1.5499999999999994,
+  "motor_count": 4,
+  "motor_constant": 5.84e-06,
+  "rotor_drag_coefficient": 0.000175,
+  "quasi_hover_omega_rad_s": 806.6585988100829,
+  "quasi_hover_drag_coefficient_per_s": 0.36429743172068274,
+  "motor_time_constant_up_s": 0.0125,
+  "motor_time_constant_down_s": 0.025,
+  "note": "Simulation model and source evidence only; no measured real vehicle limits. Rotor speeds at run were not recorded. Plugin source/current gps dependency was not individually hashed at original run; these copies document current matching environment, not a retrospective proof of every dependency binary/source revision."
+}

@@ -1,0 +1,10 @@
+{
+  "status": "proposed_not_executed_requires_user_confirmation",
+  "one_factor": "Gazebo generated magnetic-field reference model consistent with the existing PX4/ECL table",
+  "reason": "0.324611552 degree local declination-table difference supported by raw magnetometer transformed with true attitude",
+  "scope": "Separate plugin/model build only; first offline check; then at most one matched-protocol SITL diagnostic trial",
+  "keep_unchanged": ["sensor noise", "IMU", "GPS", "PX4 gains and estimator parameters", "C5", "Margin", "1.5m/s contact reference", "30s observation", "strict initialization", "100Hz", "horizontal acceleration FF", "safety checks"],
+  "evaluation": ["predefined hover windows", "roll/pitch/yaw estimate minus truth", "Vy estimate minus truth", "XYZ physical tracking errors", "Y position/velocity consistency", "EKF primary-instance switching"],
+  "limitations": ["one independent noise realization cannot establish precise causality", "no truth-based control", "no real FCU", "no claim the model difference explains all observed biases"],
+  "separate_deferred_question": "GPS nominal5Hz versus observed2.5Hz; audit gating and timestamps separately without changing noise or controller in the same trial"
+}

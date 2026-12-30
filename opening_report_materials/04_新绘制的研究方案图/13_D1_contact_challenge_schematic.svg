@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="907.2pt" height="552.905156pt" viewBox="0 0 907.2 552.905156" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-12T16:10:46.003853</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.5.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 552.905156 
+L 907.2 552.905156 
+L 907.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 196.5015 158.387456 
+L 264.2985 158.387456 
+Q 269.8785 158.387456 269.8785 153.397856 
+L 269.8785 119.718056 
+Q 269.8785 114.728456 264.2985 114.728456 
+L 196.5015 114.728456 
+Q 190.9215 114.728456 190.9215 119.718056 
+L 190.9215 153.397856 
+Q 190.9215 158.387456 196.5015 158.387456 
+z
+" clip-path="url(#peacbbcefaa)" style="fill: #56b4e9; stroke: #0072b2; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 140.004 133.189976 
+C 151.99065 133.189976 163.487971 132.480233 171.963812 131.217059 
+C 180.439654 129.953885 185.202 128.240414 185.202 126.454016 
+C 185.202 124.667619 180.439654 122.954147 171.963812 121.690973 
+C 163.487971 120.427799 151.99065 119.718056 140.004 119.718056 
+C 128.01735 119.718056 116.520029 120.427799 108.044188 121.690973 
+C 99.568346 122.954147 94.806 124.667619 94.806 126.454016 
+C 94.806 128.240414 99.568346 129.953885 108.044188 131.217059 
+C 116.520029 132.480233 128.01735 133.189976 140.004 133.189976 
+L 140.004 133.189976 
+z
+" clip-path="url(#peacbbcefaa)" style="fill: none; stroke: #666666; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 320.796 133.189976 
+C 332.78265 133.189976 344.279971 132.480233 352.755812 131.217059 
+C 361.231654 129.953885 365.994 128.240414 365.994 126.454016 
+C 365.994 124.667619 361.231654 122.954147 352.755812 121.690973 
+C 344.279971 120.427799 332.78265 119.718056 320.796 119.718056 
+C 308.80935 119.718056 297.312029 120.427799 288.836188 121.690973 
+C 280.360346 122.954147 275.598 124.667619 275.598 126.454016 
+C 275.598 128.240414 280.360346 129.953885 288.836188 131.217059 
+C 297.312029 132.480233 308.80935 133.189976 320.796 133.189976 
+L 320.796 133.189976 
+z
+" clip-path="url(#peacbbcefaa)" style="fill: none; stroke: #666666; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 386.64 505.788356 
+L 576.36 505.788356 
+L 576.36 450.902756 
+L 386.64 450.902756 
+z
+" clip-path="url(#peacbbcefaa)" style="fill: #fff3d6; stroke: #e69f00; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 645.902419 236.349956 
+Q 567.991317 236.349956 492.539891 236.349956 
+" clip-path="url(#peacbbcefaa)" style="fill: none; stroke: #d55e00; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 498.939891 239.549956 
+L 492.539891 236.349956 
+L 498.939891 233.149956 
+L 498.939891 239.549956 
+z
+" clip-path="url(#peacbbcefaa)" style="fill: #d55e00; stroke: #d55e00; stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 402.914518 341.728533 
+Q 432.676524 317.429712 460.100193 295.039998 
+" clip-path="url(#peacbbcefaa)" style="fill: none; stroke: #0072b2; stroke-width: 2.7; stroke-linecap: round"/>
+    <path d="M 453.118861 296.608756 
+L 460.100193 295.039998 
+L 457.166401 301.566318 
+L 453.118861 296.608756 
+z
+" clip-path="url(#peacbbcefaa)" style="fill: #0072b2; stroke: #0072b2; stroke-width: 2.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 403.378467 344.723465 
+Q 435.463521 357.347174 464.739484 368.865661 
+" clip-path="url(#peacbbcefaa)" style="fill: none; stroke: #e69f00; stroke-width: 2.7; stroke-linecap: round"/>
+    <path d="M 459.955472 363.544643 
+L 464.739484 368.865661 
+L 457.612263 369.50026 
+L 459.955472 363.544643 
+z
+" clip-path="url(#peacbbcefaa)" style="fill: #e69f00; stroke: #e69f00; stroke-width: 2.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 230.4 228.865556 
+C 235.469673 228.865556 240.522985 228.350722 245.462723 227.330959 
+C 250.40246 226.311195 255.19674 224.793084 259.753332 222.80583 
+" clip-path="url(#peacbbcefaa)" style="fill: none; stroke: #009e73; stroke-width: 2.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 155.07 550.694756 
+L 752.13 550.694756 
+Q 766.08 550.694756 766.08 538.220756 
+L 766.08 505.788356 
+Q 766.08 493.314356 752.13 493.314356 
+L 155.07 493.314356 
+Q 141.12 493.314356 141.12 505.788356 
+L 141.12 538.220756 
+Q 141.12 550.694756 155.07 550.694756 
+z
+" clip-path="url(#peacbbcefaa)" style="fill: #edf6fa; stroke: #0072b2; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 140.004 136.557956 
+L 320.796 136.557956 
+" clip-path="url(#peacbbcefaa)" style="fill: none; stroke: #263238; stroke-width: 4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 230.4 168.990356 
+L 286.2 356.100356 
+" clip-path="url(#peacbbcefaa)" style="fill: none; stroke: #009e73; stroke-width: 8; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 286.2 356.100356 
+L 314.1 386.037956 
+L 369.9 386.037956 
+L 403.38 356.100356 
+L 392.22 326.162756 
+" clip-path="url(#peacbbcefaa)" style="fill: none; stroke: #0072b2; stroke-width: 9; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 475.92 445.913156 
+L 464.76 381.048356 
+L 436.86 341.131556 
+L 397.8 326.162756 
+L 375.48 341.131556 
+" clip-path="url(#peacbbcefaa)" style="fill: none; stroke: #e69f00; stroke-width: 10; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 609.84 430.944356 
+L 598.68 366.079556 
+L 632.16 311.193956 
+L 699.12 301.214756 
+L 738.18 336.141956 
+" clip-path="url(#peacbbcefaa)" style="fill: none; stroke: #666666; stroke-opacity: 0.55; stroke-width: 5; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 230.4 231.360356 
+L 230.4 168.990356 
+" clip-path="url(#peacbbcefaa)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #666666; stroke-width: 1.5"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #263238; font: 16px 'sans-serif'; text-anchor: middle" x="230.4" y="81.672356" transform="rotate(-0, 230.4, 81.672356)">四旋翼机体</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #263238; font: 14px 'sans-serif'; text-anchor: start" x="157.86" y="181.464356" transform="rotate(-0, 157.86, 181.464356)">1-DoF 无源关节</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #009e73; font: 14px 'sans-serif'" transform="translate(189.89497 278.643631)rotate(-75)">40 cm 连接杆</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #0072b2; font: 15px 'sans-serif'; text-anchor: middle" x="347.58" y="410.985956" transform="rotate(-0, 347.58, 410.985956)">无人机挂钩</text>
+   </g>
+   <g id="text_5">
+    <text style="font: 15px 'sans-serif'; text-anchor: middle" x="481.5" y="487.586719" transform="rotate(-0, 481.5, 487.586719)">目标载荷</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #666666; font: 14px 'sans-serif'; text-anchor: middle" x="676.8" y="261.297956" transform="rotate(-0, 676.8, 261.297956)">估计位置</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #e69f00; font: 14px 'sans-serif'; text-anchor: middle" x="442.44" y="261.297956" transform="rotate(-0, 442.44, 261.297956)">真实位置</text>
+   </g>
+   <g id="text_8">
+    <!-- 目标位置误差  $\Delta \mathbf{p}_L$ -->
+    <g style="fill: #d55e00" transform="translate(503.1 206.412356)">
+     <text>
+      <tspan style="font: 15px 'Noto Sans CJK JP'" x="0 14.999985 29.999969 44.999954 59.999939 74.999924 89.999908 93.359894" y="-0.140625">目标位置误差  </tspan>
+      <tspan style="font: 15px 'DejaVu Sans'" x="96.719879" y="-0.140625">Δ</tspan>
+      <tspan style="font: 700 15px 'DejaVu Sans'" x="106.98111" y="-0.140625">p</tspan>
+      <tspan style="font: oblique 10.5px 'DejaVu Sans'" x="117.861969" y="2.3203125">L</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_9">
+    <text style="fill: #d55e00; font: 14px 'sans-serif'; text-anchor: start" x="314.1" y="301.214756" transform="rotate(-0, 314.1, 301.214756)">实际首次接触点</text>
+   </g>
+   <g id="text_10">
+    <!-- 法向 $\mathbf{n},\ v_n$ -->
+    <g style="fill: #0072b2" transform="translate(470.34 281.256356)">
+     <text>
+      <tspan style="font: 14px 'Noto Sans CJK JP'" x="0 13.999985 27.999969" y="-0.953125">法向 </tspan>
+      <tspan style="font: 700 14px 'DejaVu Sans'" x="31.135956" y="-0.953125">n</tspan>
+      <tspan style="font: 14px 'DejaVu Sans'" x="41.102753" y="-0.953125">,</tspan>
+      <tspan style="font: oblique 14px 'DejaVu Sans'" x="52.82634" y="-0.953125">v</tspan>
+      <tspan style="font: oblique 9.8px 'DejaVu Sans'" x="61.111496" y="1.34375">n</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_11">
+    <!-- 切向 $\mathbf{t},\ v_t$ -->
+    <g style="fill: #e69f00" transform="translate(475.92 381.048356)">
+     <text>
+      <tspan style="font: 14px 'Noto Sans CJK JP'" x="0 13.999985 27.999969" y="-0.953125">切向 </tspan>
+      <tspan style="font: 700 14px 'DejaVu Sans'" x="31.135956" y="-0.953125">t</tspan>
+      <tspan style="font: 14px 'DejaVu Sans'" x="37.828339" y="-0.953125">,</tspan>
+      <tspan style="font: oblique 14px 'DejaVu Sans'" x="49.551926" y="-0.953125">v</tspan>
+      <tspan style="font: oblique 9.8px 'DejaVu Sans'" x="57.837082" y="1.34375">t</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_12">
+    <!-- $\alpha$ -->
+    <g style="fill: #009e73" transform="translate(275.04 206.412356)">
+     <text>
+      <tspan style="font: oblique 20px 'DejaVu Sans'" x="0" y="-0.765625">α</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_13">
+    <text style="fill: #263238; font: 700 17px 'sans-serif'; text-anchor: middle" x="453.6" y="526.959791" transform="rotate(-0, 453.6, 526.959791)">机体轨迹跟踪准确  ≠  真实接触位置、法向、相对速度与挂钩相位准确</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #666666; font: 10px 'sans-serif'; text-anchor: end" x="860.94" y="530.736356" transform="rotate(-0, 860.94, 530.736356)">概念示意，不代表实验数据</text>
+   </g>
+   <g id="text_15">
+    <text style="font: 700 27px 'sans-serif'; text-anchor: middle" x="453.6" y="28.745156" transform="rotate(-0, 453.6, 28.745156)">无源挂钩动态捕获的关键难点</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 230.4 177.971636 
+C 233.0637 177.971636 235.61866 177.025312 237.502181 175.34108 
+C 239.385701 173.656849 240.444 171.37222 240.444 168.990356 
+C 240.444 166.608493 239.385701 164.323864 237.502181 162.639632 
+C 235.61866 160.955401 233.0637 160.009076 230.4 160.009076 
+C 227.7363 160.009076 225.18134 160.955401 223.297819 162.639632 
+C 221.414299 164.323864 220.356 166.608493 220.356 168.990356 
+C 220.356 171.37222 221.414299 173.656849 223.297819 175.34108 
+C 225.18134 177.025312 227.7363 177.971636 230.4 177.971636 
+z
+" clip-path="url(#peacbbcefaa)" style="fill: #ffffff; stroke: #263238; stroke-width: 2.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 400.59 350.611796 
+C 402.661767 350.611796 404.648958 349.875766 406.113918 348.565808 
+C 407.578878 347.25585 408.402 345.478917 408.402 343.626356 
+C 408.402 341.773796 407.578878 339.996862 406.113918 338.686904 
+C 404.648958 337.376946 402.661767 336.640916 400.59 336.640916 
+C 398.518233 336.640916 396.531042 337.376946 395.066082 338.686904 
+C 393.601122 339.996862 392.778 341.773796 392.778 343.626356 
+C 392.778 345.478917 393.601122 347.25585 395.066082 348.565808 
+C 396.531042 349.875766 398.518233 350.611796 400.59 350.611796 
+z
+" clip-path="url(#peacbbcefaa)" style="fill: #d55e00; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="peacbbcefaa">
+   <rect x="7.2" y="46.745156" width="892.8" height="498.96"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,9 @@
+{
+  "existing_tests": 83,
+  "new_tests": 11,
+  "total": 94,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "new_log": "unit_tests_scheduler_checked.log"
+}

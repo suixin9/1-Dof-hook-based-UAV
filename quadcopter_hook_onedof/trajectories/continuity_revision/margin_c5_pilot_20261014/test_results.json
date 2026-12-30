@@ -1,0 +1,18 @@
+{
+  "total": 59,
+  "passed": true,
+  "modules": [
+    "test_hook_tip_export",
+    "test_trajectory_feasibility",
+    "test_hook_tip_continuous",
+    "test_mujoco_stage1_analysis",
+    "test_capture_diagnosis",
+    "test_sitl_precontact"
+  ],
+  "original_function_modules": [
+    "test_retention_protocol_unit",
+    "test_phase3_final_protocol_unit"
+  ],
+  "failures": 0,
+  "errors": 0
+}

@@ -1,0 +1,20 @@
+{
+  "planned_event_s": 4.2,
+  "requested_offsets_ms": [
+    -10,
+    0,
+    10
+  ],
+  "pulse_window_s": [
+    3.6,
+    4.0,
+    4.24,
+    4.55
+  ],
+  "pulse_type": "C2 smootherstep rise, constant plateau, C2 smootherstep fall",
+  "fixed_model": "A3-Extended consistent_mass_harder.xml",
+  "reference": "A3 repaired CoM P/V/A plus local X pulse only",
+  "controller": "original RobustGeomControl with unchanged 4.20 s mode switch",
+  "phase_gate_threshold_ms": 3.0,
+  "end_time_s": 13.39
+}

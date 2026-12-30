@@ -1,0 +1,166 @@
+[
+  {
+    "hrt_s": 0.2,
+    "message": "[logger] logger started (mode=all)"
+  },
+  {
+    "hrt_s": 0.2,
+    "message": "[logger] Start file log (type: full)"
+  },
+  {
+    "hrt_s": 0.2,
+    "message": "[logger] [logger] ./log/2026-10-14/16_27_12.ulg"
+  },
+  {
+    "hrt_s": 0.2,
+    "message": "[logger] Opened full log file: ./log/2026-10-14/16_27_12.ulg"
+  },
+  {
+    "hrt_s": 0.2,
+    "message": "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+  },
+  {
+    "hrt_s": 0.2,
+    "message": "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+  },
+  {
+    "hrt_s": 0.204,
+    "message": "[px4] Startup script returned successfully"
+  },
+  {
+    "hrt_s": 0.756,
+    "message": "[ecl/EKF] reset position to last known position"
+  },
+  {
+    "hrt_s": 0.756,
+    "message": "[ecl/EKF] reset position to last known position"
+  },
+  {
+    "hrt_s": 0.756,
+    "message": "[ecl/EKF] reset velocity to zero"
+  },
+  {
+    "hrt_s": 0.756,
+    "message": "[ecl/EKF] reset position to last known position"
+  },
+  {
+    "hrt_s": 0.756,
+    "message": "[ecl/EKF] reset velocity to zero"
+  },
+  {
+    "hrt_s": 0.888,
+    "message": "[mavlink] partner IP: 127.0.0.1"
+  },
+  {
+    "hrt_s": 1.192,
+    "message": "[ecl/EKF] GPS checks passed"
+  },
+  {
+    "hrt_s": 1.196,
+    "message": "[ecl/EKF] GPS checks passed"
+  },
+  {
+    "hrt_s": 1.196,
+    "message": "[ecl/EKF] GPS checks passed"
+  },
+  {
+    "hrt_s": 1.196,
+    "message": "[ecl/EKF] GPS checks passed"
+  },
+  {
+    "hrt_s": 1.196,
+    "message": "[ecl/EKF] GPS checks passed"
+  },
+  {
+    "hrt_s": 4.32,
+    "message": "[ecl/EKF] 4208000: EKF aligned, (baro hgt, IMU buf: 12, OBS buf: 9)"
+  },
+  {
+    "hrt_s": 4.324,
+    "message": "[ecl/EKF] 4212000: EKF aligned, (baro hgt, IMU buf: 12, OBS buf: 9)"
+  },
+  {
+    "hrt_s": 4.528,
+    "message": "[ecl/EKF] 4416000: EKF aligned, (baro hgt, IMU buf: 12, OBS buf: 9)"
+  },
+  {
+    "hrt_s": 4.532,
+    "message": "[ecl/EKF] 4420000: EKF aligned, (baro hgt, IMU buf: 12, OBS buf: 9)"
+  },
+  {
+    "hrt_s": 4.532,
+    "message": "[ecl/EKF] 4424000: EKF aligned, (baro hgt, IMU buf: 12, OBS buf: 9)"
+  },
+  {
+    "hrt_s": 4.536,
+    "message": "[ecl/EKF] 4424000: EKF aligned, (baro hgt, IMU buf: 12, OBS buf: 9)"
+  },
+  {
+    "hrt_s": 5.404,
+    "message": "[ecl/EKF] starting GPS fusion"
+  },
+  {
+    "hrt_s": 5.404,
+    "message": "[ecl/EKF] reset position to GPS"
+  },
+  {
+    "hrt_s": 5.404,
+    "message": "[ecl/EKF] reset velocity to GPS"
+  },
+  {
+    "hrt_s": 5.404,
+    "message": "[ecl/EKF] starting GPS fusion"
+  },
+  {
+    "hrt_s": 5.796,
+    "message": "[ecl/EKF] reset position to GPS"
+  },
+  {
+    "hrt_s": 5.796,
+    "message": "[ecl/EKF] reset velocity to GPS"
+  },
+  {
+    "hrt_s": 5.8,
+    "message": "[ecl/EKF] reset velocity to GPS"
+  },
+  {
+    "hrt_s": 5.8,
+    "message": "[ecl/EKF] starting GPS fusion"
+  },
+  {
+    "hrt_s": 5.8,
+    "message": "[ecl/EKF] reset velocity to GPS"
+  },
+  {
+    "hrt_s": 5.8,
+    "message": "[ecl/EKF] starting GPS fusion"
+  },
+  {
+    "hrt_s": 6.408,
+    "message": "[tone_alarm] home set"
+  },
+  {
+    "hrt_s": 6.52,
+    "message": "[tone_alarm] notify negative"
+  },
+  {
+    "hrt_s": 135.192,
+    "message": "[commander] Armed by external command"
+  },
+  {
+    "hrt_s": 137.016,
+    "message": "[commander] Takeoff detected"
+  },
+  {
+    "hrt_s": 190.572,
+    "message": "[ekf2] primary EKF changed 4 (filter fault) -> 0"
+  },
+  {
+    "hrt_s": 197.508,
+    "message": "[commander] Landing detected"
+  },
+  {
+    "hrt_s": 199.512,
+    "message": "[commander] Disarmed by landing"
+  }
+]

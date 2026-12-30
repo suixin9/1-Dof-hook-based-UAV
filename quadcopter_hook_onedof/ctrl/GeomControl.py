@@ -63,6 +63,7 @@ class GeomControl:
                             target_pos,
                             target_rpy=np.zeros(3),
                             target_vel=np.zeros(3),
+                            target_acc=np.zeros(3),
                             target_rpy_rates=np.zeros(3)
                             ):
         """
@@ -70,7 +71,6 @@ class GeomControl:
         """
         pos_e = cur_pos - target_pos
         vel_e = cur_vel - target_vel
-        target_acc = np.zeros(3)
         target_yaw = target_rpy[2]
         self.int_pos_e = self.int_pos_e + self.dt * pos_e
 

@@ -1,0 +1,36 @@
+{
+  "seed": 10717635718390995590,
+  "perturbation": {
+    "drone_pos": [
+      -0.008461494872550854,
+      -0.00313574347282682,
+      -0.005861897005215371
+    ],
+    "drone_vel": [
+      -0.0012816344668501768,
+      -0.003141197899673969,
+      0.012676557535649988
+    ],
+    "theta": 0.0026798572793385184,
+    "alpha": 0.026582039488454057
+  },
+  "height_offset_mm": 10,
+  "speed_command_mps": 1.25,
+  "planned_contact_event_s": 4.2,
+  "planned_lift_completion_s": 7.2,
+  "high_density_window_s": [
+    7.15,
+    7.45
+  ],
+  "common_controller_period_s": 0.01,
+  "physics_timesteps_s": [
+    0.001,
+    0.0005,
+    0.00025
+  ],
+  "separate_single_factor_interventions": [
+    "mj_forward before each control update to refresh pose/gyro",
+    "hook geom solref time constant 0.02 s to 0.01 s"
+  ],
+  "clock_reset_to_zero_for_all": true
+}

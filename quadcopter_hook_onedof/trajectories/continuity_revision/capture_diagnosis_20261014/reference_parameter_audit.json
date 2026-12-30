@@ -1,0 +1,410 @@
+[
+  {
+    "speed": 1.0,
+    "method": "legacy",
+    "durations_theoretical": [
+      1.0,
+      4.0,
+      1.3333333333333333,
+      6.190000000000001
+    ],
+    "sampled_boundary_times_s": [
+      5.0
+    ],
+    "planned_contact_s": 5.0,
+    "start_quad": [
+      -2.04,
+      0.0010000000000000009,
+      0.5
+    ],
+    "start_hook": [
+      -2.04,
+      -0.03,
+      -0.009000000000000008
+    ],
+    "end_quad": [
+      14.339999999999998,
+      0.0010000000000000009,
+      1.0
+    ],
+    "capture_hook": [
+      -0.04,
+      -0.03,
+      0.129
+    ],
+    "capture_hook_velocity": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "capture_quad_velocity_sample": [
+      1.07643444238958,
+      0.0,
+      -6.833672708816962e-05
+    ],
+    "capture_quad_acceleration_sample": [
+      9.45338036316064,
+      0.0,
+      0.0012833961662850335
+    ],
+    "max_quad_acceleration": 39.186058021510036,
+    "peak_virtual_cable_horizontal": 0.11665403248748572
+  },
+  {
+    "speed": 1.0,
+    "method": "c5_continuous",
+    "durations_theoretical": [
+      1.0,
+      4.0,
+      1.34,
+      6.19
+    ],
+    "sampled_boundary_times_s": [
+      5.0
+    ],
+    "planned_contact_s": 5.0,
+    "start_quad": [
+      -2.04,
+      0.0010000000000000009,
+      0.5
+    ],
+    "start_hook": [
+      -2.04,
+      -0.03,
+      -0.009000000000000008
+    ],
+    "end_quad": [
+      14.340000000000002,
+      0.0010000000000000009,
+      1.0
+    ],
+    "capture_hook": [
+      -0.04,
+      -0.03,
+      0.129
+    ],
+    "capture_hook_velocity": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "capture_quad_velocity_sample": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "capture_quad_acceleration_sample": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_quad_acceleration": 2.8013700812938978,
+    "peak_virtual_cable_horizontal": 0.20235066333765356
+  },
+  {
+    "speed": 1.25,
+    "method": "legacy",
+    "durations_theoretical": [
+      1.0,
+      3.2,
+      1.2307692307692308,
+      6.190000000000001
+    ],
+    "sampled_boundary_times_s": [
+      4.2
+    ],
+    "planned_contact_s": 4.2,
+    "start_quad": [
+      -2.04,
+      0.0010000000000000009,
+      0.5
+    ],
+    "start_hook": [
+      -2.04,
+      -0.03,
+      -0.009000000000000008
+    ],
+    "end_quad": [
+      14.339999999999998,
+      0.0010000000000000009,
+      1.0
+    ],
+    "capture_hook": [
+      -0.04,
+      -0.03,
+      0.129
+    ],
+    "capture_hook_velocity": [
+      1.25,
+      0.0,
+      0.0
+    ],
+    "capture_quad_velocity_sample": [
+      1.3066433130503634,
+      0.0,
+      -9.233089870441802e-06
+    ],
+    "capture_quad_acceleration_sample": [
+      9.314398542289881,
+      0.0,
+      0.01489449256181219
+    ],
+    "max_quad_acceleration": 50.32078899507947,
+    "peak_virtual_cable_horizontal": 0.09584921403022124
+  },
+  {
+    "speed": 1.25,
+    "method": "c5_continuous",
+    "durations_theoretical": [
+      1.0,
+      3.2,
+      1.24,
+      6.19
+    ],
+    "sampled_boundary_times_s": [
+      4.2
+    ],
+    "planned_contact_s": 4.2,
+    "start_quad": [
+      -2.04,
+      0.0010000000000000009,
+      0.5
+    ],
+    "start_hook": [
+      -2.04,
+      -0.03,
+      -0.009000000000000008
+    ],
+    "end_quad": [
+      14.340000000000002,
+      0.0010000000000000009,
+      1.0
+    ],
+    "capture_hook": [
+      -0.04,
+      -0.03,
+      0.129
+    ],
+    "capture_hook_velocity": [
+      1.25,
+      0.0,
+      0.0
+    ],
+    "capture_quad_velocity_sample": [
+      1.25,
+      0.0,
+      0.0
+    ],
+    "capture_quad_acceleration_sample": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_quad_acceleration": 3.0133773898766494,
+    "peak_virtual_cable_horizontal": 0.17526913865894397
+  },
+  {
+    "speed": 1.5,
+    "method": "legacy",
+    "durations_theoretical": [
+      1.0,
+      2.6666666666666665,
+      1.1428571428571428,
+      6.190000000000001
+    ],
+    "sampled_boundary_times_s": [
+      3.67
+    ],
+    "planned_contact_s": 3.67,
+    "start_quad": [
+      -2.04,
+      0.0010000000000000009,
+      0.5
+    ],
+    "start_hook": [
+      -2.04,
+      -0.03,
+      -0.009000000000000008
+    ],
+    "end_quad": [
+      14.339999999999998,
+      0.0010000000000000009,
+      1.0
+    ],
+    "capture_hook": [
+      -0.04,
+      -0.03,
+      0.129
+    ],
+    "capture_hook_velocity": [
+      1.5,
+      0.0,
+      0.0
+    ],
+    "capture_quad_velocity_sample": [
+      1.2864063340317766,
+      0.0,
+      6.24321219500068e-05
+    ],
+    "capture_quad_acceleration_sample": [
+      20.923353148187008,
+      0.0,
+      0.03159242218192526
+    ],
+    "max_quad_acceleration": 39.574955105733046,
+    "peak_virtual_cable_horizontal": 0.08569226710569382
+  },
+  {
+    "speed": 1.5,
+    "method": "c5_continuous",
+    "durations_theoretical": [
+      1.0,
+      2.67,
+      1.1500000000000001,
+      6.19
+    ],
+    "sampled_boundary_times_s": [
+      3.67
+    ],
+    "planned_contact_s": 3.67,
+    "start_quad": [
+      -2.04,
+      0.0010000000000000009,
+      0.5
+    ],
+    "start_hook": [
+      -2.04,
+      -0.03,
+      -0.009000000000000008
+    ],
+    "end_quad": [
+      14.34,
+      0.0010000000000000009,
+      1.0
+    ],
+    "capture_hook": [
+      -0.04,
+      -0.03,
+      0.129
+    ],
+    "capture_hook_velocity": [
+      1.5,
+      0.0,
+      0.0
+    ],
+    "capture_quad_velocity_sample": [
+      1.5,
+      0.0,
+      0.0
+    ],
+    "capture_quad_acceleration_sample": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_quad_acceleration": 3.603595626348469,
+    "peak_virtual_cable_horizontal": 0.13955290319290015
+  },
+  {
+    "speed": 1.75,
+    "method": "legacy",
+    "durations_theoretical": [
+      1.0,
+      2.2857142857142856,
+      1.0666666666666667,
+      6.190000000000001
+    ],
+    "sampled_boundary_times_s": [
+      3.29
+    ],
+    "planned_contact_s": 3.29,
+    "start_quad": [
+      -2.04,
+      0.0010000000000000009,
+      0.5
+    ],
+    "start_hook": [
+      -2.04,
+      -0.03,
+      -0.009000000000000008
+    ],
+    "end_quad": [
+      14.339999999999998,
+      0.0010000000000000009,
+      1.0
+    ],
+    "capture_hook": [
+      -0.04,
+      -0.03,
+      0.129
+    ],
+    "capture_hook_velocity": [
+      1.75,
+      0.0,
+      0.0
+    ],
+    "capture_quad_velocity_sample": [
+      1.378579548225238,
+      0.0,
+      0.0001426284550520851
+    ],
+    "capture_quad_acceleration_sample": [
+      26.070327461205512,
+      0.0,
+      0.04735093606433871
+    ],
+    "max_quad_acceleration": 26.070370462378023,
+    "peak_virtual_cable_horizontal": 0.11627327401530943
+  },
+  {
+    "speed": 1.75,
+    "method": "c5_continuous",
+    "durations_theoretical": [
+      1.0,
+      2.29,
+      1.07,
+      6.19
+    ],
+    "sampled_boundary_times_s": [
+      3.29
+    ],
+    "planned_contact_s": 3.29,
+    "start_quad": [
+      -2.04,
+      0.0010000000000000009,
+      0.5
+    ],
+    "start_hook": [
+      -2.04,
+      -0.03,
+      -0.009000000000000008
+    ],
+    "end_quad": [
+      14.340000000000002,
+      0.0010000000000000009,
+      1.0
+    ],
+    "capture_hook": [
+      -0.04,
+      -0.03,
+      0.129
+    ],
+    "capture_hook_velocity": [
+      1.75,
+      0.0,
+      0.0
+    ],
+    "capture_quad_velocity_sample": [
+      1.75,
+      0.0,
+      0.0
+    ],
+    "capture_quad_acceleration_sample": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_quad_acceleration": 3.929728298680176,
+    "peak_virtual_cable_horizontal": 0.18827932422761154
+  }
+]

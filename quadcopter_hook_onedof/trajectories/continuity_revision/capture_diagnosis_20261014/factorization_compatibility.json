@@ -1,0 +1,237 @@
+{
+  "offline_commands_checked": 10,
+  "simulation_count": 0,
+  "commands": [
+    {
+      "speed": 1.0,
+      "dp_z_m": 0.0,
+      "pitch_deg": 0.0,
+      "yaw_deg": 0.0,
+      "capture_target_errors": {
+        "capture_tip_ref": 0.0,
+        "capture_velocity_ref": 0.0,
+        "capture_acceleration_ref": 0.0
+      },
+      "capture_hook_position": [
+        -0.04,
+        -0.03,
+        0.129
+      ],
+      "capture_hook_velocity": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "actual_entry_prediction_equivalence": "not implied; C5 changes realized trajectories and score distribution",
+      "selection_policy": "fixed +10 mm for HT-Margin; adaptive commands from frozen saved selections only"
+    },
+    {
+      "speed": 1.0,
+      "dp_z_m": 0.01,
+      "pitch_deg": 0.0,
+      "yaw_deg": 0.0,
+      "capture_target_errors": {
+        "capture_tip_ref": 0.0,
+        "capture_velocity_ref": 0.0,
+        "capture_acceleration_ref": 0.0
+      },
+      "capture_hook_position": [
+        -0.04,
+        -0.03,
+        0.139
+      ],
+      "capture_hook_velocity": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "actual_entry_prediction_equivalence": "not implied; C5 changes realized trajectories and score distribution",
+      "selection_policy": "fixed +10 mm for HT-Margin; adaptive commands from frozen saved selections only"
+    },
+    {
+      "speed": 1.25,
+      "dp_z_m": 0.0,
+      "pitch_deg": 0.0,
+      "yaw_deg": 0.0,
+      "capture_target_errors": {
+        "capture_tip_ref": 0.0,
+        "capture_velocity_ref": 0.0,
+        "capture_acceleration_ref": 0.0
+      },
+      "capture_hook_position": [
+        -0.04,
+        -0.03,
+        0.129
+      ],
+      "capture_hook_velocity": [
+        1.25,
+        0.0,
+        0.0
+      ],
+      "actual_entry_prediction_equivalence": "not implied; C5 changes realized trajectories and score distribution",
+      "selection_policy": "fixed +10 mm for HT-Margin; adaptive commands from frozen saved selections only"
+    },
+    {
+      "speed": 1.25,
+      "dp_z_m": 0.004999999999999999,
+      "pitch_deg": 0.0,
+      "yaw_deg": 0.0,
+      "capture_target_errors": {
+        "capture_tip_ref": 0.0,
+        "capture_velocity_ref": 0.0,
+        "capture_acceleration_ref": 0.0
+      },
+      "capture_hook_position": [
+        -0.04,
+        -0.03,
+        0.134
+      ],
+      "capture_hook_velocity": [
+        1.25,
+        0.0,
+        0.0
+      ],
+      "actual_entry_prediction_equivalence": "not implied; C5 changes realized trajectories and score distribution",
+      "selection_policy": "fixed +10 mm for HT-Margin; adaptive commands from frozen saved selections only"
+    },
+    {
+      "speed": 1.25,
+      "dp_z_m": 0.01,
+      "pitch_deg": 0.0,
+      "yaw_deg": 0.0,
+      "capture_target_errors": {
+        "capture_tip_ref": 0.0,
+        "capture_velocity_ref": 0.0,
+        "capture_acceleration_ref": 0.0
+      },
+      "capture_hook_position": [
+        -0.04,
+        -0.03,
+        0.139
+      ],
+      "capture_hook_velocity": [
+        1.25,
+        0.0,
+        0.0
+      ],
+      "actual_entry_prediction_equivalence": "not implied; C5 changes realized trajectories and score distribution",
+      "selection_policy": "fixed +10 mm for HT-Margin; adaptive commands from frozen saved selections only"
+    },
+    {
+      "speed": 1.5,
+      "dp_z_m": 0.0,
+      "pitch_deg": 0.0,
+      "yaw_deg": 0.0,
+      "capture_target_errors": {
+        "capture_tip_ref": 0.0,
+        "capture_velocity_ref": 0.0,
+        "capture_acceleration_ref": 0.0
+      },
+      "capture_hook_position": [
+        -0.04,
+        -0.03,
+        0.129
+      ],
+      "capture_hook_velocity": [
+        1.5,
+        0.0,
+        0.0
+      ],
+      "actual_entry_prediction_equivalence": "not implied; C5 changes realized trajectories and score distribution",
+      "selection_policy": "fixed +10 mm for HT-Margin; adaptive commands from frozen saved selections only"
+    },
+    {
+      "speed": 1.5,
+      "dp_z_m": 0.01,
+      "pitch_deg": 0.0,
+      "yaw_deg": 0.0,
+      "capture_target_errors": {
+        "capture_tip_ref": 0.0,
+        "capture_velocity_ref": 0.0,
+        "capture_acceleration_ref": 0.0
+      },
+      "capture_hook_position": [
+        -0.04,
+        -0.03,
+        0.139
+      ],
+      "capture_hook_velocity": [
+        1.5,
+        0.0,
+        0.0
+      ],
+      "actual_entry_prediction_equivalence": "not implied; C5 changes realized trajectories and score distribution",
+      "selection_policy": "fixed +10 mm for HT-Margin; adaptive commands from frozen saved selections only"
+    },
+    {
+      "speed": 1.75,
+      "dp_z_m": 0.0,
+      "pitch_deg": 0.0,
+      "yaw_deg": 0.0,
+      "capture_target_errors": {
+        "capture_tip_ref": 0.0,
+        "capture_velocity_ref": 0.0,
+        "capture_acceleration_ref": 0.0
+      },
+      "capture_hook_position": [
+        -0.04,
+        -0.03,
+        0.129
+      ],
+      "capture_hook_velocity": [
+        1.75,
+        0.0,
+        0.0
+      ],
+      "actual_entry_prediction_equivalence": "not implied; C5 changes realized trajectories and score distribution",
+      "selection_policy": "fixed +10 mm for HT-Margin; adaptive commands from frozen saved selections only"
+    },
+    {
+      "speed": 1.75,
+      "dp_z_m": 0.01,
+      "pitch_deg": 0.0,
+      "yaw_deg": -8.0,
+      "capture_target_errors": {
+        "capture_tip_ref": 0.0,
+        "capture_velocity_ref": 0.0,
+        "capture_acceleration_ref": 0.0
+      },
+      "capture_hook_position": [
+        -0.04,
+        -0.03,
+        0.139
+      ],
+      "capture_hook_velocity": [
+        1.7329691202977482,
+        -0.24355292668011452,
+        0.0
+      ],
+      "actual_entry_prediction_equivalence": "not implied; C5 changes realized trajectories and score distribution",
+      "selection_policy": "fixed +10 mm for HT-Margin; adaptive commands from frozen saved selections only"
+    },
+    {
+      "speed": 1.75,
+      "dp_z_m": 0.01,
+      "pitch_deg": 0.0,
+      "yaw_deg": 0.0,
+      "capture_target_errors": {
+        "capture_tip_ref": 0.0,
+        "capture_velocity_ref": 0.0,
+        "capture_acceleration_ref": 0.0
+      },
+      "capture_hook_position": [
+        -0.04,
+        -0.03,
+        0.139
+      ],
+      "capture_hook_velocity": [
+        1.75,
+        0.0,
+        0.0
+      ],
+      "actual_entry_prediction_equivalence": "not implied; C5 changes realized trajectories and score distribution",
+      "selection_policy": "fixed +10 mm for HT-Margin; adaptive commands from frozen saved selections only"
+    }
+  ],
+  "note": "Mathematical command compatibility verified; no re-selection or C5 retention-rate claim"
+}

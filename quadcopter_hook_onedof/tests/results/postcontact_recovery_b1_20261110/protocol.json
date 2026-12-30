@@ -1,0 +1,13 @@
+{
+  "source_P1_dir": "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/tests/results/local_contact_phase_20261110",
+  "P2_frozen_model": "consistent_mass_harder.xml",
+  "recovery_duration_s": 0.31,
+  "trigger": "first positive-force hook-hook contact after physics step",
+  "recovery": "C2 smootherstep from current B0 delta P/V/A to zero, X only",
+  "control_period_s": 0.01,
+  "physics_timestep_s": 0.0005,
+  "planned_event_s": 4.2,
+  "end_time_s": 13.39,
+  "P1_reused_trials": 6,
+  "P2_new_full_runs": 6
+}

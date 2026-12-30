@@ -1,0 +1,13 @@
+mcnemar_exact_p,method_a,method_b,n00_a_fail_b_fail,n01_a_fail_b_success,n10_a_success_b_fail,n11_a_success_b_success,pairs,speed,success_rate_difference_b_minus_a
+0.00048828125,COM+Offset,HT-Point,28,12,0,0,40,1.25,0.3
+7.450580596923828e-09,HT-Point,HT-Offset,0,28,0,12,40,1.25,0.7
+1.0,HT-Offset,HT-Retention,0,0,0,40,40,1.25,0.0
+1.862645149230957e-09,COM+Offset,HT-Point,10,30,0,0,40,1.5,0.75
+0.001953125,HT-Point,HT-Offset,0,10,0,30,40,1.5,0.25
+1.0,HT-Offset,HT-Retention,0,0,0,40,40,1.5,0.0
+0.007197380065917969,COM+Offset,HT-Point,5,17,4,14,40,1.75,0.325
+0.0078125,HT-Point,HT-Offset,1,8,0,31,40,1.75,0.2
+1.0,HT-Offset,HT-Retention,1,0,0,39,40,1.75,0.0
+1.3821257506541063e-13,COM+Offset,HT-Point,43,59,4,14,120,pooled,0.4583333333333333
+2.842170943040401e-14,HT-Point,HT-Offset,1,46,0,73,120,pooled,0.38333333333333336
+1.0,HT-Offset,HT-Retention,1,0,0,119,120,pooled,0.0

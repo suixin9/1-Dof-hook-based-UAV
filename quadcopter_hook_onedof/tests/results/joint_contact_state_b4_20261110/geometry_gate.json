@@ -1,0 +1,5 @@
+{
+  "passed": true,
+  "failures": [],
+  "criterion": "same first hook geom pair within each seed; adjacent grid geometry shifts <=10 mm and normal rotations <=20 deg"
+}

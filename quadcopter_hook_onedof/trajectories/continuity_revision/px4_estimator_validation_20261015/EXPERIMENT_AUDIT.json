@@ -1,0 +1,70 @@
+{
+  "config_changes": {
+    "estimator_observation_hover_s": [
+      null,
+      30.0
+    ],
+    "health": [
+      {
+        "state_timeout_s": 2.0,
+        "pose_timeout_s": 0.5,
+        "velocity_timeout_s": 0.5,
+        "estimator_timeout_s": 2.0,
+        "publish_gap_timeout_s": 0.2,
+        "setup_timeout_s": 30.0,
+        "position_start_tolerance_m": 0.04,
+        "velocity_start_tolerance_mps": 0.05,
+        "tracking_error_abort_m": 1.0,
+        "execution_timeout_s": 90.0,
+        "initial_steady_duration_s": 2.0,
+        "initial_settle_timeout_s": 40.0
+      },
+      {
+        "state_timeout_s": 2.0,
+        "pose_timeout_s": 0.5,
+        "velocity_timeout_s": 0.5,
+        "estimator_timeout_s": 2.0,
+        "publish_gap_timeout_s": 0.2,
+        "setup_timeout_s": 30.0,
+        "position_start_tolerance_m": 0.04,
+        "velocity_start_tolerance_mps": 0.05,
+        "tracking_error_abort_m": 1.0,
+        "execution_timeout_s": 130.0,
+        "initial_steady_duration_s": 2.0,
+        "initial_settle_timeout_s": 40.0
+      }
+    ]
+  },
+  "common_recorded_parameter_changes": {},
+  "missing_parameter_entries": {
+    "GPS_DUMP_COMM": [
+      0,
+      null
+    ]
+  },
+  "key_parameter_count": 207,
+  "c5_publish_mean_hz": 99.99716539920409,
+  "c5_max_gap_s": 0.010524229000111518,
+  "hover_publish_mean_hz": 99.99979465863893,
+  "hover_max_gap_s": 0.01018108999960532,
+  "gazebo_samples": 7974,
+  "gazebo_stamp_minus_request_min_s": 0.0,
+  "response_minus_gazebo_stamp_min_s": -0.004000000000019099,
+  "preflight_state_samples": 7,
+  "preflight_any_armed": false,
+  "first_raw_ros": 87.564,
+  "gazebo_first_source_ros": 81.556,
+  "gps_cadence": {
+    "new": {
+      "median_message_gap_s": 0.4,
+      "median_gps_utc_gap_s": 0.4
+    },
+    "prior": {
+      "median_message_gap_s": 0.4,
+      "median_gps_utc_gap_s": 0.4
+    }
+  },
+  "completed": true,
+  "armed_at_exit": false,
+  "ulog_dropout_count": 0
+}

@@ -1,0 +1,51 @@
+{
+  "l_m": 0.3999999999999999,
+  "m_e_kg": 0.0014000000000000002,
+  "gravity_mps2": 9.81,
+  "c_n_m_s_per_rad": 0.0001,
+  "k_d_per_s": 0.4464285714285716,
+  "hinge_minus_drone_com_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "precontact_time_s": [
+    0.0,
+    1.933
+  ],
+  "endpoint_represents_left_limit": true,
+  "planned_approach_end_s": 2.1,
+  "kp_min_per_s2": 24.176693065505496,
+  "kp_max_per_s2": 24.74790436804976,
+  "kpdot_max_per_s3": 4.178473553203132,
+  "minimum_reference_tension_n": 0.013734000000000003,
+  "epsilon_required_max_per_s": 0.08518804389812702,
+  "epsilon_interval_open_per_s": [
+    0.08518804389812702,
+    0.4464285714285716
+  ],
+  "sufficient_condition_holds": true,
+  "previous_epsilon_per_s": 0.27400455,
+  "previous_epsilon_min_sampled_margin_per_s3": 4.630724812148436,
+  "reference_residual_rms_rad_per_s2": 0.5372056687534412,
+  "reference_residual_peak_abs_rad_per_s2": 1.2868233186025628,
+  "max_kp_identity_abs_error_per_s2": 1.7763568394002505e-14,
+  "full_planned_approach_limits": {
+    "k_p_kinematic_per_s2": [
+      24.176693065505496,
+      24.74790436804976
+    ],
+    "k_p_dot_per_s3": [
+      -3.7453714802938523,
+      4.178473553203132
+    ],
+    "tension_n": [
+      0.013734000000000003,
+      0.013858826446107867
+    ],
+    "epsilon_required_per_s": [
+      -0.0766100267197161,
+      0.08518804389812702
+    ]
+  }
+}

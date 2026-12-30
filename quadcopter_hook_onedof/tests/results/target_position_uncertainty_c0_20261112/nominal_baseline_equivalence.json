@@ -1,0 +1,9 @@
+{
+  "compared_with": "B0 Seed 2, 0 ms, 0.5 ms physics step",
+  "errors": {
+    "first_contact_time_s": 0.0,
+    "preimpact_qpos_max": 0.0,
+    "preimpact_qvel_max": 0.0,
+    "normal_velocity_mps": 0.0
+  }
+}

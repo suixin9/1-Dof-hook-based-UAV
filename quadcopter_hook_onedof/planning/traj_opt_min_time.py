@@ -199,6 +199,26 @@ class TrajectoryPlanner:
                                                               np.zeros((1, (2 - i) * self.n))))
                             h_ = (-1) ** (j + 1) * np.array([[self.bc[pos_type][i][j]]])
                             G, h = np.vstack((G, G_)), np.vstack((h, h_))
+        for waypoint in self.bc.get('waypoints', []):
+            s_eval = s_max * waypoint['s']
+            waypoint_pos = waypoint['pos']
+            for i in range(3):
+                if waypoint_pos[i] is None:
+                    continue
+                if isinstance(waypoint_pos[i], list):
+                    for j in range(2):
+                        if waypoint_pos[i][j] is not None:
+                            G_ = (-1) ** (j + 1) * np.hstack((np.zeros((1, i * self.n)),
+                                                              si.BSpline.design_matrix(s_eval, t, self.k).toarray(),
+                                                              np.zeros((1, (2 - i) * self.n))))
+                            h_ = (-1) ** (j + 1) * np.array([[waypoint_pos[i][j]]])
+                            G, h = np.vstack((G, G_)), np.vstack((h, h_))
+                else:
+                    A_ = np.hstack((np.zeros((1, i * self.n)),
+                                    si.BSpline.design_matrix(s_eval, t, self.k).toarray(),
+                                    np.zeros((1, (2 - i) * self.n))))
+                    b_ = np.array([[waypoint_pos[i]]])
+                    A, b = np.vstack((A, A_)), np.vstack((b, b_))
         G_ = np.hstack((np.zeros((100, 2 * self.n)), si.BSpline.design_matrix(np.linspace(0, s_max, 100), t,
                                                                             self.k).toarray()))
         h_ = self.z_max * np.ones((G_.shape[0], 1))
@@ -854,6 +874,16 @@ def construct(init_pos, load_target, load_mass, plot_result, save_splines=False,
               init_pos_abs=np.array([0, 0, 0.67]), load_init_yaw=0, load_target_yaw=0, controllers=[6, 8, 5]):
     enable_plotting = plot_result
     # invert_traj = False
+    original_load_target = np.array(load_target, dtype=float)
+    turn_angle = np.deg2rad(90)
+    R_turn = np.array([[np.cos(turn_angle), -np.sin(turn_angle)],
+                       [np.sin(turn_angle), np.cos(turn_angle)]])
+    turned_leg_xy = R_turn @ original_load_target[0:2]
+    turned_leg_norm = np.linalg.norm(turned_leg_xy)
+    turn_dir_xy = turned_leg_xy / turned_leg_norm if turned_leg_norm > 1e-9 else np.array([np.cos(turn_angle), np.sin(turn_angle)])
+    arc_clearance = 0.45
+    turn_region = original_load_target + np.array([0.0, 0.0, 0.35])
+    load_target = original_load_target + np.array([turned_leg_xy[0], turned_leg_xy[1], 0.0])
     load_yaw_diff = load_target_yaw - load_init_yaw
     final_pos = [p + o for p, o in zip(load_target, [-0.3 * np.cos(load_yaw_diff), -0.3 * np.sin(load_yaw_diff), 0])]
     # if init_pos[0] > 0:
@@ -923,19 +953,27 @@ def construct(init_pos, load_target, load_mass, plot_result, save_splines=False,
     final_der = np.array(si.splev(planner[1].s_arr[-1], planner[1].spl, der=1))
     final_der[1] = 0
     bc[2] = {'init_pos': [xyz[1][-1, 0], 0, xyz[1][-1, 2]],
-             'init_vel': planner[1].vel_traj[-1] * final_der / np.linalg.norm(final_der), 'final_vel': 3 * [0.0],
-             'final_pos': load_target + np.array([0.0, 0.0, 0.35]), 'init_curve': [None, None, [0.3, None]], 'final_dir': [0.0, 0.0, [None, -0.2]],#'final_curve': [0.0, 0.0, 0.0],
+             'init_vel': 0.2 * final_der / np.linalg.norm(final_der),
+             'final_vel': 3 * [0.0],
+             'final_pos': load_target + np.array([0.0, 0.0, 0.35]),
+             'waypoints': [{'s': 0.5,
+                            'pos': [[turn_region[0] - arc_clearance, turn_region[0] + arc_clearance],
+                                    [turn_region[1] - arc_clearance, turn_region[1] + arc_clearance],
+                                    turn_region[2]]}],
+             'init_curve': [None, None, [0.3, None]], 'final_dir': [turn_dir_xy[0], turn_dir_xy[1], 0.0],
              'init_dir': [[0.5, None], 0, 0], 'init_yaw': load_init_yaw, 'final_yaw': load_target_yaw}
     params = [bc, n, k, rho, w, K, a_max, v_max, lam]
     params = [list(x) for x in zip(*params)]
     planner[2] = TrajectoryPlanner(*params[2])
-    planner[2].a_max = 0.1
+    planner[2].v_max = 4
+    planner[2].a_max = 0.5
     planner[2].construct_trajectory()
     xyz[2] = np.array(si.splev(planner[2].s_arr, planner[2].spl)).T
     yaw[2] = compute_yaw_setpoints(bc[2]['init_yaw'], bc[2]['final_yaw'], planner[2].t_arr[-1])
 
     bc[3] = {'init_pos': [xyz[2][-1, 0], xyz[2][-1, 1], xyz[2][-1, 2]],
-             'init_vel': 3 * [0], 'final_vel': 3 * [0],
+             'init_vel': 3 * [0],
+             'final_vel': 3 * [0],
              'final_pos': load_target, 'init_dir': [0.0, 0.0, -0.01],
              'init_yaw': load_target_yaw, 'final_yaw': load_target_yaw}
     w[3] = 1e-5
@@ -978,10 +1016,11 @@ def construct(init_pos, load_target, load_mass, plot_result, save_splines=False,
     pos = list(pos)
     yaw_spl = [compute_yaw_spline(t_, yaw_) for t_, yaw_ in zip(t, yaw)]
     t_wait = num_lqr_steps * 0.01
-    knots = np.linspace(t_wait / 7, t_wait - t_wait / 7, 7)
-    wait_spl = [si.splrep(np.linspace(0, t_wait, 20), pos[2][-1, i]*np.ones(20), k=5, task=-1, t=knots) for i in range(3)]
-    wait_yaw_spl = si.splrep(np.linspace(0, t_wait, 20), yaw[2][-1]*np.ones(20), k=5, task=-1, t=knots)
-    spl = insert_wait_spl(spl, yaw_spl, wait_spl, wait_yaw_spl)
+    if num_lqr_steps > 0:
+        knots = np.linspace(t_wait / 7, t_wait - t_wait / 7, 7)
+        wait_spl = [si.splrep(np.linspace(0, t_wait, 20), pos[2][-1, i]*np.ones(20), k=5, task=-1, t=knots) for i in range(3)]
+        wait_yaw_spl = si.splrep(np.linspace(0, t_wait, 20), yaw[2][-1]*np.ones(20), k=5, task=-1, t=knots)
+        spl = insert_wait_spl(spl, yaw_spl, wait_spl, wait_yaw_spl)
     vel = [planner_.eval_trajectory(t_, 1, yaw=load_init_yaw)[0] for planner_, t_ in zip(planner, t)]
     acc = [planner_.eval_trajectory(t_, 2)[0] for planner_, t_ in zip(planner, t)]
     ctrl_type = sum([len(pos[i]) for i in range(2)]) * ['geom'] + len(pos[2]) * ['geom_load' + "{:.3f}".format(load_mass)] + \

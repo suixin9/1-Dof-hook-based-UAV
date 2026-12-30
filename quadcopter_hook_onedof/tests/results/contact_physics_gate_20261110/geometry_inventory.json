@@ -1,0 +1,695 @@
+{
+  "physics_timestep_xml_s": 0.001,
+  "gravity_mps2": [
+    0.0,
+    0.0,
+    -9.81
+  ],
+  "integrator": "mjINT_EULER",
+  "solver": "mjSOL_NEWTON",
+  "solver_iterations": 100,
+  "solver_tolerance": 1e-08,
+  "load_mass_xml_kg": 0.06,
+  "load_inertia_xml_kg_m2": [
+    0.0001625,
+    0.0001625,
+    0.00022499999999999997
+  ],
+  "load_mass_runtime_override_kg": 0.1,
+  "load_inertia_scaled_at_runtime": false,
+  "hook_mesh_asset_loaded_but_unused": true,
+  "geoms": [
+    {
+      "geom": "drone",
+      "geom_id": 1,
+      "body": "drone",
+      "type": "mjGEOM_MESH",
+      "size_m": [
+        0.06305048614740372,
+        0.15817123651504517,
+        0.15543216466903687
+      ],
+      "local_position_m": [
+        0.010545284677344946,
+        -0.00044068011269737,
+        0.055935067754210775
+      ],
+      "local_quaternion_wxyz": [
+        -0.5100314463919101,
+        0.4720542238823807,
+        0.5286798109784957,
+        0.48737089661768024
+      ],
+      "collision_enabled": true,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin_m": 0.0,
+      "gap_m": 0.0,
+      "condim": 3
+    },
+    {
+      "geom": "geom#2",
+      "geom_id": 2,
+      "body": "rod",
+      "type": "mjGEOM_CYLINDER",
+      "size_m": [
+        0.005,
+        0.2,
+        0.0
+      ],
+      "local_position_m": [
+        0.0,
+        0.0,
+        -0.2
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "collision_enabled": true,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin_m": 0.0,
+      "gap_m": 0.0,
+      "condim": 3
+    },
+    {
+      "geom": "geom#3",
+      "geom_id": 3,
+      "body": "hook0",
+      "type": "mjGEOM_CAPSULE",
+      "size_m": [
+        0.005,
+        0.02,
+        0.0
+      ],
+      "local_position_m": [
+        0.0,
+        0.0,
+        0.02
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "collision_enabled": true,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin_m": 0.0,
+      "gap_m": 0.0,
+      "condim": 3
+    },
+    {
+      "geom": "geom#4",
+      "geom_id": 4,
+      "body": "hook0",
+      "type": "mjGEOM_CAPSULE",
+      "size_m": [
+        0.005,
+        0.018,
+        0.0
+      ],
+      "local_position_m": [
+        0.0,
+        0.01299,
+        0.0475
+      ],
+      "local_quaternion_wxyz": [
+        0.866024791582939,
+        -0.5000010603626028,
+        0.0,
+        0.0
+      ],
+      "collision_enabled": true,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin_m": 0.0,
+      "gap_m": 0.0,
+      "condim": 3
+    },
+    {
+      "geom": "geom#5",
+      "geom_id": 5,
+      "body": "hook0",
+      "type": "mjGEOM_CAPSULE",
+      "size_m": [
+        0.005,
+        0.018,
+        0.0
+      ],
+      "local_position_m": [
+        0.0,
+        0.02598,
+        0.07
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "collision_enabled": true,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin_m": 0.0,
+      "gap_m": 0.0,
+      "condim": 3
+    },
+    {
+      "geom": "geom#6",
+      "geom_id": 6,
+      "body": "hook0",
+      "type": "mjGEOM_CAPSULE",
+      "size_m": [
+        0.005,
+        0.018,
+        0.0
+      ],
+      "local_position_m": [
+        0.0,
+        0.01299,
+        0.0925
+      ],
+      "local_quaternion_wxyz": [
+        0.866024791582939,
+        0.5000010603626028,
+        0.0,
+        0.0
+      ],
+      "collision_enabled": true,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin_m": 0.0,
+      "gap_m": 0.0,
+      "condim": 3
+    },
+    {
+      "geom": "geom#7",
+      "geom_id": 7,
+      "body": "hook0",
+      "type": "mjGEOM_CAPSULE",
+      "size_m": [
+        0.005,
+        0.018,
+        0.0
+      ],
+      "local_position_m": [
+        0.0,
+        -0.01299,
+        0.0925
+      ],
+      "local_quaternion_wxyz": [
+        0.4999978792725457,
+        0.8660266281835431,
+        0.0,
+        0.0
+      ],
+      "collision_enabled": true,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin_m": 0.0,
+      "gap_m": 0.0,
+      "condim": 3
+    },
+    {
+      "geom": "geom#8",
+      "geom_id": 8,
+      "body": "load1",
+      "type": "mjGEOM_BOX",
+      "size_m": [
+        0.075,
+        0.075,
+        0.05
+      ],
+      "local_position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "collision_enabled": true,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin_m": 0.0,
+      "gap_m": 0.0,
+      "condim": 3
+    },
+    {
+      "geom": "geom#9",
+      "geom_id": 9,
+      "body": "hook1",
+      "type": "mjGEOM_CAPSULE",
+      "size_m": [
+        0.005,
+        0.02,
+        0.0
+      ],
+      "local_position_m": [
+        0.0,
+        0.0,
+        0.02
+      ],
+      "local_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "collision_enabled": true,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin_m": 0.0,
+      "gap_m": 0.0,
+      "condim": 3
+    },
+    {
+      "geom": "geom#10",
+      "geom_id": 10,
+      "body": "hook1",
+      "type": "mjGEOM_CAPSULE",
+      "size_m": [
+        0.005,
+        0.01562,
+        0.0
+      ],
+      "local_position_m": [
+        0.0,
+        0.01173,
+        0.04565
+      ],
+      "local_quaternion_wxyz": [
+        0.8467235012765061,
+        -0.5320331872976108,
+        0.0,
+        0.0
+      ],
+      "collision_enabled": true,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin_m": 0.0,
+      "gap_m": 0.0,
+      "condim": 3
+    },
+    {
+      "geom": "geom#11",
+      "geom_id": 11,
+      "body": "hook1",
+      "type": "mjGEOM_CAPSULE",
+      "size_m": [
+        0.005,
+        0.01378,
+        0.0
+      ],
+      "local_position_m": [
+        0.0,
+        0.01061,
+        0.04439
+      ],
+      "local_quaternion_wxyz": [
+        0.8314688470304757,
+        -0.5555713783284838,
+        0.0,
+        0.0
+      ],
+      "collision_enabled": true,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin_m": 0.0,
+      "gap_m": 0.0,
+      "condim": 3
+    },
+    {
+      "geom": "geom#12",
+      "geom_id": 12,
+      "body": "hook1",
+      "type": "mjGEOM_CAPSULE",
+      "size_m": [
+        0.005,
+        0.01378,
+        0.0
+      ],
+      "local_position_m": [
+        0.0,
+        0.02561,
+        0.05939
+      ],
+      "local_quaternion_wxyz": [
+        0.9807851908272813,
+        -0.1950907723442949,
+        0.0,
+        0.0
+      ],
+      "collision_enabled": true,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin_m": 0.0,
+      "gap_m": 0.0,
+      "condim": 3
+    },
+    {
+      "geom": "geom#13",
+      "geom_id": 13,
+      "body": "hook1",
+      "type": "mjGEOM_CAPSULE",
+      "size_m": [
+        0.005,
+        0.01378,
+        0.0
+      ],
+      "local_position_m": [
+        0.0,
+        0.02561,
+        0.08061
+      ],
+      "local_quaternion_wxyz": [
+        0.9807851908272813,
+        0.1950907723442949,
+        0.0,
+        0.0
+      ],
+      "collision_enabled": true,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin_m": 0.0,
+      "gap_m": 0.0,
+      "condim": 3
+    },
+    {
+      "geom": "geom#14",
+      "geom_id": 14,
+      "body": "hook1",
+      "type": "mjGEOM_CAPSULE",
+      "size_m": [
+        0.005,
+        0.01378,
+        0.0
+      ],
+      "local_position_m": [
+        0.0,
+        0.01061,
+        0.09561
+      ],
+      "local_quaternion_wxyz": [
+        0.8314688470304757,
+        0.5555713783284838,
+        0.0,
+        0.0
+      ],
+      "collision_enabled": true,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin_m": 0.0,
+      "gap_m": 0.0,
+      "condim": 3
+    },
+    {
+      "geom": "geom#15",
+      "geom_id": 15,
+      "body": "hook1",
+      "type": "mjGEOM_CAPSULE",
+      "size_m": [
+        0.005,
+        0.01378,
+        0.0
+      ],
+      "local_position_m": [
+        0.0,
+        -0.01061,
+        0.09561
+      ],
+      "local_quaternion_wxyz": [
+        0.5555683241691236,
+        0.8314708877524887,
+        0.0,
+        0.0
+      ],
+      "collision_enabled": true,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin_m": 0.0,
+      "gap_m": 0.0,
+      "condim": 3
+    },
+    {
+      "geom": "geom#16",
+      "geom_id": 16,
+      "body": "hook1",
+      "type": "mjGEOM_CAPSULE",
+      "size_m": [
+        0.005,
+        0.01378,
+        0.0
+      ],
+      "local_position_m": [
+        0.0,
+        -0.02561,
+        0.08061
+      ],
+      "local_quaternion_wxyz": [
+        0.1950920736449091,
+        0.9807849319809768,
+        0.0,
+        0.0
+      ],
+      "collision_enabled": true,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin_m": 0.0,
+      "gap_m": 0.0,
+      "condim": 3
+    }
+  ]
+}

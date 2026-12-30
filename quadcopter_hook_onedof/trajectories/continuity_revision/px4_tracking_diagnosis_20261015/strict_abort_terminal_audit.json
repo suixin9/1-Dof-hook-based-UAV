@@ -1,0 +1,14 @@
+{
+  "ulog": "quadcopter_hook_onedof/trajectories/continuity_revision/px4_tracking_diagnosis_20261015/strict_sitl_instance/rootfs/log/2026-10-14/16_23_38.ulg",
+  "final_arming_state": 1,
+  "messages": [
+    {
+      "hrt_s": 101.132,
+      "message": "[commander] Landing detected"
+    },
+    {
+      "hrt_s": 103.136,
+      "message": "[commander] Disarmed by landing"
+    }
+  ]
+}

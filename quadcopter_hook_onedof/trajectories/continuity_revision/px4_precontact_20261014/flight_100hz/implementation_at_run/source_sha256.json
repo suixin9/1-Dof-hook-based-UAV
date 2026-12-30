@@ -1,0 +1,8 @@
+{
+  "reference.py": "596fdb2fcfc7af0de68d897d39808477800311e51c90cfb6ad0508b4d20ff40a",
+  "player.py": "ecf7d1d95415daba1377d1fb5bc474b0f1dc3e9e80a64ca94ca2bb927d65df58",
+  "guard.py": "7b3b29892ff6b94157b0ab2c0b948736f6b1b33864ffae7bcb12d72503192f7e",
+  "launch_sitl.py": "5ae721af2c236801520dd9897c37d44853132a1211f0c697dc816c55e97413e8",
+  "run_experiment.py": "2637acc7037284b9e59e422db78b69ad180096ff861cbedb2634234035f655f5",
+  "precontact_config.json": "42d32bd51da3048ddabf273160936ea4e3893050683c5ca32e8ac5583a5ebba7"
+}

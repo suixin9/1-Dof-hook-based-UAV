@@ -1,0 +1,35 @@
+{
+  "source": "tests/results/g3_closed_ring_antal_paper_20261208",
+  "source_trials_sha256": "841cd77b71f11fca67ead7c8da753b859f3b27ad6feea9809d7e04d82e61c36e",
+  "default_manifest_sha256": "46db5ea4cd1bf53f57768d47641b11e481b1b7151d509d1b57f7fae6435b0e6b",
+  "ring_sha256": "d279357cb992f306dfcde3da11a53d98b65d4d95bcba8473be4e778aefce8f86",
+  "distance_m": 1.4,
+  "target_plane_speed_mps": 1.0,
+  "nominal_target_plane_time_s": 1.95,
+  "lift_start_s": 2.1,
+  "lift_duration_s": 3.0,
+  "primary_physics_step_s": 0.0005,
+  "fine_physics_step_s": 0.00025,
+  "control_step_s": 0.01,
+  "impact_window_s": 0.02,
+  "paired_ids": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "target_ax_mps2": [
+    -2.0,
+    -1.0,
+    0.0,
+    1.0,
+    2.0
+  ],
+  "longitudinal_patch_s": [
+    0.55,
+    3.5
+  ],
+  "patch_description": "Piecewise degree-nine interpolation of position through snap. Zero correction at both outer boundaries and zero position, velocity, jerk and snap correction at the nominal plane. Carry the Approx CoM correction into early lift.",
+  "comparison_order": "Keep every successful baseline case successful. Require >=90% of paired baseline actual forward speed at both first impact and first crossing in each case, and <=105% of paired mean task time. Among improving cases rank by equal-weight mean of relative peak force and peak joint angle, with mean 20 ms impulse as tie-breaker."
+}

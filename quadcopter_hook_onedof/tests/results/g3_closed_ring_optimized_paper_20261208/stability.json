@@ -1,0 +1,72 @@
+{
+  "l_m": 0.3999999999999999,
+  "m_e_kg": 0.0014000000000000002,
+  "gravity_mps2": 9.81,
+  "c_n_m_s_per_rad": 0.0001,
+  "k_d_per_s": 0.4464285714285716,
+  "pivot_offset_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "first_contact_s": 1.955,
+  "integration_endpoint_is_contact_left_limit": true,
+  "last_plotted_precontact_sample_s": 1.9545000000000001,
+  "kp_min_max_per_s2": [
+    24.176283808357297,
+    24.80826442915222
+  ],
+  "kpdot_min_max_per_s3": [
+    -4.416611541134404,
+    4.178473553203132
+  ],
+  "minimum_reference_tension_N": 0.013641440152825755,
+  "epsilon_required_max_per_s": 0.08518804389812702,
+  "sufficient_condition_holds": true,
+  "epsilon_interval_open_per_s": [
+    0.08518804389812702,
+    0.4464285714285716
+  ],
+  "epsilon_used_per_s": 0.27400455,
+  "epsilon_used_diagnostic_only": false,
+  "minimum_sampled_margin_per_s3": 4.630724812148436,
+  "reference_residual_rms_rad_per_s2": 0.5810913197792117,
+  "reference_residual_peak_rad_per_s2": 1.2868233186025628,
+  "kp_identity_max_difference_per_s2": 1.7763568394002505e-14,
+  "integration_grid_convergence_max_rad_or_radps": 4.320433483195885e-09,
+  "perturbations": [
+    {
+      "case": "angle_minus3deg",
+      "angular_error_peak_deg": 3.0000000000000004,
+      "angular_error_last_deg": 1.9205045630083284,
+      "V_initial": 0.033786018346406474,
+      "V_last": 0.014370588587590187,
+      "Vdot_peak": -0.005561045334625889
+    },
+    {
+      "case": "angle_plus3deg",
+      "angular_error_peak_deg": 3.0000000000000004,
+      "angular_error_last_deg": -1.9205045630083284,
+      "V_initial": 0.033786018346406474,
+      "V_last": 0.014370588587590187,
+      "Vdot_peak": -0.005561045334625889
+    },
+    {
+      "case": "rate_minus0p3radps",
+      "angular_error_peak_deg": 3.239674657599384,
+      "angular_error_last_deg": 0.4963249149506146,
+      "V_initial": 0.045,
+      "V_last": 0.018481004760159424,
+      "Vdot_peak": -0.00627274681614998
+    },
+    {
+      "case": "rate_plus0p3radps",
+      "angular_error_peak_deg": 3.239674657599384,
+      "angular_error_last_deg": -0.4963249149506146,
+      "V_initial": 0.045,
+      "V_last": 0.018481004760159424,
+      "Vdot_peak": -0.00627274681614998
+    }
+  ],
+  "minimum_actual_precontact_axial_tension_N": 0.01350434944269195
+}

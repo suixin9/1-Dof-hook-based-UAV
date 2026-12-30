@@ -1,0 +1,25 @@
+{
+  "setpoint_type_masks": [
+    2496
+  ],
+  "all_acceleration_ignored": true,
+  "flight_state_modes": [
+    "AUTO.LAND",
+    "AUTO.LOITER",
+    "OFFBOARD"
+  ],
+  "terminal_armed": false,
+  "topic_counts": {
+    "/clock": 8727,
+    "/hook_tip/event": 2124,
+    "/hook_tip/reference": 2124,
+    "/hook_tip/trajectory_time": 2124,
+    "/mavros/estimator_status": 35,
+    "/mavros/extended_state": 175,
+    "/mavros/local_position/pose": 1047,
+    "/mavros/local_position/velocity_local": 1047,
+    "/mavros/setpoint_raw/local": 2124,
+    "/mavros/setpoint_raw/target_local": 349,
+    "/mavros/state": 36
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "actual_flight": false,
+  "completed": true,
+  "abort_reason": null,
+  "requested_frequency_hz": 50,
+  "observed_mean_frequency_hz": 49.9998600613645,
+  "observed_median_frequency_hz": 50.00233760961984,
+  "max_publish_gap_s": 0.020316076999733923,
+  "execution_time_error_s": 0.010202313999688961,
+  "position": null,
+  "velocity": null,
+  "virtual_contact_position_error": null,
+  "virtual_contact_velocity_error": null,
+  "modes": [
+    "AUTO.LOITER"
+  ],
+  "acceleration_feedforward": false
+}

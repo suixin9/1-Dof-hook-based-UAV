@@ -1,0 +1,90 @@
+{
+  "protocol": {
+    "speed_mps": 1.25,
+    "timing_ms": [
+      -20,
+      -10,
+      0,
+      10,
+      20
+    ],
+    "height_mm": [
+      -20,
+      -10,
+      0,
+      10,
+      20
+    ],
+    "root_seed": 20261110,
+    "repeats": 10,
+    "timing_method": "retime quintic approach segment with fixed endpoint P/V/A",
+    "post_capture_policy": "common_post_capture_policy",
+    "success_definition": "phase2 event_outcome S; sustained physical contact"
+  },
+  "derivatives": {
+    "timing_per_s": {
+      "contact_dp_z_m": {
+        "mean": -0.0002485674269226551,
+        "sd_between_seeds": 0.00027384068549104546,
+        "n": 10
+      },
+      "contact_vn_mps": {
+        "mean": -0.01540276364448201,
+        "sd_between_seeds": 0.12099100855910289,
+        "n": 10
+      },
+      "contact_vt_mps": {
+        "mean": 0.002070776147704317,
+        "sd_between_seeds": 0.005401699578665295,
+        "n": 10
+      },
+      "contact_alpha_rad": {
+        "mean": 0.027353901507725393,
+        "sd_between_seeds": 0.059194111633852645,
+        "n": 10
+      },
+      "contact_dalpha_rad_s": {
+        "mean": 0.07544519427142946,
+        "sd_between_seeds": 4.735233347368238,
+        "n": 10
+      },
+      "contact_phase_s": {
+        "mean": 3.552713678800501e-13,
+        "sd_between_seeds": 0.023570226039559456,
+        "n": 10
+      }
+    },
+    "height_per_m": {
+      "contact_dp_z_m": {
+        "mean": 1.0106540096719003,
+        "sd_between_seeds": 0.005405263074831929,
+        "n": 10
+      },
+      "contact_vn_mps": {
+        "mean": -1.1927430789177336,
+        "sd_between_seeds": 0.11497301037642203,
+        "n": 10
+      },
+      "contact_vt_mps": {
+        "mean": -0.2491200676044821,
+        "sd_between_seeds": 0.04582759420075681,
+        "n": 10
+      },
+      "contact_alpha_rad": {
+        "mean": -2.7355598543800985,
+        "sd_between_seeds": 0.4081434278815717,
+        "n": 10
+      },
+      "contact_dalpha_rad_s": {
+        "mean": -96.82104726575771,
+        "sd_between_seeds": 53.680124972039266,
+        "n": 10
+      },
+      "contact_phase_s": {
+        "mean": 0.8300000000002772,
+        "sd_between_seeds": 0.025819888974724734,
+        "n": 10
+      }
+    }
+  }
+}

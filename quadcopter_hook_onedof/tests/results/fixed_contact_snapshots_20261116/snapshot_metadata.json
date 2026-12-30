@@ -1,0 +1,85 @@
+{
+  "camera_is_fixed": true,
+  "camera_position_world_m": [
+    0.0,
+    2.0,
+    0.32389765287506433
+  ],
+  "camera_lookat_world_m": [
+    0.0,
+    0.0,
+    0.32389765287506433
+  ],
+  "camera_payload_initial_offset_m": [
+    0.0,
+    2.0,
+    0.32389765287506433
+  ],
+  "resolution": [
+    2560,
+    1440
+  ],
+  "snapshots": {
+    "before_contact": {
+      "path": "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/tests/results/fixed_contact_snapshots_20261116/01_before_contact.png",
+      "time_s": 4.100000000000447,
+      "drone_position_world_m": [
+        -0.15700618647678263,
+        0.0010223237608827757,
+        0.6455407184512509
+      ],
+      "load_position_world_m": [
+        -8.246241735643192e-09,
+        -6.5665612363438945e-12,
+        0.04989208075423126
+      ],
+      "contact": null
+    },
+    "first_physical_contact": {
+      "path": "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/tests/results/fixed_contact_snapshots_20261116/02_first_physical_contact.png",
+      "time_s": 4.22150000000038,
+      "drone_position_world_m": [
+        -0.007298769163945252,
+        0.0010223124736300148,
+        0.6456021508860063
+      ],
+      "load_position_world_m": [
+        -8.246241735720571e-09,
+        -6.566555115379002e-12,
+        0.04989208075423126
+      ],
+      "contact": {
+        "time_s": 4.22150000000038,
+        "geom1": 4,
+        "geom2": 15,
+        "normal_force_n": 0.2624039318326182,
+        "position_world_m": [
+          -0.012549750404017124,
+          0.0023293337851530184,
+          0.19947524794727306
+        ],
+        "normal_world": [
+          0.33848003670077487,
+          -0.46813877238201074,
+          -0.8162581421019373
+        ]
+      }
+    },
+    "after_contact": {
+      "path": "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/tests/results/fixed_contact_snapshots_20261116/03_after_contact.png",
+      "time_s": 4.500000000000226,
+      "drone_position_world_m": [
+        0.3698798673159705,
+        0.0009574746242602063,
+        0.6867675789819516
+      ],
+      "load_position_world_m": [
+        0.06795844857350769,
+        0.0008383076698053931,
+        0.13372635329788668
+      ],
+      "contact": null
+    }
+  },
+  "comparison_path": "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/tests/results/fixed_contact_snapshots_20261116/contact_sequence_comparison.png"
+}

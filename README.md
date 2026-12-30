@@ -1,5 +1,8 @@
 # Payload grasping and transportation by a quadrotor with a hook-based manipulator
 
+Offline Hook-tip reference export (CSV, contact metadata and plots):
+[usage and validation](quadcopter_hook_onedof/trajectories/README.md).
+
 ## Installation
 To install this repository, first open a terminal and run the following commands:
 ```

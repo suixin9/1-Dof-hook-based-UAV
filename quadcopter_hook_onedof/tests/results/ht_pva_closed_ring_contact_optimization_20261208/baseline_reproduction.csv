@@ -1,0 +1,7 @@
+trial,original_source,qpos,qvel,control
+0,tests/results/g3_closed_ring_antal_paper_20261208/raw/nominal_00_ht.npz,0.0,0.0,0.0
+1,tests/results/g3_closed_ring_antal_paper_20261208/raw/noisy_01_ht.npz,0.0,0.0,0.0
+2,tests/results/g3_closed_ring_antal_paper_20261208/raw/noisy_02_ht.npz,0.0,0.0,0.0
+3,tests/results/g3_closed_ring_antal_paper_20261208/raw/noisy_03_ht.npz,0.0,0.0,0.0
+4,tests/results/g3_closed_ring_antal_paper_20261208/raw/noisy_04_ht.npz,0.0,0.0,0.0
+5,tests/results/g3_closed_ring_antal_paper_20261208/raw/noisy_05_ht.npz,0.0,0.0,0.0

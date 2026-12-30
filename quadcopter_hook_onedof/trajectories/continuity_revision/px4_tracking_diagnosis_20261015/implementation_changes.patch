@@ -1,0 +1,157 @@
+--- before/player.py
++++ after/player.py
+@@ -1,7 +1,8 @@
+ """ROS Noetic player: dry-run default, explicit verified local SITL only.
+ 
+-Run as module from the repository. No acceleration feedforward. No hardware
+-mode exists. Offboard/arming ServiceProxy objects are created only after the
++Run as module from the repository. No hardware
++mode exists. Optional horizontal acceleration FF is an explicit SITL diagnostic
++configuration; default remains P+V. Offboard/arming proxies are created after the
+ local PX4/Gazebo/MAVROS process and UDP identities have been verified.
+ """
+ import argparse
+@@ -16,6 +17,8 @@
+ 
+ from .reference import PrecontactReference,Segment,DEFAULT_CSV,DEFAULT_CONFIG,OUTPUT
+ from .guard import SafetyError,health_error,verify_sitl
++from .initialization import InitialSteadyGate
++from .setpoint_policy import position_target_policy,validate_feedforward
+ 
+ 
+ def run(args):
+@@ -25,6 +28,14 @@
+     from std_msgs.msg import String,Float64
+ 
+     cfg=json.loads(args.config.read_text());ref=PrecontactReference(args.csv,cfg)
++    ff=cfg.get('acceleration_feedforward','none');validate_feedforward(ff)
++    gate=InitialSteadyGate(cfg['health']['position_start_tolerance_m'],
++        cfg['health']['velocity_start_tolerance_mps'],cfg['health'].get('initial_steady_duration_s',0),
++        min(cfg['health']['pose_timeout_s'],cfg['health']['velocity_timeout_s']))
++    settle_timeout=cfg['health'].get('initial_settle_timeout_s',8)
++    if not np.isfinite(settle_timeout)or settle_timeout<=gate.hold_s:raise ValueError('Invalid initial settling timeout')
++    ref.validation['acceleration_feedforward']=ff!='none'
++    ref.validation['acceleration_feedforward_axes']='xy' if ff=='horizontal' else 'none'
+     args.output.mkdir(parents=True,exist_ok=True)
+     (args.output/'reference_validation.json').write_text(json.dumps(ref.validation,indent=2)+'\n')
+     if args.validate_only:return
+@@ -60,7 +71,7 @@
+     signal.signal(signal.SIGINT,interrupt);signal.signal(signal.SIGTERM,interrupt)
+     interval=1./args.rate;last_publish=[None];start_wall=time.monotonic();last_ros=[None]
+     fields=['ros_stamp','monotonic_stamp','trajectory_time','phase','mode','armed','publish_interval_s',
+-            'pose_stamp','velocity_stamp']+[kind+'_'+axis for kind in('ref_p','ref_v','ref_a','actual_p','actual_v')for axis in'xyz']
++            'pose_stamp','velocity_stamp','type_mask']+[kind+'_'+axis for kind in('ref_p','ref_v','ref_a','actual_p','actual_v')for axis in'xyz']
+     fp=(args.output/'playback.csv').open('w',newline='');writer=csv.DictWriter(fp,fieldnames=fields);writer.writeheader()
+     status=dict(mode=args.mode,rate_hz=args.rate,actual_flight=False,completed=False,abort_reason=None,
+                 reference=ref.validation,virtual_contact_kind='planned virtual marker, not actual contact')
+@@ -87,14 +98,15 @@
+         if stop[0]or rospy.is_shutdown():raise SafetyError('Interrupted')
+         msg=PositionTarget();msg.header.stamp=stamp;msg.header.frame_id='map'
+         msg.coordinate_frame=PositionTarget.FRAME_LOCAL_NED
+-        msg.type_mask=PositionTarget.IGNORE_AFX|PositionTarget.IGNORE_AFY|PositionTarget.IGNORE_AFZ|PositionTarget.IGNORE_YAW_RATE
++        msg.type_mask,feedforward=position_target_policy(ff,traj_time,r['acceleration'])
++        msg.acceleration_or_force.x,msg.acceleration_or_force.y,msg.acceleration_or_force.z=feedforward
+         msg.position.x,msg.position.y,msg.position.z=r['position']
+         msg.velocity.x,msg.velocity.y,msg.velocity.z=r['velocity'];msg.yaw=r['yaw']
+         pub.publish(msg);clock_pub.publish(Float64(traj_time))
+         if raw_pub is not None:raw_pub.publish(msg)
+         event_pub.publish(String(json.dumps(dict(phase=phase,trajectory_time=traj_time,virtual_contact_time=ref.marker_time))))
+         state=snapshot.get('state');row=dict(ros_stamp=stamp.to_sec(),monotonic_stamp=now,trajectory_time=traj_time,
+-            phase=phase,mode=state.mode if state else'unknown',armed=state.armed if state else False,publish_interval_s=gap,
++            phase=phase,mode=state.mode if state else'unknown',armed=state.armed if state else False,publish_interval_s=gap,type_mask=msg.type_mask,
+             pose_stamp=snapshot['pose'].header.stamp.to_sec()if'pose'in snapshot else'',
+             velocity_stamp=snapshot['velocity'].header.stamp.to_sec()if'velocity'in snapshot else'')
+         for kind,array in [('ref_p',r['position']),('ref_v',r['velocity']),('ref_a',r['acceleration']),
+@@ -140,10 +152,22 @@
+             while time.monotonic()-origin<setup.duration:
+                 elapsed=time.monotonic()-origin;p,v,a,j=setup.evaluate(elapsed)
+                 publish(dict(position=p,velocity=v,acceleration=a,yaw=ref.yaw),-1,'setup_takeoff',True);wait_tick(time.monotonic()+interval)
+-            until=time.monotonic()+8
+-            while np.linalg.norm(snapshot['position']-initial['position'])>cfg['health']['position_start_tolerance_m']or np.linalg.norm(snapshot['linear_velocity'])>cfg['health']['velocity_start_tolerance_mps']:
++            settle_started=time.monotonic();until=settle_started+settle_timeout
++            while True:
+                 if time.monotonic()>until:raise SafetyError('Initial reference tracking did not settle')
+-                publish(initial,-1,'initial_settle',True);time.sleep(interval)
++                publish(initial,-1,'initial_settle',True)
++                ready=gate.update(time.monotonic(),snapshot['position']-initial['position'],
++                    snapshot['linear_velocity']-initial['velocity'],snapshot['pose'].header.stamp.to_sec(),
++                    snapshot['velocity'].header.stamp.to_sec())
++                if ready:break
++                time.sleep(interval)
++            status['initial_steady_confirmation']=dict(wait_s=time.monotonic()-settle_started,
++                sustained_s=time.monotonic()-gate.since,fresh_samples=gate.samples,
++                position_error_enu=(snapshot['position']-initial['position']).tolist(),
++                velocity_error_enu=(snapshot['linear_velocity']-initial['velocity']).tolist(),
++                pose_stamp=snapshot['pose'].header.stamp.to_sec(),velocity_stamp=snapshot['velocity'].header.stamp.to_sec(),
++                position_tolerance_m=gate.position_tolerance,velocity_tolerance_mps=gate.velocity_tolerance,
++                required_duration_s=gate.hold_s)
+         epoch=time.monotonic();epoch_ros=rospy.Time.now().to_sec();status['trajectory_epoch_ros']=epoch_ros
+         total=ref.duration+cfg['terminal_hold_s'];count=0
+         while True:
+@@ -175,6 +199,10 @@
+             try:
+                 verify_sitl(args.sitl_manifest,args.fcu_url,os.environ['ROS_MASTER_URI'])
+                 status['abort_land_requested']=bool(mode_service(custom_mode='AUTO.LAND').mode_sent)
++                if status['abort_land_requested']:
++                    until=time.monotonic()+25
++                    while snapshot['state'].armed and time.monotonic()<until:time.sleep(.1)
++                    status['landing_mode']=snapshot['state'].mode;status['armed_at_exit']=snapshot['state'].armed
+             except Exception as landing_error:status['abort_land_error']=str(landing_error)
+         raise
+     finally:
+--- before/run_experiment.py
++++ after/run_experiment.py
+@@ -6,28 +6,38 @@
+ import signal
+ import subprocess
+ import time
++import hashlib
++import shutil
+ 
+-from .reference import OUTPUT
++from .reference import OUTPUT,DEFAULT_CONFIG,DEFAULT_CSV
+ from .guard import verify_sitl
+ 
+ 
+ def main():
+     p=argparse.ArgumentParser();p.add_argument('--sitl-manifest',type=Path,required=True)
+     p.add_argument('--rate',type=int,choices=(50,100),default=100);p.add_argument('--output',type=Path,default=OUTPUT/'flight_100hz')
++    p.add_argument('--config',type=Path,default=DEFAULT_CONFIG);p.add_argument('--csv',type=Path,default=DEFAULT_CSV)
+     a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
+     if(a.output/'execution_status.json').exists():raise RuntimeError('Use a new flight output directory; do not overwrite runs')
+     m=json.loads(a.sitl_manifest.read_text());env=os.environ.copy();env.update(ROS_MASTER_URI=m['ros_master_uri'],ROS_IP='127.0.0.1')
+     verify_sitl(a.sitl_manifest,m['fcu_url'],m['ros_master_uri'])
++    snapshot=a.output/'implementation_at_run';snapshot.mkdir(exist_ok=False)
++    for source in Path(__file__).parent.glob('*.py'):shutil.copy2(source,snapshot/source.name)
++    shutil.copy2(a.config,snapshot/'precontact_config.json');shutil.copy2(a.csv,snapshot/'reference.csv')
++    (snapshot/'source_sha256.json').write_text(json.dumps({str(s.name):hashlib.sha256(s.read_bytes()).hexdigest()
++        for s in snapshot.iterdir()if s.is_file()},indent=2)+'\n')
+     log=(a.output/'rosbag.log').open('w')
+     topics=['/mavros/state','/mavros/local_position/pose','/mavros/local_position/velocity_local',
+         '/mavros/estimator_status','/mavros/extended_state','/mavros/setpoint_raw/local','/mavros/setpoint_raw/target_local',
+-        '/hook_tip/reference','/hook_tip/trajectory_time','/hook_tip/event','/clock']
++        '/hook_tip/reference','/hook_tip/trajectory_time','/hook_tip/event','/clock',
++        '/mavros/timesync_status','/mavros/time_reference']
+     bag=subprocess.Popen(['/opt/ros/noetic/bin/rosbag','record','-O',str((a.output/'flight.bag').resolve()),*topics],
+         env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+     try:
+         time.sleep(1)
+         result=subprocess.run(['/usr/bin/python3','-m','quadcopter_hook_onedof.sitl.player','--mode','sitl',
+-            '--sitl-manifest',str(a.sitl_manifest),'--fcu-url',m['fcu_url'],'--rate',str(a.rate),'--output',str(a.output)],env=env)
++            '--sitl-manifest',str(a.sitl_manifest),'--fcu-url',m['fcu_url'],'--rate',str(a.rate),'--output',str(a.output),
++            '--config',str(a.config),'--csv',str(a.csv)],env=env)
+         if result.returncode:raise RuntimeError('SITL player aborted; inspect execution_status.json')
+     finally:
+         if bag.poll()is None:os.killpg(bag.pid,signal.SIGINT)
+--- before/analyze_tracking.py
++++ after/analyze_tracking.py
+@@ -35,7 +35,8 @@
+         max_publish_gap_s=float(gaps.max())if len(gaps)else None,
+         execution_time_error_s=status.get('execution_time_error_s'),position=None,velocity=None,
+         virtual_contact_position_error=None,virtual_contact_velocity_error=None,
+-        modes=sorted({r['mode']for r in rows}),acceleration_feedforward=False)
++        modes=sorted({r['mode']for r in rows}),acceleration_feedforward=status['reference'].get('acceleration_feedforward',False),
++        acceleration_feedforward_axes=status['reference'].get('acceleration_feedforward_axes','none'))
+     if status['actual_flight']and len(trajectory)>2:
+         # Prefer raw bag telemetry rather than repeated last-value snapshots.
+         if(path/'flight.bag').exists():

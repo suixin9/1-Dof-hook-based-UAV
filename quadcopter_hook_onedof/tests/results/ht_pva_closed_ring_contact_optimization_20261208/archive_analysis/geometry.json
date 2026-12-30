@@ -1,0 +1,29 @@
+{
+  "capsule_radius_mm": 5.0,
+  "capsule_axis_length_mm": 36.0,
+  "drone_hook_4_endpoints_minus_tip_world_mm_at_trim": [
+    [
+      -31.061245740948486,
+      5.675379701352737e-15,
+      -18.198873949242245
+    ],
+    [
+      0.0,
+      1.678576812702174e-15,
+      0.0
+    ]
+  ],
+  "payload_hook_0_is_ring_support": true,
+  "payload_support_endpoints_minus_target_center_mm": [
+    [
+      0.0,
+      3.5501509517613388e-15,
+      -15.293867373124797
+    ],
+    [
+      0.0,
+      -3.5501509517613388e-15,
+      -73.27223230631357
+    ]
+  ]
+}

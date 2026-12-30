@@ -1,0 +1,41 @@
+{
+  "planner": {
+    "init_pos_load": [
+      0.0,
+      0.0,
+      0.64
+    ],
+    "load_yaw": 0.0,
+    "load_mass": 0.1,
+    "target_speed": 1.5,
+    "cruise_speed": 2.0,
+    "dt": 0.01,
+    "approach_distance": 2.0,
+    "capture_x_offset": -0.04,
+    "capture_y_offset": -0.03,
+    "capture_z_offset": 0.0,
+    "hook_height_margin": -0.03,
+    "capture_acceleration": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "lift_height": 1.0,
+    "cruise_extra_s": 5.69,
+    "terminal_mode": "position_velocity_acceleration",
+    "travel_axis": "x"
+  },
+  "frame": {
+    "enu_yaw_deg": 0.0,
+    "enu_offset_m": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "variant": "c5_continuous",
+  "continuity": {
+    "timing_mode": "grid_aligned",
+    "post_capture_branch": "success"
+  }
+}

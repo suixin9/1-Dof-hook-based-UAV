@@ -11,6 +11,19 @@ class Logger:
     of a simulation with one or more drones.
 
     """
+    MODE_MAP = {
+        "FREE_FLIGHT": 0,
+        "CONTACT": 1,
+        "TRANSPORT": 2,
+        # Backward-compatible aliases for older logs/scripts.
+        "PRE_CONTACT": 1,
+        "CONTACT_FAIL": 1,
+    }
+    MODE_LABEL = {
+        0: "FREE",
+        1: "CONTACT",
+        2: "TRANS",
+    }
 
     ################################################################################
 
@@ -39,6 +52,13 @@ class Logger:
 
         #### Note: this is the suggest information to log ##############################
         self.controls = np.zeros((num_runs, 4, self.episode_steps))  #### 4 ctrl inputs
+        # Additional contact/hybrid signals.
+        self.fc_hat = np.full((num_runs, 3, self.episode_steps), np.nan)
+        self.residual_proxy = np.full((num_runs, 3, self.episode_steps), np.nan)
+        self.mode_id = np.full((num_runs, self.episode_steps), np.nan)
+        self.hook_pos = np.full((num_runs, 3, self.episode_steps), np.nan)
+        self.load_pos = np.full((num_runs, 3, self.episode_steps), np.nan)
+        self.distance = np.full((num_runs, self.episode_steps), np.nan)
         self.current_step = 0
         self.sections = np.cumsum([1] + [elem for sublist in sections for elem in sublist]) if sections is not None else None
 
@@ -53,6 +73,12 @@ class Logger:
             timestamp,
             state,
             control=np.zeros(4),
+            F_c_hat=None,
+            mode=None,
+            hook_pos=None,
+            load_pos=None,
+            distance=None,
+            residual_proxy=None,
             current_run=0,
             ):
         #### Log the information and increase the counter ##########
@@ -62,7 +88,66 @@ class Logger:
             self.timestamps[current_run, self.current_step] = timestamp
             self.states[current_run, :, self.current_step] = state
             self.controls[current_run, :, self.current_step] = control
+            if F_c_hat is not None:
+                self.fc_hat[current_run, :, self.current_step] = np.asarray(F_c_hat, dtype=float).reshape(3)
+            if residual_proxy is not None:
+                self.residual_proxy[current_run, :, self.current_step] = np.asarray(residual_proxy, dtype=float).reshape(3)
+            if mode is not None:
+                if isinstance(mode, str):
+                    self.mode_id[current_run, self.current_step] = self.MODE_MAP.get(mode, np.nan)
+                else:
+                    self.mode_id[current_run, self.current_step] = float(mode)
+            if hook_pos is not None:
+                self.hook_pos[current_run, :, self.current_step] = np.asarray(hook_pos, dtype=float).reshape(3)
+            if load_pos is not None:
+                self.load_pos[current_run, :, self.current_step] = np.asarray(load_pos, dtype=float).reshape(3)
+            if distance is not None:
+                self.distance[current_run, self.current_step] = float(distance)
             self.current_step = self.current_step + 1
+
+    def _valid_slice(self):
+        return slice(0, self.current_step)
+
+    @staticmethod
+    def _mode_ticks(mode_values):
+        finite = np.asarray(mode_values)[np.isfinite(mode_values)]
+        if finite.size == 0:
+            return [0], ["FREE"]
+        ticks = sorted(set(int(round(v)) for v in finite))
+        labels = [Logger.MODE_LABEL.get(t, str(t)) for t in ticks]
+        return ticks, labels
+
+    @staticmethod
+    def compute_alpha_metrics(t, alpha, start_t=0.0, threshold=0.05, hold_s=1.0):
+        mask = np.asarray(t) >= start_t
+        if not np.any(mask):
+            return {
+                "alpha_peak": np.nan,
+                "alpha_rms": np.nan,
+                "alpha_settling_time": np.nan,
+            }
+
+        t_sel = np.asarray(t)[mask]
+        alpha_sel = np.asarray(alpha)[mask]
+        abs_alpha = np.abs(alpha_sel)
+        alpha_peak = float(np.max(abs_alpha))
+        alpha_rms = float(np.sqrt(np.mean(alpha_sel ** 2)))
+
+        dt = np.median(np.diff(t_sel)) if t_sel.size > 1 else 0.01
+        hold_n = max(1, int(hold_s / dt))
+        alpha_settling_time = np.nan
+        flags = abs_alpha < threshold
+        for i in range(flags.size):
+            j = i + hold_n
+            if j <= flags.size and np.all(flags[i:j]):
+                alpha_settling_time = float(t_sel[i])
+                break
+
+        return {
+            "alpha_peak": alpha_peak,
+            "alpha_rms": alpha_rms,
+            "alpha_settling_time": alpha_settling_time,
+        }
 
     ################################################################################
 
@@ -525,4 +610,162 @@ class Logger:
                             wspace=0.287,
                             hspace=0.733
                             )
+        plt.show(block=True)
+
+    def plot_contact_force(self, run=0, threshold=0.1):
+        sl = self._valid_slice()
+        t = self.timestamps[run, sl]
+        fc = self.fc_hat[run, :, sl]
+        proxy = self.residual_proxy[run, :, sl]
+        fc_norm = np.linalg.norm(np.nan_to_num(fc), axis=0)
+        proxy_norm = np.linalg.norm(np.nan_to_num(proxy), axis=0)
+
+        plt.figure(figsize=(6, 3))
+        plt.plot(t, fc_norm, label=r"$\|\hat{F}_c\|$")
+        if np.any(np.isfinite(proxy)):
+            plt.plot(t, proxy_norm, label="Residual proxy", alpha=0.8)
+        plt.plot(t, threshold * np.ones_like(t), "--", label="Contact threshold")
+        plt.xlabel("time (s)")
+        plt.ylabel("force (N, proxy scale)")
+        plt.title("Estimated Contact Force")
+        plt.grid(True)
+        plt.legend()
+        plt.tight_layout()
+        plt.show(block=True)
+
+    def plot_mode_switch(self, run=0):
+        sl = self._valid_slice()
+        t = self.timestamps[run, sl]
+        mode = self.mode_id[run, sl]
+        ticks, labels = self._mode_ticks(mode)
+
+        plt.figure(figsize=(6, 2.5))
+        plt.step(t, mode, where="post")
+        plt.yticks(ticks, labels)
+        plt.xlabel("time (s)")
+        plt.ylabel("mode")
+        plt.title("Hybrid Mode Switching")
+        plt.grid(True, axis="y")
+        plt.tight_layout()
+        plt.show(block=True)
+
+    def plot_hook_distance(self, run=0, threshold=0.06):
+        sl = self._valid_slice()
+        t = self.timestamps[run, sl]
+        dist = self.distance[run, sl]
+
+        fig, axs = plt.subplots(2, 1, figsize=(6, 4))
+        axs[0].plot(t, dist, label="hook-load distance")
+        axs[0].plot(t, threshold * np.ones_like(t), "--", label="contact threshold")
+        axs[0].set_xlabel("time (s)")
+        axs[0].set_ylabel("distance (m)")
+        axs[0].grid(True)
+        axs[0].legend()
+
+        idx = np.where(dist < threshold)[0]
+        if idx.size > 0:
+            i0 = max(0, idx[0] - 50)
+            i1 = min(len(t) - 1, idx[-1] + 50)
+            axs[1].plot(t[i0:i1 + 1], dist[i0:i1 + 1])
+            axs[1].plot(t[i0:i1 + 1], threshold * np.ones(i1 - i0 + 1), "--")
+        else:
+            axs[1].plot(t, dist)
+            axs[1].plot(t, threshold * np.ones_like(t), "--")
+        axs[1].set_xlabel("time (s)")
+        axs[1].set_ylabel("distance (m)")
+        axs[1].set_title("Zoom Around Contact")
+        axs[1].grid(True)
+        plt.tight_layout()
+        plt.show(block=True)
+
+    def plot_contact_zoom(self, run=0, threshold=0.06):
+        sl = self._valid_slice()
+        t = self.timestamps[run, sl]
+        dist = self.distance[run, sl]
+        fc = np.linalg.norm(np.nan_to_num(self.fc_hat[run, :, sl]), axis=0)
+        mode = self.mode_id[run, sl]
+
+        idx = np.where(dist < threshold)[0]
+        if idx.size == 0:
+            print("No contact window found for zoom plot.")
+            return
+
+        i0 = max(0, idx[0] - 50)
+        i1 = min(len(t) - 1, idx[-1] + 50)
+        tz = t[i0:i1 + 1]
+
+        fig, axs = plt.subplots(3, 1, figsize=(6, 5), sharex=True)
+        axs[0].plot(tz, dist[i0:i1 + 1])
+        axs[0].plot(tz, threshold * np.ones_like(tz), "--")
+        axs[0].set_ylabel("dist (m)")
+        axs[0].grid(True)
+
+        axs[1].plot(tz, fc[i0:i1 + 1])
+        axs[1].set_ylabel(r"$\|\hat{F}_c\|$")
+        axs[1].grid(True)
+
+        axs[2].step(tz, mode[i0:i1 + 1], where="post")
+        ticks, labels = self._mode_ticks(mode[i0:i1 + 1])
+        axs[2].set_yticks(ticks, labels)
+        axs[2].set_ylabel("mode")
+        axs[2].set_xlabel("time (s)")
+        axs[2].grid(True, axis="y")
+        plt.tight_layout()
+        plt.show(block=True)
+
+    def plot_tracking_error(self, run=0):
+        sl = self._valid_slice()
+        t = self.timestamps[run, sl]
+        ref = self.states[run, 6:9, sl]
+        cur = self.states[run, 9:12, sl]
+        err = np.linalg.norm(ref - cur, axis=0)
+
+        plt.figure(figsize=(6, 2.8))
+        plt.plot(t, err)
+        plt.xlabel("time (s)")
+        plt.ylabel(r"$\|p_d - p\|$ (m)")
+        plt.title("Tracking Error Norm")
+        plt.grid(True)
+        plt.tight_layout()
+        plt.show(block=True)
+
+    def plot_flight_stability(self, run=0):
+        """
+        Stability-focused figure:
+        1) attitude deviation magnitude (roll/pitch),
+        2) vertical motion smoothness proxy,
+        3) control variation norm.
+        """
+        sl = self._valid_slice()
+        t = self.timestamps[run, sl]
+        if t.size < 3:
+            print("Not enough samples for stability plot.")
+            return
+
+        roll = self.states[run, 3, sl]
+        pitch = self.states[run, 4, sl]
+        z = self.states[run, 11, sl]
+        u = self.controls[run, :, sl]
+
+        att_mag = np.sqrt(roll ** 2 + pitch ** 2)
+        dz = np.diff(z) / np.maximum(np.diff(t), 1e-6)
+        du = np.diff(u, axis=1) / np.maximum(np.diff(t), 1e-6)
+        du_norm = np.linalg.norm(du, axis=0)
+
+        fig, axs = plt.subplots(3, 1, figsize=(6, 5), sharex=True)
+        axs[0].plot(t, att_mag)
+        axs[0].set_ylabel(r"$\sqrt{\phi^2+\theta^2}$ (rad)")
+        axs[0].set_title("Flight Stability Indicators")
+        axs[0].grid(True)
+
+        axs[1].plot(t[1:], np.abs(dz))
+        axs[1].set_ylabel(r"$|dz/dt|$ (m/s)")
+        axs[1].grid(True)
+
+        axs[2].plot(t[1:], du_norm)
+        axs[2].set_ylabel(r"$\|du/dt\|$")
+        axs[2].set_xlabel("time (s)")
+        axs[2].grid(True)
+
+        plt.tight_layout()
         plt.show(block=True)

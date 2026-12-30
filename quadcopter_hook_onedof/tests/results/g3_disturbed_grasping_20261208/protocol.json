@@ -1,0 +1,215 @@
+{
+  "geometry": "G3",
+  "radius_mm": 4.999999999999995,
+  "true_target_center_m": [
+    1.0,
+    0.0,
+    0.17327223230631356
+  ],
+  "distance_m": 1.0,
+  "terminal_velocity_mps": 1.5,
+  "terminal_acceleration_mps2": 0.0,
+  "approach_time_s": 1.33,
+  "physics_step_s": 0.0005,
+  "recheck_step_s": 0.00025,
+  "controller_period_s": 0.01,
+  "solref": [
+    0.005,
+    1
+  ],
+  "mujoco": "2.1.5",
+  "methods": {
+    "com": "CoM without hovering",
+    "ht": "Hook tip without hovering"
+  },
+  "initial_states": "First 20 frozen initial states; use prefixes of 10 where needed",
+  "seed": 20261208,
+  "random_protocol": "SeedSequence.spawn(2), default_rng, independent uniform standardized components, same standardized samples across the levels of each experiment",
+  "levels": [
+    {
+      "experiment": "A",
+      "level": "0",
+      "amplitude": 0.0,
+      "pairs": 10
+    },
+    {
+      "experiment": "A",
+      "level": "1",
+      "amplitude": 3.0,
+      "pairs": 20
+    },
+    {
+      "experiment": "A",
+      "level": "2",
+      "amplitude": 5.0,
+      "pairs": 20
+    },
+    {
+      "experiment": "A",
+      "level": "3",
+      "amplitude": 8.0,
+      "pairs": 20
+    },
+    {
+      "experiment": "B",
+      "level": "moderate",
+      "amplitude": 0.05,
+      "pairs": 10
+    },
+    {
+      "experiment": "B",
+      "level": "strong",
+      "amplitude": 0.1,
+      "pairs": 10
+    }
+  ],
+  "target_estimate": "Only the terminal planning target is biased. x-z planners are unchanged; both methods use the same zero-end-velocity/acceleration y quintic, composed with the planar solution. Lift is rebuilt from the biased terminal reference PVA. True target/body states are frozen.",
+  "force_pulse_start_s": 0.931,
+  "force_pulse_end_s": 1.131,
+  "force_pulse_duration_s": 0.2,
+  "force_pulse_application": "World x and z at aircraft body COM, zero body torque, half-open time interval",
+  "drone_body_mass_kg": 0.605,
+  "airborne_subtree_mass_kg": 0.6063999999999999,
+  "airborne_hover_thrust_N": 5.948784,
+  "thrust_actuator_upper_N": 20.0,
+  "first_contact_peak_window_s": 0.02,
+  "tracking_flag": "Precontact-or-approach CoM RMSE > 2 times the maximum for that method in the frozen level-zero cohort; diagnostic only",
+  "penetration_flags_mm": [
+    1.0,
+    5.0
+  ],
+  "sample_hashes": {
+    "initial_samples.csv": "d21badb5447fa71347fae81b4ff0a0c43699b462498269d0e2fd641ab9c0cfab",
+    "disturbance_samples.csv": "db4d841e486f94480ca76c18aa2bb4b3bef789364e18294f5a061b1231ccb1ce"
+  },
+  "sources": {
+    "g3_model": {
+      "path": "tests/results/hook_aperture_validation_20261208/models/G3.xml",
+      "sha256": "5441b02e76fc61dd766754fd297152c6b755feb0b69164852f57c7925d640709"
+    },
+    "nominal_state": {
+      "path": "tests/results/hook_aperture_validation_20261208/reference/G3_initial.npz",
+      "sha256": "1ba930ee2cb13e411756e39c42dca1904818ecdf1e792ee74ad26b7c0f26fdbf"
+    },
+    "nominal_com_reference": {
+      "path": "tests/results/hook_aperture_validation_20261208/reference/G3_com_command.npz",
+      "sha256": "f04a7054e3148b93cad7f6aedced6c26a7e0f65d6aae9bcd6fba12ca7236d8c5"
+    },
+    "nominal_ht_reference": {
+      "path": "tests/results/hook_aperture_validation_20261208/reference/G3_ht_command.npz",
+      "sha256": "61b59313f31e2aba00002e56fb0560519743fd8e3840c0be22f54f4fafa2cb27"
+    },
+    "initial_samples": {
+      "path": "tests/results/paper_final_grasping_20261208/paired_samples.csv",
+      "sha256": "a86d19875bf8b8fee3e10013f202ccee73357c1660c666593d458a777fb62db3"
+    },
+    "success_protocol": {
+      "path": "tests/results/paper_final_grasping_20261208/protocol.json",
+      "sha256": "7b19e12cad4eab1568542eb6d85b3f4d994d23f1927c7975b19ace2e0fc118aa"
+    },
+    "base_controller": {
+      "path": "ctrl/GeomControl.py",
+      "sha256": "e0ddd725eea80fbe5e14bd6846041f34a963f51dcc1a8a6573db69cf6b8dd14f"
+    },
+    "robust_controller": {
+      "path": "ctrl/RobustGeomControl.py",
+      "sha256": "7ea6f29963d202a5d1e97096be96d637029fffb6ed8c58670af503f85a2e4dab"
+    },
+    "reference_planning": {
+      "path": "tests/run_phase23_boundary.py",
+      "sha256": "962f8e49161e026aeea368acbb17ef3bc4849804b3e1643ecdcbec3a0f290e3a"
+    },
+    "approx_reconstruction": {
+      "path": "planning/phase22_approx.py",
+      "sha256": "4b131b06d0ceadf30d62453e164e9cb4eac7006e6b5f38fd7650611c3522db13"
+    },
+    "reference_lift": {
+      "path": "planning/phase1_trajectory.py",
+      "sha256": "46cad2d6aeb058afb5e93eb9e06ac4003b958ef7430450a2768db04a9bca0717"
+    },
+    "level_zero_metrics": {
+      "path": "tests/results/hook_aperture_validation_20261208/paired_dynamic.csv",
+      "sha256": "5a5a43fc698eb452f408e8fa313dc8761295aff098589e4d317a12f54a2ff2bd"
+    },
+    "level_zero_com_01": {
+      "path": "tests/results/hook_aperture_validation_20261208/raw/G3_com_01_dynamic.npz",
+      "sha256": "9bdc3f2317e14da5f9471643a47e94747744b42bf9ccee4ee03bdb651aad5c2d"
+    },
+    "level_zero_com_02": {
+      "path": "tests/results/hook_aperture_validation_20261208/raw/G3_com_02_dynamic.npz",
+      "sha256": "c20a45b45d5fabd994eabaa1857842f910987933b93849288f9f3234e80e9625"
+    },
+    "level_zero_com_03": {
+      "path": "tests/results/hook_aperture_validation_20261208/raw/G3_com_03_dynamic.npz",
+      "sha256": "2db8d972a63c09d9a8dd971814b0a3d7e4bfd10a0c980d0d79d0a97f30f056fc"
+    },
+    "level_zero_com_04": {
+      "path": "tests/results/hook_aperture_validation_20261208/raw/G3_com_04_dynamic.npz",
+      "sha256": "9b8d15377092a6b68ceac7033a69276faa9c77aca9989236c78720fedad09276"
+    },
+    "level_zero_com_05": {
+      "path": "tests/results/hook_aperture_validation_20261208/raw/G3_com_05_dynamic.npz",
+      "sha256": "9e11403e8549225b701317fb3299e3cbac694687e1134147b23286a37837bccd"
+    },
+    "level_zero_com_06": {
+      "path": "tests/results/hook_aperture_validation_20261208/raw/G3_com_06_dynamic.npz",
+      "sha256": "0c8075852736e8038d9f6eec42d3501da00e45769d12428b0774fe40e5f6fecc"
+    },
+    "level_zero_com_07": {
+      "path": "tests/results/hook_aperture_validation_20261208/raw/G3_com_07_dynamic.npz",
+      "sha256": "3264d74c4701a4065e8e6389d5dde3c6f115674edf0b58e8f0e7bb964b8bde44"
+    },
+    "level_zero_com_08": {
+      "path": "tests/results/hook_aperture_validation_20261208/raw/G3_com_08_dynamic.npz",
+      "sha256": "ca91bd950604dc52ed04340868e723f79d447a1698f9eca96f853c048cc570db"
+    },
+    "level_zero_com_09": {
+      "path": "tests/results/hook_aperture_validation_20261208/raw/G3_com_09_dynamic.npz",
+      "sha256": "de73abc48fb06221687799339778e057879715dfc97c8ecf1f270b57f7e8ca8b"
+    },
+    "level_zero_com_10": {
+      "path": "tests/results/hook_aperture_validation_20261208/raw/G3_com_10_dynamic.npz",
+      "sha256": "939f191381027e5a97941aefe1ade1c77840533f1c13d58a4d779f51524488b3"
+    },
+    "level_zero_ht_01": {
+      "path": "tests/results/hook_aperture_validation_20261208/raw/G3_ht_01_dynamic.npz",
+      "sha256": "80a994acb7f3cab45a21ec66b4f781df3b60ecda16046b48851f8e57cb1b996c"
+    },
+    "level_zero_ht_02": {
+      "path": "tests/results/hook_aperture_validation_20261208/raw/G3_ht_02_dynamic.npz",
+      "sha256": "1db09d464c831ec6282a82825bf68d9ed96fe622d36bce4de2acd18eeb69eabd"
+    },
+    "level_zero_ht_03": {
+      "path": "tests/results/hook_aperture_validation_20261208/raw/G3_ht_03_dynamic.npz",
+      "sha256": "3f3709d41883ac605597af2780afd9b82b929ee86b2ff60b887372a318e63413"
+    },
+    "level_zero_ht_04": {
+      "path": "tests/results/hook_aperture_validation_20261208/raw/G3_ht_04_dynamic.npz",
+      "sha256": "92323783519f5839360da0dbae6aa3bd34d595d57956e7902b05a9b0bb4f5dd1"
+    },
+    "level_zero_ht_05": {
+      "path": "tests/results/hook_aperture_validation_20261208/raw/G3_ht_05_dynamic.npz",
+      "sha256": "2091ac05a561b400f3fbef43194282a1e0be91e6f857d96a97e07644b03707d0"
+    },
+    "level_zero_ht_06": {
+      "path": "tests/results/hook_aperture_validation_20261208/raw/G3_ht_06_dynamic.npz",
+      "sha256": "c14c485f2a09a4176030a8c80acfbbd3b7148f681ddac1929293e170c2ffb928"
+    },
+    "level_zero_ht_07": {
+      "path": "tests/results/hook_aperture_validation_20261208/raw/G3_ht_07_dynamic.npz",
+      "sha256": "e3779f22e04c59b3e36445f5799d9b96708935617d27cf6709107749cd6cbb87"
+    },
+    "level_zero_ht_08": {
+      "path": "tests/results/hook_aperture_validation_20261208/raw/G3_ht_08_dynamic.npz",
+      "sha256": "64cb6502a623abe5d46b035a98a76f0b5efc51fdbd3cce61971883f22175903b"
+    },
+    "level_zero_ht_09": {
+      "path": "tests/results/hook_aperture_validation_20261208/raw/G3_ht_09_dynamic.npz",
+      "sha256": "2f258b51c538b8cf7a767c56fd888d79a66445958dea6c2a802de9a984f6c9d7"
+    },
+    "level_zero_ht_10": {
+      "path": "tests/results/hook_aperture_validation_20261208/raw/G3_ht_10_dynamic.npz",
+      "sha256": "0a63e96410ad31cac0776e62af41546b343aa30462bdd1f17615507bd23e4168"
+    }
+  }
+}

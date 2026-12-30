@@ -1,0 +1,36 @@
+{
+  "verified_before_any_player": true,
+  "unarmed_at_diagnostic_ready": true,
+  "ground_recording_s": 5.007020719000138,
+  "diagnostic_logger": {
+    "path": "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_estimator_validation_20261015/sitl_instance/rootfs/etc/logging/logger_topics.txt",
+    "sha256": "002eb0b62b277a6004473be78f19ca90b55c16d9c5030a8ea204b297625ecb61"
+  },
+  "truth_used_for_control": false,
+  "topics_requested": [
+    "/clock",
+    "/mavros/state",
+    "/mavros/extended_state",
+    "/mavros/estimator_status",
+    "/mavros/local_position/pose",
+    "/mavros/local_position/velocity_local",
+    "/mavros/local_position/odom",
+    "/mavros/setpoint_raw/local",
+    "/mavros/setpoint_raw/target_local",
+    "/mavros/setpoint_raw/target_attitude",
+    "/mavros/target_actuator_control",
+    "/mavros/imu/data",
+    "/mavros/imu/data_raw",
+    "/mavros/imu/mag",
+    "/mavros/global_position/raw/fix",
+    "/mavros/global_position/raw/gps_vel",
+    "/mavros/timesync_status",
+    "/mavros/time_reference",
+    "/gazebo/model_states",
+    "/hook_tip/reference",
+    "/hook_tip/trajectory_time",
+    "/hook_tip/event",
+    "/hook_tip_diagnostics/gazebo_pose",
+    "/hook_tip_diagnostics/gazebo_velocity"
+  ]
+}

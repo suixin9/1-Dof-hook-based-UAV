@@ -1,0 +1,62 @@
+{
+  "frozen_model_sha256": "b0f18b29e1618040a5237d003635abe6374a1598ad8b3af8f4be7532d822c01a",
+  "seeds": [
+    2,
+    3,
+    4
+  ],
+  "true_target_offsets_mm": [
+    [
+      0,
+      0
+    ],
+    [
+      -20,
+      0
+    ],
+    [
+      -10,
+      0
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      20,
+      0
+    ],
+    [
+      0,
+      -20
+    ],
+    [
+      0,
+      -10
+    ],
+    [
+      0,
+      10
+    ],
+    [
+      0,
+      20
+    ]
+  ],
+  "nominal_reference_kept_identical": true,
+  "support_plane_tracks_target_z": true,
+  "physical_timestep_s": 0.0005,
+  "short_end_s": 4.8,
+  "short_trials": 27,
+  "full_horizon_trials": 6,
+  "first_inner_region_rule": "A3 inside_depth>=15mm, inner_force>=0.2N, capsule_penetration<=3mm",
+  "short_held_diagnostic": "longest inner region >=0.1s and final 0.1s inner ratio >=0.8; not a full-horizon capture label",
+  "full_representative_cases": [
+    "seed2_x+0mm_z+0mm_full",
+    "seed2_x+20mm_z+0mm_full",
+    "seed2_x+0mm_z-20mm_full",
+    "seed2_x+0mm_z-10mm_full",
+    "seed2_x+0mm_z+10mm_full",
+    "seed2_x+0mm_z+20mm_full"
+  ]
+}

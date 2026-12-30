@@ -1,0 +1,16 @@
+{
+  "unittest_count": 71,
+  "function_tests": [
+    "test_retention_protocol_unit.test_common_post_policy_preserves_capture_window_exactly",
+    "test_retention_protocol_unit.test_multispeed_commands_preserve_capture_speed",
+    "test_retention_protocol_unit.test_reference_quality_excludes_first_loaded_sample",
+    "test_retention_protocol_unit.test_septic_segment_matches_position_through_jerk_boundaries",
+    "test_phase3_final_protocol_unit.test_common_policy_keeps_com_hook_reference_aligned",
+    "test_phase3_final_protocol_unit.test_final_perturbations_are_deterministic_unique_and_in_bounds",
+    "test_phase3_final_protocol_unit.test_paired_transition_direction_and_wilson_tables"
+  ],
+  "total": 78,
+  "failures": 0,
+  "errors": 0,
+  "passed": true
+}

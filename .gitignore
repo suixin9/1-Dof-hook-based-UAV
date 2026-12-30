@@ -2,3 +2,33 @@
 .idea
 venv
 quadcopter_hook_onedof.egg-info
+
+# Local environments, builds and credentials
+.pytest_cache/
+.venv/
+*.pyc
+*.whl
+*.o
+*.so
+.env
+.env.*
+*.pem
+*.key
+
+# Generated experiment artifacts (full-resolution runs stay on the workstation)
+/quadcopter_hook_onedof/tests/results/**/raw/
+/quadcopter_hook_onedof/tests/results/**/frames/
+/quadcopter_hook_onedof/tests/results/**/*.npz
+/quadcopter_hook_onedof/tests/results/**/*_trace.csv
+/quadcopter_hook_onedof/tests/results/**/*_controls.csv
+/quadcopter_hook_onedof/tests/data/simu_phase2_capture_boundary_sampling.pickle
+/quadcopter_hook_onedof/tests/data/simu_phase2_capture_state_analysis.pickle
+/quadcopter_hook_onedof/trajectories/**/*.npz
+/quadcopter_hook_onedof/trajectories/**/*.ulg
+/quadcopter_hook_onedof/trajectories/**/*.bag
+/quadcopter_hook_onedof/trajectories/**/*.log
+/quadcopter_hook_onedof/trajectories/**/runs/
+/quadcopter_hook_onedof/trajectories/**/*sitl_instance*/
+/quadcopter_hook_onedof/trajectories/**/magnetic_build*/
+/quadcopter_hook_onedof/trajectories/**/contacts/
+/quadcopter_hook_onedof/trajectories/**/replays/

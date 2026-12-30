@@ -1,0 +1,27 @@
+{
+  "gazebo": {
+    "declination_deg": 2.5636782,
+    "inclination_deg": 63.25230139999999,
+    "strength_gauss": 0.48073882
+  },
+  "px4_ecl": {
+    "declination_deg": 2.8882897523703024,
+    "inclination_deg": 63.0993065154878,
+    "strength_gauss": 0.48078016532983514
+  },
+  "raw_mag0_transformed_by_true_attitude_late_hover": {
+    "declination_mean_deg": 2.5690559964935065,
+    "declination_std_deg": 1.0503033626603089,
+    "inclination_mean_deg": 63.25353644958096,
+    "strength_mean_gauss": 0.4804405128178416
+  },
+  "declination_lookup_difference_deg": 0.32461155237030237,
+  "estimated_attitude_raw_mag": {
+    "declination_mean_deg": 2.9029439287048424,
+    "declination_std_deg": 1.0520028583649024
+  },
+  "estimated_attitude_bias_corrected_mag": {
+    "declination_mean_deg": 2.9029439287048424,
+    "declination_std_deg": 1.0520028583649024
+  }
+}

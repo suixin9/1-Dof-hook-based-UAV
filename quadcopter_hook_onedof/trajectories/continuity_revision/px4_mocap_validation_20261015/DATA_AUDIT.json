@@ -1,0 +1,137 @@
+{
+  "protected_file_count": 953,
+  "protected_changed": [],
+  "shared_original_planner_controller_sitl_unchanged": true,
+  "player_config_byte_identical": true,
+  "c5_csv_unchanged": true,
+  "completed_flight_count": 4,
+  "runs": {
+    "ideal": {
+      "original_asset_hashes_match": true,
+      "initial_parameter_count": 655,
+      "parameter_changes": {
+        "EKF2_AID_MASK": [
+          1,
+          24
+        ],
+        "EKF2_EV_DELAY": [
+          175.0,
+          0.0
+        ],
+        "EKF2_HGT_MODE": [
+          0,
+          3
+        ]
+      },
+      "parameter_event_latest_hrt_us": 192000,
+      "source_csv_sha256": "803c454f598e392d046fe221ad398164f9e7e058b7df6a781c34633fef81930d",
+      "publish_mean_hz": 99.99883362015078,
+      "publish_max_gap_s": 0.010333298000205104,
+      "fusion_monitor_samples": 55,
+      "all_fusion_monitor_checks_valid": true,
+      "completed": true,
+      "armed_at_exit": false,
+      "bridge_at_run_sha256": "804e40b39e0fa8ca45c891298e9421a75bbdedbcb4c5eed4f87b07fb52abfda5"
+    },
+    "rate_50hz": {
+      "original_asset_hashes_match": true,
+      "initial_parameter_count": 655,
+      "parameter_changes": {
+        "EKF2_AID_MASK": [
+          1,
+          24
+        ],
+        "EKF2_EV_DELAY": [
+          175.0,
+          0.0
+        ],
+        "EKF2_HGT_MODE": [
+          0,
+          3
+        ]
+      },
+      "parameter_event_latest_hrt_us": 188000,
+      "source_csv_sha256": "803c454f598e392d046fe221ad398164f9e7e058b7df6a781c34633fef81930d",
+      "publish_mean_hz": 99.99411294222833,
+      "publish_max_gap_s": 0.010272770000028686,
+      "fusion_monitor_samples": 58,
+      "all_fusion_monitor_checks_valid": true,
+      "completed": true,
+      "armed_at_exit": false,
+      "bridge_at_run_sha256": "804e40b39e0fa8ca45c891298e9421a75bbdedbcb4c5eed4f87b07fb52abfda5"
+    },
+    "delay_30ms": {
+      "original_asset_hashes_match": true,
+      "initial_parameter_count": 655,
+      "parameter_changes": {
+        "EKF2_AID_MASK": [
+          1,
+          24
+        ],
+        "EKF2_EV_DELAY": [
+          175.0,
+          0.0
+        ],
+        "EKF2_HGT_MODE": [
+          0,
+          3
+        ]
+      },
+      "parameter_event_latest_hrt_us": 192000,
+      "source_csv_sha256": "803c454f598e392d046fe221ad398164f9e7e058b7df6a781c34633fef81930d",
+      "publish_mean_hz": 100.00436704863196,
+      "publish_max_gap_s": 0.010402206999970076,
+      "fusion_monitor_samples": 55,
+      "all_fusion_monitor_checks_valid": true,
+      "completed": true,
+      "armed_at_exit": false,
+      "bridge_at_run_sha256": "804e40b39e0fa8ca45c891298e9421a75bbdedbcb4c5eed4f87b07fb52abfda5"
+    },
+    "noise_only": {
+      "original_asset_hashes_match": true,
+      "initial_parameter_count": 655,
+      "parameter_changes": {
+        "EKF2_AID_MASK": [
+          1,
+          24
+        ],
+        "EKF2_EV_DELAY": [
+          175.0,
+          0.0
+        ],
+        "EKF2_HGT_MODE": [
+          0,
+          3
+        ]
+      },
+      "parameter_event_latest_hrt_us": 184000,
+      "source_csv_sha256": "803c454f598e392d046fe221ad398164f9e7e058b7df6a781c34633fef81930d",
+      "publish_mean_hz": 100.00110837295213,
+      "publish_max_gap_s": 0.010516206999909627,
+      "fusion_monitor_samples": 55,
+      "all_fusion_monitor_checks_valid": true,
+      "completed": true,
+      "armed_at_exit": false,
+      "bridge_at_run_sha256": "804e40b39e0fa8ca45c891298e9421a75bbdedbcb4c5eed4f87b07fb52abfda5"
+    }
+  },
+  "process_audit": "PROCESS_AUDIT.json",
+  "code_versions": {
+    "delivered_bridge_sha256": "6a36ff9743b41f700644e8b8e4ee0fb668e00954e6dadbd8a6bb40da42b35f82",
+    "integer_scheduler_fix_after_flights": true,
+    "integer_scheduler_validated_offline": true,
+    "integer_scheduler_closed_loop_reflight": false,
+    "flight_versions": "runs/<case>/data/implementation_at_run"
+  },
+  "tests": {
+    "existing_tests": 83,
+    "new_tests": 11,
+    "total": 94,
+    "failures": 0,
+    "errors": 0,
+    "passed": true,
+    "new_log": "unit_tests_scheduler_checked.log"
+  },
+  "report_local_links_valid": true,
+  "all_new_source_and_experiment_deliverables_in_this_directory": true
+}

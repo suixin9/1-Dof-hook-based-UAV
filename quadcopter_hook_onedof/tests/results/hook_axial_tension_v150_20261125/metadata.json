@@ -1,0 +1,15 @@
+{
+  "source_video_metadata": "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/tests/results/smooth35g_v150_side_video_20261116/video_metadata.json",
+  "source_model": "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/tests/results/smooth35g_v150_side_video_20261116/smooth35g_harder_damped.xml",
+  "approach_speed_mps": 1.5,
+  "sampling_interval_s": 0.0005,
+  "duration_s": 13.390500000004874,
+  "first_positive_hook_payload_contact_s": 3.679500000000396,
+  "sign_convention": "positive toward drone along rod, opposite the axial component of net payload-on-drone-hook contact force",
+  "quantity": "contact-based estimate of axial tensile reaction on the hook, not a direct rod or tip force sensor reading",
+  "negative_value_meaning": "opposite axial reaction direction; no-contact samples are zero",
+  "paper_plot": "negative samples omitted as gaps; y-axis begins at 0 N",
+  "omitted_negative_samples": 30,
+  "maximum_n": 2.0034059699414604,
+  "minimum_n": -0.395501166764116
+}

@@ -1,0 +1,65 @@
+{
+  "model": "Homogeneous equivalent rod error model with frozen stiffness after reference ends",
+  "precontact_reference_end_s": 1.955,
+  "integration_end_s": 20.0,
+  "k_p_terminal_left_limit_per_s2": 24.58169637538507,
+  "k_d_per_s": 0.4464285714285716,
+  "frozen_pole_real_part_per_s": -0.2232142857142858,
+  "frozen_pole_abs_imaginary_part_per_s": 4.952965955671221,
+  "epsilon_per_s": 0.27400455,
+  "whole_interval_epsilon_open_interval_per_s": [
+    0.08518804389812702,
+    0.4464285714285716
+  ],
+  "frozen_margin_per_s3": 6.7354966535740175,
+  "frozen_coefficients_hurwitz": true,
+  "largest_sampled_vdot_rad2_per_s3": -1.5674346166748506e-06,
+  "cases": [
+    {
+      "case": "angle_minus3deg",
+      "final_angular_error_deg": -0.001661443836889212,
+      "final_rate_error_rad_per_s": -0.0030096070038028856,
+      "V_initial": 0.033786018346406474,
+      "V_final": 4.563166335514407e-06,
+      "V_final_over_initial": 0.00013506079019813682,
+      "V_strictly_decreasing_on_export_grid": true
+    },
+    {
+      "case": "angle_plus3deg",
+      "final_angular_error_deg": 0.001661443836889212,
+      "final_rate_error_rad_per_s": 0.0030096070038028856,
+      "V_initial": 0.033786018346406474,
+      "V_final": 4.563166335514407e-06,
+      "V_final_over_initial": 0.00013506079019813682,
+      "V_strictly_decreasing_on_export_grid": true
+    },
+    {
+      "case": "rate_minus0p3radps",
+      "final_angular_error_deg": 0.03942252504546029,
+      "final_rate_error_rad_per_s": -0.0003889453211397012,
+      "V_initial": 0.045,
+      "V_final": 5.849959790109307e-06,
+      "V_final_over_initial": 0.0001299991064468735,
+      "V_strictly_decreasing_on_export_grid": true
+    },
+    {
+      "case": "rate_plus0p3radps",
+      "final_angular_error_deg": -0.03942252504546029,
+      "final_rate_error_rad_per_s": 0.0003889453211397012,
+      "V_initial": 0.045,
+      "V_final": 5.849959790109307e-06,
+      "V_final_over_initial": 0.0001299991064468735,
+      "V_strictly_decreasing_on_export_grid": true
+    }
+  ],
+  "archived_coefficient_sha256": "cb8b92d37b8a26e9d8586487a8869ac5142765d861e5fff01f50a1adc9338a71",
+  "archived_precontact_summary_sha256": "936507edfa36654f8766fded612124ba44bae63062f4ebe26ced001df56274a0",
+  "beta_sign_audit": {
+    "definition": "l=[-sin(beta), 0, -cos(beta)]; rearward positive",
+    "actual_beta_max_abs_discrepancy_deg": 1.5987211554602254e-14,
+    "reference_beta_max_abs_discrepancy_deg": 1.7763568394002505e-15,
+    "last_actual_beta_deg": 5.826778667750506,
+    "last_reference_beta_deg": 4.371869768785105,
+    "last_actual_rod_direction_x": -0.10152126941675169
+  }
+}

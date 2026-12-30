@@ -1,0 +1,65 @@
+<mujoco model="hook_scenario_phase1">
+  <compiler angle="radian" meshdir="" />
+  <option timestep="0.001" />
+  <visual>
+    <quality shadowsize="0" />
+  </visual>
+  <asset>
+    <mesh file="../assets/quad_model.stl" name="drone" smoothnormal="true" scale=".01 .01 .01" />
+    <mesh file="hook.stl" name="hook" smoothnormal="true" scale=".005 .005 .005" />
+    <texture type="skybox" builtin="gradient" rgb1=".3 .5 .7" rgb2="0 0 0" width="512" height="512" />
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1=".1 .2 .3" rgb2=".2 .3 .4" />
+    <material name="grid" texture="grid" texrepeat="1 1" texuniform="true" reflectance=".0" />
+  </asset>
+  <worldbody>
+    <camera pos="2.867 -5.173 1.776" xyaxes="0.875 0.485 0.000 -0.139 0.252 0.958" />
+    <geom size="50 50 .05" type="plane" material="grid" condim="3" />
+    <light dir=".2 1 -.4" diffuse="1 1 1" specular="0.6 0.9 0.6" pos="-2 -10 6" cutoff="70" />
+    <light dir="-.2 1 -.4" diffuse="1 1 1" specular="0.6 0.9 0.6" pos="2 -10 6" cutoff="70" />
+    <body name="drone" pos="0 0 1.5">
+      <inertial pos="0 0 0" diaginertia="1.5e-3 1.45e-3 2.66e-3" mass="0.605" />
+      <joint type="free" name="drone_free" />
+      <geom name="drone" type="mesh" pos="0 0 0.05" euler="0 0 1.57" mesh="drone" />
+      <site name="drone_cog" pos="0 0 0" />
+      <body name="rod" pos="0 0 0" euler="0 0 0">
+        <geom type="cylinder" fromto="0 0 0  0 0 -0.4" size="0.005" mass="0.00" />
+        <site name="rod_end" pos="0 0 -0.4" type="sphere" size="0.002" />
+        <joint axis="0 1 0" pos="0 0 0" damping="0.0001" name="hook_hinge" />
+        <body name="hook0" pos="0 0 -0.4" quat="4.329780281177467e-17 -0.7071067811865475 0.7071067811865476 4.329780281177466e-17">
+          <geom type="capsule" pos="0 0 0.02" size="0.005 0.02" mass="0.001" name="drone_hook_0" />
+          <geom type="capsule" pos="0 0.01299 0.04750" euler="-1.04720 0 0" size="0.005 0.01800" mass="0.0001" name="drone_hook_1" />
+          <geom type="capsule" pos="0 0.02598 0.07000" euler="0.00000 0 0" size="0.005 0.01800" mass="0.0001" name="drone_hook_2" />
+          <geom type="capsule" pos="0 0.01299 0.09250" euler="1.04720 0 0" size="0.005 0.01800" mass="0.0001" name="drone_hook_3" />
+          <geom type="capsule" pos="0 -0.01299 0.09250" euler="2.09440 0 0" size="0.005 0.01800" mass="0.0001" name="drone_hook_4" />
+          <!--Center of the rounded free end of the terminal collision capsule.-->
+          <site name="hook0_tip" pos="0.0 -0.0285784131894717 0.08349992365397355" type="sphere" size="0.003" rgba="0.9 0.2 0.1 1" />
+        </body>
+        <site name="hook_joint_center" pos="0 0 0" size="0.002" />
+      </body>
+    </body>
+    <body name="load1" pos="1 0 0.05">
+      <geom type="box" size=".075 .075 .05" mass="0.06" />
+      <joint type="free" name="payload_free" />
+      <body name="hook1" pos="0 0 .05">
+        <geom type="capsule" pos="0 0 0.02" size="0.005 0.02" mass="0.0001" name="payload_hook_0" />
+        <geom type="capsule" pos="0 0.01173 0.04565" euler="-1.12200 0 0" size="0.005 0.01562" mass="0.0001" name="payload_hook_1" />
+        <geom type="capsule" pos="0 0.01061 0.04439" euler="-1.17810 0 0" size="0.005 0.01378" mass="0.0001" name="payload_hook_2" />
+        <geom type="capsule" pos="0 0.02561 0.05939" euler="-0.39270 0 0" size="0.005 0.01378" mass="0.0001" name="payload_hook_3" />
+        <geom type="capsule" pos="0 0.02561 0.08061" euler="0.39270 0 0" size="0.005 0.01378" mass="0.0001" name="payload_hook_4" />
+        <geom type="capsule" pos="0 0.01061 0.09561" euler="1.17810 0 0" size="0.005 0.01378" mass="0.0001" name="payload_hook_5" />
+        <geom type="capsule" pos="0 -0.01061 0.09561" euler="1.96350 0 0" size="0.005 0.01378" mass="0.0001" name="payload_hook_6" />
+        <geom type="capsule" pos="0 -0.02561 0.08061" euler="2.74889 0 0" size="0.005 0.01378" mass="0.0001" name="payload_hook_7" />
+        <site name="capture_center" pos="0 0 0.07327223230631356" zaxis="1 0 0" type="cylinder" size="0.014697674136651257 0.00005" rgba="0.1 0.7 0.4 0.35" />
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <general site="drone_cog" gear=" 0 0 1 0 0 0" ctrllimited="true" ctrlrange="0 20" />
+    <general site="drone_cog" gear=" 0 0 0 1 0 0" ctrllimited="true" ctrlrange="-0.3 0.3" />
+    <general site="drone_cog" gear=" 0 0 0 0 1 0" ctrllimited="true" ctrlrange="-0.3 0.3" />
+    <general site="drone_cog" gear=" 0 0 0 0 0 1" ctrllimited="true" ctrlrange="-0.3 0.3" />
+  </actuator>
+  <sensor>
+    <gyro name="drone" site="drone_cog" />
+  </sensor>
+</mujoco>

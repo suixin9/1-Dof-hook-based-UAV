@@ -1,0 +1,17 @@
+{
+  "B0_source": "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/tests/results/local_contact_phase_20261110",
+  "B1_source": "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/tests/results/postcontact_recovery_b1_20261110",
+  "model_sha256": "b0f18b29e1618040a5237d003635abe6374a1598ad8b3af8f4be7532d822c01a",
+  "replay": "Saved preimpact qpos/qvel and applied 10 ms controls; no new trajectory/controller conditions",
+  "primary_force": "Magnitude of vector sum of all positive-force drone-hook contacts on payload assembly",
+  "normal_force": "Sum of nonnegative per-contact normal forces",
+  "tangential_force": "Sum of per-contact tangential force magnitudes",
+  "impulse_scalar": "Time integral of the magnitude of the net contact force vector",
+  "impulse_vector": "Magnitude of the time integral of the net contact force vector",
+  "first_contact_event": "Positive-force hook-hook contact; timestamp is start of first force-bearing physics step",
+  "impact_window_s": "[first_contact,first_contact+0.05)",
+  "entry_window_s": "[first_contact,first_contact+0.20)",
+  "force_replay_trials": 24,
+  "new_full_closed_loop_runs": 0,
+  "planned_event_s": 4.2
+}

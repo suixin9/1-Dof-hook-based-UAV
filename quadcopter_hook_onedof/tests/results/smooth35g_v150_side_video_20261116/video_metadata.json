@@ -1,0 +1,292 @@
+{
+  "video_path": "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/tests/videos/latest_ht_offset_smooth35g_v150_side_view_20261116.mp4",
+  "planner": "HT-Offset with A3 local PVA repair and native monotone post-capture flatness trajectory",
+  "model_path": "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/tests/results/smooth35g_v150_side_video_20261116/smooth35g_harder_damped.xml",
+  "approach_speed_mps": 1.5,
+  "hook_tip_height_offset_m": 0.01,
+  "payload": {
+    "box_mass_kg": 0.0342,
+    "hook_mass_kg": 0.0008000000000000001,
+    "total_rigid_assembly_mass_kg": 0.035,
+    "box_inertia_kg_m2": [
+      9.2625e-05,
+      9.2625e-05,
+      0.00012825
+    ]
+  },
+  "passive_hinge_damping_nms_per_rad": 0.001,
+  "physics_timestep_s": 0.0005,
+  "planned_contact_event_s": 3.67,
+  "actual_first_positive_hook_contact": {
+    "time_s": 3.679500000000396,
+    "geom1": 4,
+    "geom2": 15,
+    "normal_force_n": 0.35195527671076654,
+    "position_world_m": [
+      -0.01345222229638246,
+      0.002315477554865263,
+      0.1990520903227679
+    ],
+    "normal_world": [
+      0.3381278022951003,
+      -0.46987785327441295,
+      -0.8154044348158249
+    ]
+  },
+  "first_contact_image_saved": true,
+  "duration_s": 13.39,
+  "fps": 30,
+  "frame_count": 402,
+  "resolution": [
+    1280,
+    720
+  ],
+  "reference_checks": {
+    "post_event_min_vx_mps": 1.4861945275315867,
+    "post_event_max_vx_mps": 2.0,
+    "post_event_min_ax_mps2": -8.881784197001252e-16,
+    "post_event_max_ax_mps2": 1.09221190640767,
+    "post_event_max_abs_jerk_x_mps3": 13.257677914804411,
+    "contains_reverse_x_motion": false,
+    "a3_local_repair": {
+      "method": "local_septic_command_splice",
+      "start_s": 3.52,
+      "end_s": 3.8200000000000003,
+      "event_time_s": 3.67,
+      "event_index_unchanged": true,
+      "max_position_change_m": 0.006589580553452302,
+      "max_velocity_change_mps": 0.28131373415006755,
+      "max_acceleration_change_mps2": 19.95894544132415,
+      "local_acceleration_peak_mps2": 1.358221738948432,
+      "local_speed_peak_mps": 1.5996626904980547,
+      "note": "Only the quadrotor command arrays are spliced; stored hook-tip debug arrays remain nominal."
+    },
+    "monotone_policy": {
+      "event_time_s": 3.67,
+      "splice_time_s": 3.97,
+      "transition_end_time_s": 5.17,
+      "settle_after_event_s": 0.3,
+      "transition_duration_s": 1.2,
+      "start_speed_mps": 1.6389203541433417,
+      "cruise_speed_mps": 2.0,
+      "transition_forward_distance_m": 2.183352212486005,
+      "lift_height_m": 1.0,
+      "fixed_terminal_distance": false,
+      "reverse_motion_allowed": false
+    }
+  },
+  "closed_loop_checks": {
+    "max_abs_passive_hinge_angle_deg_post_event": 35.145670710614255,
+    "max_abs_passive_hinge_angle_time_s": 4.089000000000453,
+    "max_suspension_line_angle_deg_post_event": 34.98954049328416,
+    "max_suspension_line_angle_time_s": 4.07700000000046,
+    "max_abs_passive_hinge_angle_deg_during_cruise": 23.206508277363024,
+    "max_suspension_line_angle_deg_during_cruise": 24.57935073604438,
+    "final_passive_hinge_angle_deg": 1.6013576603758104,
+    "max_control_limit_fraction": 1.1527862145690817,
+    "saturated_control_updates": 1,
+    "final_drone_position_world_m": [
+      19.069136871321465,
+      0.0010232515571596528,
+      0.9977528928491175
+    ],
+    "final_load_position_world_m": [
+      19.054479018786203,
+      0.0010213740314583596,
+      0.3597139174586264
+    ]
+  },
+  "camera_rule": {
+    "position": "load center + [0, 1.5 m, z_mid-load_z]",
+    "z_mid": "0.5 * (drone_z + load_z)",
+    "lookat": "0.5 * (drone position + load position)"
+  },
+  "camera_samples": {
+    "approach": {
+      "time_s": 3.3005000000002696,
+      "drone_position_world_m": [
+        -0.5549923030823098,
+        0.001022407735611992,
+        0.6449862074901453
+      ],
+      "load_position_world_m": [
+        -8.246241735146359e-09,
+        -6.566601807165863e-12,
+        0.04989208075423126
+      ],
+      "lookat_world_m": [
+        -0.27749615566427577,
+        0.0005112038645226951,
+        0.3474391441221883
+      ],
+      "camera_position_world_m": [
+        -8.246241735146359e-09,
+        1.4999999999934335,
+        0.3474391441221883
+      ],
+      "camera_payload_offset_world_m": [
+        0.0,
+        1.5,
+        0.29754706336795705
+      ],
+      "azimuth_deg": -100.48456983039107,
+      "elevation_deg": 0.0,
+      "distance_m": 1.5249494291772372
+    },
+    "first_physical_contact": {
+      "time_s": 3.679500000000396,
+      "drone_position_world_m": [
+        -0.013111901749713805,
+        0.0010223478143932348,
+        0.6451711024913523
+      ],
+      "load_position_world_m": [
+        -8.24624173543977e-09,
+        -6.566582922271289e-12,
+        0.04989208075423126
+      ],
+      "lookat_world_m": [
+        -0.00655595499797777,
+        0.0005111739039133259,
+        0.3475315916227918
+      ],
+      "camera_position_world_m": [
+        -8.24624173543977e-09,
+        1.4999999999934335,
+        0.3475315916227918
+      ],
+      "camera_payload_offset_world_m": [
+        0.0,
+        1.5,
+        0.29763951086856055
+      ],
+      "azimuth_deg": -90.25050249101332,
+      "elevation_deg": 0.0,
+      "distance_m": 1.4995031577176283
+    },
+    "planned_contact": {
+      "time_s": 3.700500000000403,
+      "drone_position_world_m": [
+        0.017657009278936108,
+        0.0010303349263853007,
+        0.6455861934756598
+      ],
+      "load_position_world_m": [
+        8.014100813434216e-05,
+        -1.196256048927693e-05,
+        0.04991747011752443
+      ],
+      "lookat_world_m": [
+        0.008868575143535225,
+        0.0005091861829480119,
+        0.34775183179659214
+      ],
+      "camera_position_world_m": [
+        8.014100813434216e-05,
+        1.4999880374395107,
+        0.34775183179659214
+      ],
+      "camera_payload_offset_world_m": [
+        0.0,
+        1.5,
+        0.2978343616790677
+      ],
+      "azimuth_deg": -89.6641937174091,
+      "elevation_deg": 0.0,
+      "distance_m": 1.4995046055081835
+    },
+    "inner_entry": {
+      "time_s": 3.867500000000459,
+      "drone_position_world_m": [
+        0.272682449166495,
+        0.0009877953965310552,
+        0.6653513905876733
+      ],
+      "load_position_world_m": [
+        0.01911517159666333,
+        0.0010659487833813042,
+        0.07973563561560391
+      ],
+      "lookat_world_m": [
+        0.14589881038157915,
+        0.0010268720899561797,
+        0.37254351310163863
+      ],
+      "camera_position_world_m": [
+        0.01911517159666333,
+        1.5010659487833813,
+        0.37254351310163863
+      ],
+      "camera_payload_offset_world_m": [
+        0.0,
+        1.5,
+        0.2928078774860347
+      ],
+      "azimuth_deg": -85.16883013895523,
+      "elevation_deg": 0.0,
+      "distance_m": 1.5053874327464034
+    },
+    "lift_complete": {
+      "time_s": 5.200499999999837,
+      "drone_position_world_m": [
+        2.7051076556946483,
+        0.001126605013185885,
+        0.9996795745397543
+      ],
+      "load_position_world_m": [
+        2.8148816923878734,
+        0.0014821618194382849,
+        0.3709005492458999
+      ],
+      "lookat_world_m": [
+        2.759994674041261,
+        0.001304383416312085,
+        0.685290061892827
+      ],
+      "camera_position_world_m": [
+        2.8148816923878734,
+        1.5014821618194383,
+        0.685290061892827
+      ],
+      "camera_payload_offset_world_m": [
+        0.0,
+        1.5,
+        0.31438951264692716
+      ],
+      "azimuth_deg": -92.09534660192062,
+      "elevation_deg": 0.0,
+      "distance_m": 1.5011815185371558
+    },
+    "transport": {
+      "time_s": 10.00050000000073,
+      "drone_position_world_m": [
+        12.29260379283803,
+        0.0010279215026586356,
+        0.9980170886820979
+      ],
+      "load_position_world_m": [
+        12.346982037927509,
+        0.0010449038634493754,
+        0.3621111366537148
+      ],
+      "lookat_world_m": [
+        12.31979291538277,
+        0.0010364126830540055,
+        0.6800641126679063
+      ],
+      "camera_position_world_m": [
+        12.346982037927509,
+        1.5010449038634495,
+        0.6800641126679063
+      ],
+      "camera_payload_offset_world_m": [
+        0.0,
+        1.5,
+        0.31795297601419154
+      ],
+      "azimuth_deg": -91.03842838571265,
+      "elevation_deg": 0.0,
+      "distance_m": 1.5002548856771105
+    }
+  }
+}

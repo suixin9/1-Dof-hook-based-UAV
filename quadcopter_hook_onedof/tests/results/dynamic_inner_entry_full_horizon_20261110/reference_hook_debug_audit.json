@@ -1,0 +1,27 @@
+{
+  "repair_window_s": [
+    4.05,
+    4.35
+  ],
+  "old_hook_debug_recomputed": false,
+  "warning": "Hook-tip debug and quadrotor CoM references are different physical points. The local quadrotor splice is not a full flatness-trajectory reconstruction.",
+  "repair_info": {
+    "method": "local_septic_command_splice",
+    "start_s": 4.05,
+    "end_s": 4.3500000000000005,
+    "event_time_s": 4.2,
+    "event_index_unchanged": true,
+    "max_position_change_m": 0.004367418060261227,
+    "max_velocity_change_mps": 0.08730851015220148,
+    "max_acceleration_change_mps2": 8.320430997571298,
+    "local_acceleration_peak_mps2": 1.1280977648246944,
+    "local_speed_peak_mps": 1.3816276832539416,
+    "note": "Only the quadrotor command arrays are spliced; stored hook-tip debug arrays remain nominal."
+  },
+  "max_repaired_minus_old_quad_pos_m": 0.004367418060261227,
+  "max_repaired_quad_minus_old_hook_pos_m": 0.5099431340845763,
+  "max_repaired_minus_old_quad_vel_mps": 0.08730851015220148,
+  "max_repaired_quad_minus_old_hook_vel_mps": 0.10539253039082765,
+  "max_repaired_minus_old_quad_acc_mps2": 8.320430997571298,
+  "max_repaired_quad_minus_old_hook_acc_mps2": 1.013037576186543
+}

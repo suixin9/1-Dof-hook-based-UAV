@@ -1,0 +1,22 @@
+{
+  "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_mocap_validation_20261015/sim_mocap/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_mocap_validation_20261015/sim_mocap/analysis.py": "96e884d251f2ce7d2ed4577f0672dd778c990950952db771f95ce998de98cf27",
+  "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_mocap_validation_20261015/sim_mocap/bridge.py": "6a36ff9743b41f700644e8b8e4ee0fb668e00954e6dadbd8a6bb40da42b35f82",
+  "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_mocap_validation_20261015/sim_mocap/compare.py": "e039bb894e33e7e48cc9a85615000cab89909221d56fef56a2e646511a9835f4",
+  "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_mocap_validation_20261015/sim_mocap/launcher.py": "b7f7a233cc0e9c34100e6cf9f7d57dd9a945baab5e044d9a927616c7c71f691e",
+  "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_mocap_validation_20261015/sim_mocap/player.py": "763a8025afaca19f34dcdcf6487fd80a2e03f951e0c8dcaa1765ec4bc921a14e",
+  "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_mocap_validation_20261015/sim_mocap/run_protocol.py": "07047c284ec9f90bcc0e78da268f7856ac118f29c16bad4eb7493d3724701f34",
+  "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_mocap_validation_20261015/sim_mocap/runtime.py": "bdd1f619112a7d7840e60a46c07bc01467ba0bf34580dcc5ec0309bf9a7879fd",
+  "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_mocap_validation_20261015/sim_mocap/session.py": "5ca3d8a91bc77764bb23f0dbe5ca9d12f58b0ba0f506d47b99e0c9cfa5a15891",
+  "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_mocap_validation_20261015/sim_mocap/stop.py": "cb8e2d033f08e16625302d0b28e4376c423c0cad4aa67fd1bc700c2ebc1a9c54",
+  "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_mocap_validation_20261015/sim_mocap/tests.py": "634a81fa4c25889603f01f6490d04689209a60ce95fbb99e3dc1210b55397277",
+  "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_mocap_validation_20261015/sim_mocap/x_dynamics.py": "8fe857b2146f78cad7520cfce4bbafcc4b4a6f48b859038f52a7b9f8450bdfc6",
+  "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_mocap_validation_20261015/configs/delay_30ms.json": "9b10817866f3f004db1c29f521cd3da93778db4e9ee54f1621fad53e2be58234",
+  "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_mocap_validation_20261015/configs/ideal.json": "f5781e1c7e453029a52a5c47eb3d69c6ed6277d17ea525a36b65051e8c483382",
+  "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_mocap_validation_20261015/configs/noise_only.json": "47b66629621e28896a898e693ae6516c5f4690485d1d3381a0a6c88b01b58dd7",
+  "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_mocap_validation_20261015/configs/rate_50hz.json": "090183b6c6e2c601876129ca456f65224e4b3b65902f740041d9d093de3b90de",
+  "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_mocap_validation_20261015/player_config.json": "21464cad66bee65ba1a7bda82f0e90fa6345136c5a3f62922775b9282f3bb0c5",
+  "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_mocap_validation_20261015/fusion_parameters.json": "ec027290a4d420045c3180a86caf1721e3dcc1be868e20e42b172c74f894c244",
+  "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_mocap_validation_20261015/logger_topics.txt": "53b90f815837c77cba02d43784816648228f6079c92e05a0e7f89176018f86bc",
+  "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_mocap_validation_20261015/PROTOCOL_BEFORE_FLIGHT.json": "09e98cd1090d08c4ed9f299a1de87760aa8aa9d571163cc0189746d6ac504fe2"
+}

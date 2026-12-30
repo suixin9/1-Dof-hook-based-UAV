@@ -1,0 +1,47 @@
+{
+  "csv_sha256": "803c454f598e392d046fe221ad398164f9e7e058b7df6a781c34633fef81930d",
+  "source_rows": 1102,
+  "used_rows": 368,
+  "source_dt_min_s": 0.009999999999999787,
+  "source_dt_max_s": 0.010000000000000231,
+  "precontact_end_time_s": 3.67,
+  "virtual_contact_time_s": 3.67,
+  "virtual_contact_position_enu": [
+    2.0,
+    8.673617379884035e-19,
+    1.138
+  ],
+  "virtual_contact_velocity_enu": [
+    1.5,
+    0.0,
+    -1.9968041663407287e-28
+  ],
+  "duration_s": 5.37,
+  "xyz_min_m": [
+    -1.7763568394002505e-15,
+    -2.3418766925686896e-17,
+    1.0
+  ],
+  "xyz_max_m": [
+    3.3500000000000005,
+    2.862293735361732e-17,
+    1.138
+  ],
+  "peak_speed_mps": 1.5000000000000002,
+  "peak_acceleration_mps2": 1.7578125000000004,
+  "peak_jerk_mps3": 14.942812499999999,
+  "boundary_jump_max_pvaj": [
+    0.0,
+    2.220446049250313e-16,
+    2.220446049250313e-16,
+    1.776356839400434e-15
+  ],
+  "stopping_displacement_enu": [
+    1.3500000000000005,
+    0.0,
+    0.0
+  ],
+  "interpolation": "septic Hermite p/v/a/j when available, quintic p/v/a otherwise; velocity is derivative of interpolated position",
+  "limits_kind": "explicit SITL experiment envelope, not measured real-UAV capability",
+  "acceleration_feedforward": false
+}

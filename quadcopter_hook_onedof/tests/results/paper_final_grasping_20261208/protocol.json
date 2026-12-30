@@ -1,0 +1,135 @@
+{
+  "model": "Phase 2.4 rigid hook",
+  "distance_m": 0.75,
+  "nominal_dynamic_speed_mps": 1.5,
+  "terminal_acceleration_mps2": 0.0,
+  "physics_step_s": 0.0005,
+  "control_period_s": 0.01,
+  "mujoco_version": "2.1.5",
+  "solref": [
+    0.005,
+    1.0
+  ],
+  "payload_mass_kg": 0.0608,
+  "target_center_m": [
+    1.0,
+    0.0,
+    0.17327223230631356
+  ],
+  "target_radius_m": 0.014697674136651257,
+  "methods": {
+    "hover": "CoM with hovering",
+    "com": "CoM without hovering",
+    "ht": "Hook tip without hovering"
+  },
+  "root_seed": 20261110,
+  "paired_trials": 50,
+  "protocol_source": "run_experiment1_contact_controllability.py:perturbations (extended to 50 child seeds)",
+  "perturbations": {
+    "distribution": "independent uniform components; SeedSequence.spawn; uint64 child seed; default_rng",
+    "drone_position_xyz_m": [
+      -0.01,
+      0.01
+    ],
+    "drone_velocity_xyz_mps": [
+      -0.03,
+      0.03
+    ],
+    "pitch_offset_deg": [
+      -2.0,
+      2.0
+    ],
+    "relative_joint_angle_offset_deg": [
+      -3.0,
+      3.0
+    ],
+    "other_states": "Frozen Phase 2.4. The payload stays stationary and unchanged.",
+    "references": "Follow nominal inputs with no replanning for random initial perturbations."
+  },
+  "hover": {
+    "path": "rest-to-rest horizontal approach to Phase 1 certified path entrance, stop and align, rest-to-rest horizontal insertion through center, vertical seating to Phase 1 engagement pose",
+    "speed_caps_mps": {
+      "approach": 0.75,
+      "insert": 0.2,
+      "engage": 0.1
+    },
+    "alignment_timeout_s": 2.0,
+    "alignment_tip_position_tolerance_m": 0.005,
+    "alignment_tip_speed_tolerance_mps": 0.03,
+    "departure_rule": "First 10 ms control tick satisfying both tolerances; no minimum dwell.",
+    "post_grasp": "Phase 2.4 lift quintic and duration, with unchanged archived CoM final goal; initial PVA is the end of the seating reference."
+  },
+  "success": {
+    "physical_payload_clearance_m": 0.1,
+    "reference_lift_duration_s": 3.0,
+    "clearance_source": "Existing 0.10 m physical load-lift milestone in plot_manuscript_simulation.py",
+    "lift_start_clearance_m": 0.001,
+    "contact_window_after_planned_lift_start_s": 2.0,
+    "contact_ratio_min": 0.8,
+    "end_confirmation_window_s": 0.5,
+    "end_contact_ratio_strictly_greater_than": 0.8,
+    "end_height_rule": "Box bottom >= target throughout final 0.5 s. Completion is the first threshold crossing of the final uninterrupted lift.",
+    "clock": "t=0 first control update. Lifting starts at the final sustained 1 mm ground-clearance crossing preceding completion.",
+    "metric_window": "Through completion for a success; through planned end/timeout for a failure.",
+    "crossing": "First forward zero of signed distance to the live target plane; interpolate the adjacent physics steps."
+  },
+  "nominal": "Separate figure-only pair, using archived dynamic traces and one simulated hover trace.",
+  "source_files": {
+    "scene": {
+      "path": "assets/hook_scenario_phase1.xml",
+      "sha256": "4a869ee4e8a18849c2026eeb837d034970ddeee331d671d4d6b7bd619596dd38"
+    },
+    "controller": {
+      "path": "ctrl/GeomControl.py",
+      "sha256": "e0ddd725eea80fbe5e14bd6846041f34a963f51dcc1a8a6573db69cf6b8dd14f"
+    },
+    "robust_controller": {
+      "path": "ctrl/RobustGeomControl.py",
+      "sha256": "7ea6f29963d202a5d1e97096be96d637029fffb6ed8c58670af503f85a2e4dab"
+    },
+    "approx_reconstruction": {
+      "path": "planning/phase22_approx.py",
+      "sha256": "4b131b06d0ceadf30d62453e164e9cb4eac7006e6b5f38fd7650611c3522db13"
+    },
+    "phase21_protocol": {
+      "path": "tests/results/phase21_contact_20261206/protocol.json",
+      "sha256": "ef5cf342a203ee8774f04883f187a36b36f6a2091986d2581cf12afafcbdc026"
+    },
+    "phase24_protocol": {
+      "path": "tests/results/phase24_maneuver_20261206/protocol.json",
+      "sha256": "937abf45c1672d2123acd84a262dacf06b3627002d0effc7e4ed214ece617639"
+    },
+    "initial": {
+      "path": "tests/results/phase24_maneuver_20261206/initial/d0.75.npz",
+      "sha256": "05f4b0098ed08b8d13bb4f1b528901c299137782f6faa803ce29ec1f3c0289fa"
+    },
+    "hover_geometry": {
+      "path": "tests/results/phase1_revised_20261206/geometry.npz",
+      "sha256": "a541403a7d5cbd825afce775cac344c1030c6129bd14bf986f63628073d69685"
+    },
+    "ht_no_contact": {
+      "path": "tests/results/phase24_maneuver_20261206/tracking/d0.75_a0_HT-PVA.npz",
+      "sha256": "45003bbe8e6c215e541a1d78ad56ea8fe087afe5f23d681854f4ead4c46b4025"
+    },
+    "ht_reference": {
+      "path": "tests/results/phase24_maneuver_20261206/reference/d0.75_a0_HT-PVA.npz",
+      "sha256": "4d190234022e5d79aa2a3ba343ba4e0161608f2b451ef82f07138ef29ffc76e5"
+    },
+    "com_dynamic": {
+      "path": "tests/results/phase24_maneuver_20261206/dynamic/d0.75_a0_COM_0.5ms.npz",
+      "sha256": "6beddb8f2b48cf06c5d01908dea03f7a63cf07ab141571b5f45ca0c2bc7bc757"
+    },
+    "com_command": {
+      "path": "tests/results/phase24_maneuver_20261206/command/d0.75_a0_COM.npz",
+      "sha256": "8e49ade48a0dc7f4344c0c259d70a2f947d5b0afba67ff4063372e969c0f29d8"
+    },
+    "ht_dynamic": {
+      "path": "tests/results/phase24_maneuver_20261206/dynamic/d0.75_a0_HT-PVA_0.5ms.npz",
+      "sha256": "aed6c5520de495b758549d376125da729fe526d042c5d775d12cdbc311a798ff"
+    },
+    "ht_command": {
+      "path": "tests/results/phase24_maneuver_20261206/command/d0.75_a0_HT-PVA.npz",
+      "sha256": "a0e407a6dde12f432e4a3c29ca3bfc9e873c0b796066824e06be29131cff7cbf"
+    }
+  }
+}

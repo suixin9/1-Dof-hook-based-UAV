@@ -1,0 +1,7 @@
+condition,method_key,method,n,success_n,success_pct,success_ci95_lower_pct,success_ci95_upper_pct,crossings_n,inside_disk_n,primary_failure_counts,failure_mechanism_counts
+clean,hover,CoM with hovering,50,50,100.0,92.88782635357954,100.0,50,45,{},{}
+clean,com,CoM without hovering,50,21,42.0,28.188224112388642,56.793956493463185,50,19,"{""height not reached"": 29}","{""outside opening or not captured before impact"": 29}"
+clean,ht,Hook tip without hovering,50,50,100.0,92.88782635357954,100.0,50,50,{},{}
+noisy,hover,CoM with hovering,50,36,72.0,57.509464298389126,83.76893992928247,50,34,"{""height not reached"": 14}","{""outside opening or not captured before impact"": 14}"
+noisy,com,CoM without hovering,50,18,36.0,22.915706682058733,50.80686477145561,49,16,"{""height not reached"": 32}","{""outside opening or not captured before impact"": 32}"
+noisy,ht,Hook tip without hovering,50,50,100.0,92.88782635357954,100.0,50,50,{},{}

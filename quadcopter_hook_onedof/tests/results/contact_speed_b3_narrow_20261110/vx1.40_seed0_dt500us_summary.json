@@ -1,0 +1,93 @@
+{
+  "trial": "vx1.40_seed0_dt500us",
+  "seed_index": 0,
+  "random_seed": 10717635718390995590,
+  "physics_timestep_s": 0.0005,
+  "end_time_s": 13.39,
+  "initial_disturbance": {
+    "drone_pos": [
+      -0.008461494872550854,
+      -0.00313574347282682,
+      -0.005861897005215371
+    ],
+    "drone_vel": [
+      -0.0012816344668501768,
+      -0.003141197899673969,
+      0.012676557535649988
+    ],
+    "theta": 0.0026798572793385184,
+    "alpha": 0.026582039488454057
+  },
+  "initial_load_pose_wxyz": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "model_box_mass_kg": 0.1,
+  "model_box_inertia_kg_m2": [
+    0.0002708333333333334,
+    0.0002708333333333334,
+    0.00037499999999999995
+  ],
+  "hook_solref_time_constant_s": 0.01,
+  "planned_event_s": 4.2,
+  "planned_lift_completion_s": 7.2,
+  "first_detected_contact_s": 4.224500000000378,
+  "first_physical_hook_contact_s": 4.224000000000379,
+  "first_inner_region_s": 4.33,
+  "phase2_first_2s_detection_ratio": 0.94976255936016,
+  "phase2_final_0p5s_detection_ratio": 1.0,
+  "phase2_held_at_end": true,
+  "phase2_lock_ever_entered": true,
+  "phase2_event_label": "S",
+  "a3_longest_inner_region_span_s": 9.06,
+  "a3_final_0p5s_region_ratio": 1.0,
+  "a3_final_0p5s_physical_contact_ratio": 1.0,
+  "a3_full_horizon_label": true,
+  "label_agreement": true,
+  "lift_completion_load_z_m": 0.44175833943287973,
+  "lift_completion_inside_depth_mm": 28.102445825568118,
+  "lift_completion_inner_force_n": 3.0753838979818617,
+  "final_load_z_m": 0.3594208742504275,
+  "final_inside_depth_mm": 27.243841007643436,
+  "final_contact_pairs": "6/14;6/15;7/14;7/15",
+  "final_inner_force_n": 1.212099140329638,
+  "max_sampled_capsule_penetration_mm": 2.462367208387493,
+  "max_physics_step_contact_penetration_mm": 2.46251516146497,
+  "late_max_sampled_capsule_penetration_mm": 1.7176478841819351,
+  "late_max_physics_step_contact_penetration_mm": 1.7176478841818432,
+  "late_min_inside_depth_mm": 27.078063906858645,
+  "late_physical_contact_ratio": 1.0,
+  "late_inner_region_ratio": 1.0,
+  "late_abrupt_normal_flip_count": 0,
+  "all_abrupt_normal_flip_count": 0,
+  "late_max_weighted_slip_mps": 0.003667095475987037,
+  "late_mean_weighted_slip_mps": 0.0005545258122610469,
+  "late_max_tracking_position_error_m": 0.13211952065952662,
+  "late_mean_tracking_position_error_m": 0.03885172258586321,
+  "late_mean_relative_hook_translation_speed_mps": 0.005963764299871096,
+  "late_max_relative_hook_translation_speed_mps": 0.04209106340578806,
+  "late_mean_relative_hook_angular_speed_rad_s": 0.0656958734681449,
+  "planned_x_speed_at_event_mps": 1.4,
+  "actual_normal_relative_speed_mps": -0.3774476753445503,
+  "actual_tangential_relative_speed_mps": 1.1765490794165567,
+  "actual_contact_pair": "4/15",
+  "actual_contact_point_world_m": [
+    -0.010692547536018943,
+    0.002331408647702082,
+    0.20024347800572972
+  ],
+  "actual_contact_normal_world": [
+    0.33844275485315356,
+    -0.4683299800482367,
+    -0.8161639121374006
+  ],
+  "actual_hinge_angle_at_contact_rad": -0.1310747095562548,
+  "actual_hinge_rate_at_contact_rad_s": 0.5058099732574153,
+  "max_raw_control_fraction_of_limit": 0.7166424575297322,
+  "raw_control_updates_exceeding_limit": 0
+}

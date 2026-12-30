@@ -1,0 +1,596 @@
+--- implementation_before/launch_sitl.py
++++ sitl/launch_sitl.py
+@@ -12,6 +12,7 @@
+ import socket
+ import subprocess
+ import time
++import shutil
+ 
+ from .reference import OUTPUT,sha256
+ from .guard import process_start,owned_udp_ports
+@@ -23,9 +24,22 @@
+     finally:s.close()
+ 
+ 
++def prepare_diagnostic_etc(build_etc,work,topic_file):
++    """Private logging override; never follow the shared build/etc symlink."""
++    target=work/'etc'
++    if target.exists()or target.is_symlink():raise RuntimeError('Diagnostic logger needs a new instance directory')
++    target.mkdir()
++    for child in build_etc.iterdir():
++        if child.name!='logging':(target/child.name).symlink_to(child,target_is_directory=child.is_dir())
++    (target/'logging').mkdir()
++    shutil.copy2(topic_file,target/'logging/logger_topics.txt')
++
++
+ def main():
+     p=argparse.ArgumentParser();p.add_argument('--px4',type=Path,default=Path('/home/sx/PX4-Autopilot'))
+-    p.add_argument('--output',type=Path,default=OUTPUT/'sitl_instance');a=p.parse_args()
++    p.add_argument('--output',type=Path,default=OUTPUT/'sitl_instance')
++    p.add_argument('--logger-topics',type=Path,help='Optional logging-only topic file in this isolated rootfs')
++    a=p.parse_args()
+     root=a.px4.resolve();out=a.output.resolve();out.mkdir(parents=True,exist_ok=True)
+     build=root/'build/px4_sitl_default';binary=build/'bin/px4';world=root/'Tools/sitl_gazebo/worlds/empty.world'
+     model=root/'Tools/sitl_gazebo/models/iris/iris.sdf'
+@@ -36,7 +50,10 @@
+     for port in(11411,11346,4560):require_free(port,socket.SOCK_STREAM)
+     for port in(14540,14580):require_free(port,socket.SOCK_DGRAM)
+     work=out/'rootfs';work.mkdir(exist_ok=True)
+-    if not(work/'etc').exists():(work/'etc').symlink_to(build/'etc',target_is_directory=True)
++    if a.logger_topics:
++        # A private etc directory prevents writing into the shared PX4 build.
++        prepare_diagnostic_etc(build/'etc',work,a.logger_topics)
++    elif not(work/'etc').exists():(work/'etc').symlink_to(build/'etc',target_is_directory=True)
+     env=os.environ.copy();env.update(ROS_MASTER_URI='http://127.0.0.1:11411',ROS_IP='127.0.0.1',
+         ROS_LOG_DIR=str(out/'ros_logs'),GAZEBO_MASTER_URI='http://127.0.0.1:11346',
+         GAZEBO_MODEL_DATABASE_URI='',GAZEBO_IP='127.0.0.1',PX4_SIM_MODEL='iris',PX4_ESTIMATOR='ekf2',
+@@ -83,6 +100,8 @@
+             px4_version=version,processes=info,px4_work_dir=str(work),world=str(world),model=str(model),
+             source_hashes={str(f):sha256(f)for f in(binary,world,model)},no_capture_objects=True,
+             output_root=str(out),parameters_changed=False)
++        manifest['diagnostic_environment']={k:env.get(k)for k in('PX4_HOME_LAT','PX4_HOME_LON','PX4_HOME_ALT','PX4_SIM_SPEED_FACTOR')}
++        if a.logger_topics:manifest['diagnostic_logger']=dict(path=str(work/'etc/logging/logger_topics.txt'),sha256=sha256(work/'etc/logging/logger_topics.txt'))
+         (out/'sitl_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+         print('Verified isolated SITL ready:',out/'sitl_manifest.json',flush=True)
+         while not stop[0]:
+--- implementation_before/player.py
++++ sitl/player.py
+@@ -34,6 +34,8 @@
+         min(cfg['health']['pose_timeout_s'],cfg['health']['velocity_timeout_s']))
+     settle_timeout=cfg['health'].get('initial_settle_timeout_s',8)
+     if not np.isfinite(settle_timeout)or settle_timeout<=gate.hold_s:raise ValueError('Invalid initial settling timeout')
++    observation_s=cfg.get('estimator_observation_hover_s',0.)
++    if not np.isfinite(observation_s)or observation_s<0:raise ValueError('Invalid observation hover duration')
+     ref.validation['acceleration_feedforward']=ff!='none'
+     ref.validation['acceleration_feedforward_axes']='xy' if ff=='horizontal' else 'none'
+     args.output.mkdir(parents=True,exist_ok=True)
+@@ -152,6 +154,16 @@
+             while time.monotonic()-origin<setup.duration:
+                 elapsed=time.monotonic()-origin;p,v,a,j=setup.evaluate(elapsed)
+                 publish(dict(position=p,velocity=v,acceleration=a,yaw=ref.yaw),-1,'setup_takeoff',True);wait_tick(time.monotonic()+interval)
++            if observation_s>0:
++                observation_start=time.monotonic();observation_ros=rospy.Time.now().to_sec();count=0
++                while time.monotonic()-observation_start<observation_s:
++                    if time.monotonic()-start_wall>cfg['health']['execution_timeout_s']:raise SafetyError('Observation execution timeout')
++                    publish(initial,-1,'estimator_observation_hover',True);count+=1
++                    wait_tick(observation_start+count*interval)
++                status['estimator_observation_hover']=dict(requested_s=observation_s,
++                    duration_wall_s=time.monotonic()-observation_start,ros_start_s=observation_ros,
++                    ros_end_s=rospy.Time.now().to_sec(),samples=count,
++                    note='Fixed original C5 start; truth only recorded externally, never used for control')
+             settle_started=time.monotonic();until=settle_started+settle_timeout
+             while True:
+                 if time.monotonic()>until:raise SafetyError('Initial reference tracking did not settle')
+--- /dev/null
++++ sitl/audit_estimator_inputs.py
+@@ -0,0 +1,63 @@
++"""Read-only magnetic-model and logged-input consistency at this trial's site.
++
++No build, model edit, parameter write or flight. Interpolation reproduces the
++four source-table corners at this positive latitude/longitude site; does not
++claim a general implementation of the two libraries' boundary behaviour.
++"""
++import argparse
++import csv
++import json
++from pathlib import Path
++import re
++import numpy as np
++from .xy_tracking_analysis import sample,dump
++from .estimator_validation_analysis import gazebo_quaternion_to_ned
++
++
++def lookup(source,lat,lon):
++    if not(0<=lat<50 and 0<=lon<170):raise ValueError('Site audit limited to positive interior coordinates')
++    text=re.sub(r'/\*.*?\*/|//[^\n]*','',source.read_text(),flags=re.S);values={}
++    for name in ['declination','inclination','strength']:
++        block=re.search(name+r'_table\[[^;]*?\{(.*?)\};',text,re.S).group(1)
++        table=np.array([int(x)for x in re.findall(r'-?\d+',block)]).reshape(-1,37)
++        origin=-60 if len(table)==13 else -90
++        lowerlat=np.floor(lat/10)*10;lowerlon=np.floor(lon/10)*10
++        i=int((lowerlat-origin)/10);j=int((lowerlon+180)/10);a=(lat-lowerlat)/10;b=(lon-lowerlon)/10
++        values[name]=float((1-a)*((1-b)*table[i,j]+b*table[i,j+1])+a*((1-b)*table[i+1,j]+b*table[i+1,j+1]))
++    if len(table)==19:
++        return dict(declination_deg=float(np.rad2deg(values['declination']*1e-4)),inclination_deg=float(np.rad2deg(values['inclination']*1e-4)),strength_gauss=values['strength']*1e-4)
++    return dict(declination_deg=values['declination'],inclination_deg=values['inclination'],strength_gauss=values['strength']*.01)
++
++
++def rotate(q,v):
++    q=q/np.linalg.norm(q,axis=1)[:,None];u=q[:,1:]
++    return v+2*np.cross(u,np.cross(u,v)+q[:,0,None]*v)
++
++
++def analyze(root,px4):
++    from pyulog import ULog
++    root,px4=Path(root),Path(px4);result=json.loads((root/'analysis_final/estimator_validation.json').read_text())
++    lat,lon,_=result['coordinates']['gazebo_home_lat_lon_alt']
++    source1=px4/'Tools/sitl_gazebo/src/geo_mag_declination.cpp';source2=px4/'src/lib/ecl/geo_lookup/geo_magnetic_tables.hpp'
++    values=dict(gazebo=lookup(source1,lat,lon),px4_ecl=lookup(source2,lat,lon),site_lat_lon=[lat,lon])
++    values['declination_lookup_difference_deg']=values['px4_ecl']['declination_deg']-values['gazebo']['declination_deg']
++    rows=list(csv.DictReader((root/'flight/gazebo_truth.csv').open()));gt=np.array([float(r['source_ros_s'])for r in rows])
++    gq=gazebo_quaternion_to_ned(np.array([[float(r['q_'+k])for k in'xyzw']for r in rows]))
++    u=ULog(result['ulog']);mag=next(a.data for a in u.data_list if a.name=='sensor_mag'and a.multi_id==0)
++    attitude=next(a.data for a in u.data_list if a.name=='vehicle_attitude');bias=next(a.data for a in u.data_list if a.name=='estimator_sensor_bias'and a.multi_id==1)
++    offset=result['clocks']['ros_minus_hrt_s'];lo,hi=[result['windows']['hover_late'][k]for k in ['ros_start_s','ros_end_s']]
++    t=mag['timestamp']/1e6+offset;mask=(t>=lo)&(t<=hi);t=t[mask]
++    measured=np.c_[mag['x'][mask],mag['y'][mask],mag['z'][mask]]
++    trueq=sample(gt,gq,t);estimatedq=sample(attitude['timestamp']/1e6+offset,np.column_stack([attitude['q['+str(i)+']']for i in range(4)]),t)
++    mbias=sample(bias['timestamp']/1e6+offset,np.column_stack([bias['mag_bias['+str(i)+']']for i in range(3)]),t)
++    for label,q,m in [('true_attitude_raw_mag',trueq,measured),('estimated_attitude_raw_mag',estimatedq,measured),('estimated_attitude_corrected_mag',estimatedq,measured-mbias)]:
++        world=rotate(q,m);decl=np.rad2deg(np.arctan2(world[:,1],world[:,0]));incl=np.rad2deg(np.arctan2(world[:,2],np.linalg.norm(world[:,:2],axis=1)))
++        values[label]=dict(samples=len(t),declination_mean_deg=float(decl.mean()),declination_std_deg=float(decl.std()),inclination_mean_deg=float(incl.mean()),strength_mean_gauss=float(np.linalg.norm(world,axis=1).mean()))
++    values['mag_device_id']=int(mag['device_id'][0]);values['active_ekf_mag_device_id']=int(bias['mag_device_id'][0])
++    values['limits']='Source-table discrepancy and logged-input support only; does not identify the whole yaw, roll or Vy bias. Nothing was changed.'
++    dump(root/'MAGNETIC_INPUT_AUDIT.json',values);print(json.dumps(values,indent=2))
++
++
++if __name__=='__main__':
++    p=argparse.ArgumentParser();p.add_argument('directory',type=Path);p.add_argument('--px4',type=Path,default=Path('/home/sx/PX4-Autopilot'))
++    a=p.parse_args();analyze(a.directory,a.px4)
+--- /dev/null
++++ sitl/estimator_validation_analysis.py
+@@ -0,0 +1,204 @@
++"""Offline extended-hover validation using stamped full-precision Gazebo data.
++
++Truth only enters this analysis, never the player or FCU. Fixed clock mapping
++uses sent/received setpoint identity, cross-checked with MAVROS timesync status.
++"""
++import argparse
++import csv
++import json
++from pathlib import Path
++import numpy as np
++
++from .diagnose_tracking import enu,array,nearest_matches
++from .xy_tracking_analysis import project,sample,consistency,quaternion_observables,export_csv,dump
++from .analyze_tracking import metric
++
++
++def quaternion_product(a,b):
++    a,b=np.broadcast_arrays(np.asarray(a),np.asarray(b));w,x,y,z=a.T;v,i,j,k=b.T
++    return np.c_[w*v-x*i-y*j-z*k,w*i+x*v+y*k-z*j,w*j-x*k+y*v+z*i,w*k+x*j-y*i+z*v]
++
++
++def gazebo_quaternion_to_ned(q_xyzw):
++    q=np.asarray(q_xyzw)[:,[3,0,1,2]]
++    q=quaternion_product([0,1/np.sqrt(2),1/np.sqrt(2),0],q)
++    return quaternion_product(q,[0,1,0,0])
++
++
++def local_position_in_origin(data,origin):
++    valid=np.isfinite(array(data,['ref_lat','ref_lon','ref_alt'])).all(axis=1)
++    result=np.full((len(valid),3),np.nan)
++    ne=project(data['ref_lat'][valid],data['ref_lon'][valid],origin[0],origin[1])
++    result[valid]=enu(data)[valid]+np.c_[ne[:,1],ne[:,0],data['ref_alt'][valid]-origin[2]]
++    return result
++
++
++def stats(error):
++    out=metric(error);out['mean_xyz']=np.mean(error,axis=0).tolist();return out
++
++
++def analyze(root,output=None):
++    import rosbag
++    from pyulog import ULog
++    root=Path(root).resolve();out=root/'analysis'if output is None else Path(output).resolve();out.mkdir(exist_ok=True)
++    if(out/'estimator_validation.json').exists():raise ValueError('Completed analysis exists')
++    flight=root/'flight';status=json.loads((flight/'execution_status.json').read_text())
++    if not status.get('completed'):raise ValueError('No completed trajectory; report aborted experiment separately')
++    ulg=next((root/'sitl_instance/rootfs/log').rglob('*.ulg'));u=ULog(str(ulg))
++    d={a.name:a.data for a in u.data_list if a.multi_id==0}
++    def tm(name):return d[name]['timestamp'].astype(float)/1e6
++    raw=[];sync=[];bag_topics={}
++    with rosbag.Bag(str(flight/'flight.bag'))as bag:
++        for topic,m,tb in bag.read_messages():
++            bag_topics[topic]=bag_topics.get(topic,0)+1
++            if topic=='/mavros/setpoint_raw/local':
++                p,v=m.position,m.velocity;raw.append([m.header.stamp.to_sec(),p.x,p.y,p.z,v.x,v.y,v.z])
++            if topic=='/mavros/timesync_status':sync.append([tb.to_sec(),m.estimated_offset_ns/1e9,m.round_trip_time_ms])
++    raw,sync=map(np.asarray,(raw,sync));sp=d['trajectory_setpoint']
++    move=np.linalg.norm(enu(sp,'v'),axis=1)>.05
++    matched=nearest_matches(np.c_[enu(sp),enu(sp,'v')][move],raw[:,1:7],tm('trajectory_setpoint')[move],raw[:,0])
++    if len(matched)<10:raise ValueError('Clock mapping underdetermined')
++    offset=float(np.median(matched[:,1]-matched[:,0]))
++    with(flight/'playback.csv').open()as f:rows=list(csv.DictReader(f))
++    pr=np.array([float(x['ros_stamp'])for x in rows]);pt=np.array([float(x['trajectory_time'])for x in rows])
++    rp=np.array([[float(x['ref_p_'+a])for a in'xyz']for x in rows]);rv=np.array([[float(x['ref_v_'+a])for a in'xyz']for x in rows]);ra=np.array([[float(x['ref_a_'+a])for a in'xyz']for x in rows])
++    with(flight/'gazebo_truth.csv').open()as f:g=list(csv.DictReader(f))
++    gr=np.array([float(x['source_ros_s'])for x in g]);gp=np.array([[float(x['p_'+a])for a in'xyz']for x in g]);gv=np.array([[float(x['v_'+a])for a in'xyz']for x in g]);gq=np.array([[float(x['q_'+a])for a in'xyzw']for x in g])
++    keep=np.r_[np.diff(gr)>0,True];gr,gp,gv,gq=gr[keep],gp[keep],gv[keep],gq[keep]
++    epoch=status['trajectory_epoch_ros'];hover=status['estimator_observation_hover'];hs=hover['ros_start_s'];he=hover['ros_end_s']
++    tr=pr[pt>=0];tt=pt[pt>=0];marker=float(np.interp(3.67,tt,tr))
++    lp=d['vehicle_local_position'];ik=np.searchsorted(tm('vehicle_local_position'),epoch-offset)
++    origin=[float(lp[k][ik])for k in ['ref_lat','ref_lon','ref_alt']]
++    manifest=json.loads((root/'sitl_instance/sitl_manifest.json').read_text());env=manifest['diagnostic_environment']
++    home=[float(env.get('PX4_HOME_LAT') or 47.397742),float(env.get('PX4_HOME_LON') or 8.545594),float(env.get('PX4_HOME_ALT') or 488.0)]
++    ne=project([home[0]],[home[1]],origin[0],origin[1])[0];translation=np.array([ne[1],ne[0],home[2]-origin[2]])
++    gp=gp+translation;estimate_native=local_position_in_origin(lp,origin)
++    finite=np.isfinite(estimate_native).all(axis=1);lp_t=tm('vehicle_local_position')[finite]+offset;ep=estimate_native[finite];ev=enu(lp,'v')[finite]
++    # A physical-time grid (100Hz) spans all observation plus C5; source native
++    # rows are also exported, and consistency uses their own sampling knots.
++    qs=max(hs-6,gr[0],lp_t[0],pr[0]);qe=min(float(tr[-1]),gr[-1],lp_t[-1]);q=np.arange(qs,qe,.01)
++    est=sample(lp_t,ep,q);est_v=sample(lp_t,ev,q);true=sample(gr,gp,q);true_v=sample(gr,gv,q)
++    rpos=sample(pr,rp,q);rvel=sample(pr,rv,q);racc=sample(pr,ra,q)
++    eat,etilt=quaternion_observables(array(d['vehicle_attitude'],['q['+str(i)+']'for i in range(4)]))
++    gat,gtilt=quaternion_observables(gazebo_quaternion_to_ned(gq))
++    estimate_angles=sample(tm('vehicle_attitude')+offset,eat,q);true_angles=sample(gr,gat,q)
++    # These frames are identical NED/FRD; wrap yaw to avoid a ±360 artifact.
++    attitude_error=(estimate_angles-true_angles+180)%360-180
++    windows=dict(hover_all=[hs,he],hover_early=[hs+5,hs+10],hover_middle=[hs+10,hs+20],hover_late=[hs+20,he],
++        strict_initial_last2=[epoch-2,epoch],c5_vertical=[epoch,float(np.interp(1,tt,tr))],
++        c5_acceleration=[float(np.interp(1,tt,tr)),marker],c5_precontact=[epoch,marker])
++    summaries={}
++    selector=d['estimator_selector_status'];selector_ros=tm('estimator_selector_status')+offset
++    for name,(lo,hi)in windows.items():
++        m=(q>=lo)&(q<=hi)
++        selected=selector['primary_instance'][np.clip(np.searchsorted(selector_ros,q[m],side='right')-1,0,len(selector_ros)-1)]
++        summaries[name]=dict(ros_start_s=lo,ros_end_s=hi,samples=int(m.sum()),
++            position_bias=stats((est-true)[m]),velocity_bias=stats((est_v-true_v)[m]),attitude_bias_deg=stats(attitude_error[m]),
++            estimated_position_error=stats((est-rpos)[m]),true_position_error=stats((true-rpos)[m]),
++            estimate_consistency=consistency(lp_t,ep,lp_t,ev,lo,hi),truth_consistency=consistency(gr,gp,gr,gv,lo,hi),
++            estimator_instances=np.unique(selected).astype(int).tolist(),
++            true_velocity_mean=np.mean(true_v[m],axis=0).tolist(),estimate_velocity_mean=np.mean(est_v[m],axis=0).tolist())
++    # High-precision service truth vs HIL truth from the SAME physical model.
++    gt=d['vehicle_local_position_groundtruth'];gtp=local_position_in_origin(gt,origin);gtros=tm('vehicle_local_position_groundtruth')+offset
++    hit=(gtros>=hs)&(gtros<=qe)
++    gt_compare=dict(position=stats(gtp[hit]-sample(gr,gp,gtros[hit])),velocity=stats(enu(gt,'v')[hit]-sample(gr,gv,gtros[hit])))
++    aq,atilt=quaternion_observables(array(d['vehicle_attitude_groundtruth'],['q['+str(i)+']'for i in range(4)]))
++    aq_t=tm('vehicle_attitude_groundtruth')+offset;aq_hit=(aq_t>=hs)&(aq_t<=qe)
++    gt_compare['attitude_deg']=stats((aq[aq_hit]-sample(gr,gat,aq_t[aq_hit])+180)%360-180)
++    events=[]
++    for i in np.r_[0,np.flatnonzero(np.diff(selector['primary_instance']))+1]:
++        events.append(dict(ros_s=float(selector_ros[i]),relative_hover_s=float(selector_ros[i]-hs),
++            relative_c5_s=float(selector_ros[i]-epoch),primary=int(selector['primary_instance'][i])))
++    ekf={};rawdir=out/'native_px4';rawdir.mkdir(exist_ok=True)
++    # Keep raw selected fields and ALL EKF instances in independent CSVs. Never
++    # infer a velocity integrator from a rate-controller status topic.
++    interested=['vehicle_local_position','vehicle_local_position_setpoint','trajectory_setpoint','vehicle_attitude','vehicle_attitude_setpoint',
++        'actuator_controls_0','actuator_outputs','vehicle_rates_setpoint','rate_ctrl_status','sensor_gps','vehicle_gps_position','sensor_combined',
++        'sensor_accel','sensor_gyro','sensor_mag','estimator_status','estimator_selector_status','estimator_states','estimator_sensor_bias',
++        'estimator_innovations','estimator_innovation_test_ratios','estimator_local_position','ekf2_timestamps']
++    for data in u.data_list:
++        if data.name not in interested:continue
++        v=data.data;keys=list(v);mask=(v['timestamp']/1e6+offset>=qs)&(v['timestamp']/1e6+offset<=qe)
++        with(rawdir/(data.name+'_'+str(data.multi_id)+'.csv')).open('w',newline='')as f:
++            w=csv.writer(f);w.writerow(keys)
++            w.writerows(zip(*(v[k][mask]for k in keys)))
++        if data.name in ('estimator_innovations','estimator_status'):
++            topic={}
++            for win,(lo,hi)in windows.items():
++                stamps=v['timestamp']/1e6+offset;primary=selector['primary_instance'][np.clip(np.searchsorted(selector_ros,stamps,side='right')-1,0,len(selector_ros)-1)]
++                sel=(stamps>=lo)&(stamps<=hi)&(primary==data.multi_id)
++                if not sel.any():continue
++                want=['gps_hvel[0]','gps_hvel[1]','gps_hpos[0]','gps_hpos[1]']if data.name=='estimator_innovations'else['filter_fault_flags','innovation_check_flags','output_tracking_error[1]','output_tracking_error[2]']
++                topic[win]={k:dict(mean=float(np.mean(v[k][sel])),max_abs=float(np.max(abs(v[k][sel]))))for k in want}
++            ekf[data.name+'_'+str(data.multi_id)]=topic
++    cp=d['vehicle_local_position_setpoint'];control_v=sample(tm('vehicle_local_position_setpoint')+offset,enu(cp,'v'),q)
++    control_a=sample(tm('vehicle_local_position_setpoint')+offset,array(cp,['acceleration[1]','acceleration[0]','acceleration[2]'])*[1,1,-1],q)
++    matrices=dict(reference_p=rpos,reference_v=rvel,reference_a=racc,estimate_p=est,estimate_v=est_v,truth_p=true,truth_v=true_v,
++        estimate_rpy_ned_deg=estimate_angles,truth_rpy_ned_deg=true_angles,attitude_error_deg=attitude_error,
++        position_bias=est-true,velocity_bias=est_v-true_v,internal_v=control_v,internal_a=control_a)
++    export_csv(out/'aligned_observation_and_flight.csv',np.c_[q,q-hs,q-epoch],['ros_s','relative_hover_s','relative_c5_s'],matrices)
++    export_csv(out/'gazebo_native_common_origin.csv',gr[:,None],['source_ros_s'],dict(position_enu=gp,velocity_enu=gv,rpy_ned_deg=gat))
++    old_params=json.loads((root.parent/'px4_tracking_diagnosis_20261015/analysis_horizontal_ff/px4_parameters.json').read_text())
++    paramdiff={k:[old_params.get(k),u.initial_parameters.get(k)]for k in old_params.keys()|u.initial_parameters.keys()if old_params.get(k)!=u.initial_parameters.get(k)}
++    marker_values=dict(reference_p=status['reference']['virtual_contact_position_enu'],reference_v=status['reference']['virtual_contact_velocity_enu'],
++        estimate_p=sample(lp_t,ep,[marker])[0].tolist(),estimate_v=sample(lp_t,ev,[marker])[0].tolist(),
++        truth_p=sample(gr,gp,[marker])[0].tolist(),truth_v=sample(gr,gv,[marker])[0].tolist())
++    rates={}
++    for a in u.data_list:
++        if a.name not in ['vehicle_local_position','trajectory_setpoint','vehicle_local_position_setpoint','vehicle_attitude','vehicle_attitude_groundtruth','actuator_controls_0','sensor_combined','sensor_gps','estimator_status']:continue
++        ts=a.data['timestamp']/1e6;ts=ts[(ts>=hs-offset)&(ts<=qe-offset)]
++        if len(ts)>1:
++            dif=np.diff(ts);rates[a.name+'_'+str(a.multi_id)]=dict(samples=len(ts),effective_hz=float(1/np.mean(dif)),median_gap_s=float(np.median(dif)),max_gap_s=float(dif.max()))
++    pc=(q>=epoch)&(q<=marker)
++    result=dict(ulog=str(ulg),completed=status['completed'],armed_at_exit=status['armed_at_exit'],hover=hover,strict_confirmation=status['initial_steady_confirmation'],
++        clocks=dict(ros_minus_hrt_s=offset,identity_matches=len(matched),match_range_s=float(np.ptp(matched[:,1]-matched[:,0])),
++            timesync_offset_median_s=float(np.median(sync[:,1])),max_timesync_roundtrip_ms=float(np.max(sync[:,2])),
++            gazebo_source='GetModelState server header stamp; full request/response bounds in original CSV',truth_comparison=gt_compare),
++        coordinates=dict(fixed_ekf_geographic_origin=origin,gazebo_home_lat_lon_alt=home,world_to_fixed_ekf_enu_translation=translation.tolist(),
++            position_origin_handling='Each PX4/HIL native sample transformed from its own recorded geographic origin into the fixed C5-start origin; no bias anchoring'),
++        windows=summaries,selected_ekf=ekf,selector_events=events,parameter_differences=paramdiff,initial_parameter_count=len(u.initial_parameters),
++        marker=marker_values,bag_topics=bag_topics,ulog_topic_counts={a.name+'_'+str(a.multi_id):len(a.data['timestamp'])for a in u.data_list},
++        logging_quality=dict(effective_rates=rates,ulog_dropouts=[dict(timestamp=int(x.timestamp),duration_ms=int(x.duration))for x in u.dropouts]),
++        c5_estimated_position_error=stats((est-rpos)[pc]),c5_true_position_error=stats((true-rpos)[pc]),
++        c5_estimated_velocity_error=stats((est_v-rvel)[pc]),c5_true_velocity_error=stats((true_v-rvel)[pc]),
++        execution_time_error_s=status.get('execution_time_error_s'),source_csv_sha256=status['reference']['csv_sha256'],
++        limitations=['One independent boot; not a noise-paired causal success-rate study.',
++            'Gazebo service stamp is server ROS sim time; substep latency is bounded/cross-checked, not exact physics acquisition timestamp.',
++            'Position-controller velocity integral/filtered derivative is not directly published by this v1.12 binary.',
++            'Logger rate changed only diagnostic sampling; effective gaps/dropout must be audited before interpreting precision.'])
++    dump(out/'estimator_validation.json',result);dump(out/'clock_identity_matches.json',matched.tolist())
++    dump(out/'px4_parameters.json',u.initial_parameters);dump(out/'parameter_changes.json',u.changed_parameters)
++    dump(out/'ulog_inventory.json',[dict(name=a.name,instance=a.multi_id,count=len(a.data['timestamp']),fields=list(a.data))for a in u.data_list])
++    make_plots(out,q-hs,matrices,epoch-hs,marker-hs)
++    print(json.dumps({k:result[k]for k in ['clocks','parameter_differences','marker']},indent=2))
++    for name,w in summaries.items():print(name,'roll/pitch/yaw bias',w['attitude_bias_deg']['mean_xyz'],'velocity bias',w['velocity_bias']['mean_xyz'])
++    return result
++
++
++def make_plots(out,t,m,c5,contact):
++    import matplotlib
++    matplotlib.use('Agg')
++    import matplotlib.pyplot as plt
++    fig,axes=plt.subplots(3,2,figsize=(14,10))
++    for i,a in enumerate('xyz'):
++        for label,key in [('reference','reference'),('estimate','estimate'),('Gazebo full precision','truth')]:
++            axes[i,0].plot(t,m[key+'_p'][:,i],label=label);axes[i,1].plot(t,m[key+'_v'][:,i],label=label)
++        axes[i,0].set_ylabel(a+' position m');axes[i,1].set_ylabel(a+' velocity m/s')
++    decorate(axes,c5,contact);fig.tight_layout();fig.savefig(out/'hover_and_c5_xyz.png',dpi=160);plt.close(fig)
++    fig,axes=plt.subplots(3,2,figsize=(14,10))
++    for i,a in enumerate(['roll','pitch','yaw']):
++        axes[i,0].plot(t,m['attitude_error_deg'][:,i],label=a+' estimate - truth');axes[i,0].set_ylabel(a+' bias deg')
++        axes[i,1].plot(t,m['velocity_bias'][:,i],label='velocity '+str(i)+' estimate - truth');axes[i,1].set_ylabel('velocity bias m/s')
++    decorate(axes,c5,contact);fig.tight_layout();fig.savefig(out/'attitude_and_velocity_bias.png',dpi=160);plt.close(fig)
++
++
++def decorate(axes,c5,contact):
++    for ax in axes.flat:
++        ax.axvspan(5,10,color='green',alpha=.08,label='early hover');ax.axvspan(20,30,color='orange',alpha=.08,label='late hover')
++        ax.axvline(c5,color='k',ls=':',label='C5 starts');ax.axvline(c5+1,color='grey',ls=':',label='acceleration starts');ax.axvline(contact,color='red',ls=':',label='virtual contact')
++        ax.grid(alpha=.2);ax.legend(fontsize=6);ax.set_xlabel('time relative to observation hover s')
++
++
++if __name__=='__main__':
++    p=argparse.ArgumentParser();p.add_argument('directory',type=Path);p.add_argument('--analysis-output',type=Path)
++    args=p.parse_args();analyze(args.directory,args.analysis_output)
+--- /dev/null
++++ sitl/record_gazebo_truth.py
+@@ -0,0 +1,77 @@
++"""Read-only Gazebo service recorder, gated to the verified local SITL instance.
++
++Publishes diagnostic PoseStamped/TwistStamped only. It cannot request FCU modes/arming and its
++truth stream is never consumed by the player. CSV retains server source stamp,
++client send/receive ROS/monotonic clocks and latest /clock receipt metadata.
++"""
++import argparse
++import csv
++import json
++import os
++from pathlib import Path
++import signal
++import time
++
++from .guard import verify_sitl
++
++
++def main():
++    import rospy
++    from gazebo_msgs.srv import GetModelState
++    from geometry_msgs.msg import PoseStamped,TwistStamped
++    from rosgraph_msgs.msg import Clock
++    from mavros_msgs.msg import State
++    p=argparse.ArgumentParser();p.add_argument('--sitl-manifest',type=Path,required=True)
++    p.add_argument('--output',type=Path,required=True);p.add_argument('--rate',type=int,default=100)
++    a=p.parse_args();m=json.loads(a.sitl_manifest.read_text())
++    verify_sitl(a.sitl_manifest,m['fcu_url'],os.environ.get('ROS_MASTER_URI',''))
++    a.output.mkdir(parents=True,exist_ok=True)
++    path=a.output/'gazebo_truth.csv'
++    if path.exists():raise RuntimeError('Refuse to overwrite diagnostic data')
++    rospy.init_node('hook_tip_passive_truth_recorder',anonymous=True,disable_signals=True)
++    stop=[False];latest_clock=[None,None];state=[None]
++    signal.signal(signal.SIGINT,lambda *_:stop.__setitem__(0,True));signal.signal(signal.SIGTERM,lambda *_:stop.__setitem__(0,True))
++    rospy.Subscriber('/clock',Clock,lambda x:latest_clock.__setitem__(slice(None),[x.clock.to_sec(),time.monotonic()]),queue_size=1)
++    rospy.Subscriber('/mavros/state',State,lambda x:state.__setitem__(0,x),queue_size=1)
++    pose_pub=rospy.Publisher('/hook_tip_diagnostics/gazebo_pose',PoseStamped,queue_size=100)
++    twist_pub=rospy.Publisher('/hook_tip_diagnostics/gazebo_velocity',TwistStamped,queue_size=100)
++    rospy.wait_for_service('/gazebo/get_model_state',timeout=20)
++    service=rospy.ServiceProxy('/gazebo/get_model_state',GetModelState,persistent=True)
++    fields=['request_ros_s','source_ros_s','response_ros_s','request_monotonic_s','response_monotonic_s',
++        'latest_clock_s','clock_received_monotonic_s','server_seq','mode','armed']+[k+'_'+axis for k in('p','v','q','omega')for axis in('xyzw'if k=='q'else'xyz')]
++    samples=0;errors=[];latency=[];stamp_outside=0;origin=time.monotonic()
++    try:
++        with path.open('w',newline='')as fp:
++            w=csv.writer(fp);w.writerow(fields)
++            while not stop[0]and not rospy.is_shutdown():
++                begin=time.monotonic();rs=rospy.Time.now().to_sec()
++                answer=service(model_name='iris',relative_entity_name='world')
++                finish=time.monotonic();re=rospy.Time.now().to_sec();stamp=answer.header.stamp.to_sec()
++                if not answer.success:raise RuntimeError(answer.status_message)
++                if not rs-.012<=stamp<=re+.012:stamp_outside+=1
++                xyz=answer.pose.position;v=answer.twist.linear;q=answer.pose.orientation;omega=answer.twist.angular;s=state[0]
++                w.writerow([rs,stamp,re,begin,finish,*latest_clock,answer.header.seq,s.mode if s else'unknown',s.armed if s else False,
++                    xyz.x,xyz.y,xyz.z,v.x,v.y,v.z,q.x,q.y,q.z,q.w,omega.x,omega.y,omega.z]);fp.flush()
++                pose=PoseStamped();pose.header=answer.header;pose.header.frame_id='gazebo_world_enu';pose.pose=answer.pose
++                twist=TwistStamped();twist.header=answer.header;twist.header.frame_id='gazebo_world_enu';twist.twist=answer.twist
++                pose_pub.publish(pose);twist_pub.publish(twist);samples+=1;latency.append(finish-begin)
++                if samples>=20 and s is not None and not(a.output/'diagnostic_ready.json').exists():
++                    (a.output/'diagnostic_ready.json').write_text(json.dumps(dict(samples=samples,
++                        first_phase_armed=s.armed if s else None,mode=s.mode if s else'unknown',
++                        source='GetModelState(iris,world) response.header.stamp; world ENU pose/twist, FLU quaternion',
++                        source_stamp_outside_request_bounds_count=stamp_outside),indent=2)+'\n')
++                wait=origin+samples/a.rate-time.monotonic()
++                if wait>0:time.sleep(min(wait,1/a.rate))
++    except Exception as exc:
++        errors.append(str(exc));raise
++    finally:
++        (a.output/'gazebo_recording_status.json').write_text(json.dumps(dict(samples=samples,errors=errors,
++            max_call_wall_s=max(latency)if latency else None,source_stamp_outside_request_bounds_count=stamp_outside,
++            source_time='Gazebo ROS API server stamp (sim time); not a client receipt stamp',
++            accuracy='Server callback state read; source/physics substep latency checked against ULog HIL truth offline',
++            pose_frame='Gazebo world ENU, iris root model origin',quaternion='world ENU <- body FLU, xyzw',
++            linear_and_angular_velocity_frame='Gazebo world ENU',
++            no_fcu_commands=True),indent=2)+'\n');rospy.signal_shutdown('diagnostic recorder exit')
++
++
++if __name__=='__main__':main()
+--- /dev/null
++++ sitl/run_estimator_validation.py
+@@ -0,0 +1,87 @@
++"""One verified-local-SITL trial, with passive diagnostics ready before arming.
++
++The separate collector only reads Gazebo. PX4 internal data are recorded by the
++private logger topic list; this wrapper never changes PX4 parameters.
++"""
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import shutil
++import signal
++import subprocess
++import time
++from .guard import verify_sitl
++from .reference import DEFAULT_CSV
++
++
++def main():
++    p=argparse.ArgumentParser();p.add_argument('--sitl-manifest',type=Path,required=True)
++    p.add_argument('--config',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
++    p.add_argument('--csv',type=Path,default=DEFAULT_CSV);a=p.parse_args()
++    a.output.mkdir(parents=True,exist_ok=True)
++    if(a.output/'implementation_at_run').exists():raise RuntimeError('Use a new output directory')
++    m=json.loads(a.sitl_manifest.read_text());verify_sitl(a.sitl_manifest,m['fcu_url'],m['ros_master_uri'])
++    if'diagnostic_logger'not in m:raise RuntimeError('Diagnostic ULog configuration required before flight')
++    cfg=json.loads(a.config.read_text())
++    if cfg.get('estimator_observation_hover_s')!=30. or cfg.get('acceleration_feedforward')!='horizontal':raise RuntimeError('This protocol requires 30s observation and unchanged horizontal FF')
++    env=os.environ.copy();env.update(ROS_MASTER_URI=m['ros_master_uri'],ROS_IP='127.0.0.1')
++    snap=a.output/'implementation_at_run';snap.mkdir()
++    for src in Path(__file__).parent.glob('*.py'):shutil.copy2(src,snap/src.name)
++    shutil.copy2(a.config,snap/'precontact_config.json');shutil.copy2(a.csv,snap/'reference.csv')
++    shutil.copy2(m['diagnostic_logger']['path'],snap/'logger_topics.txt')
++    (snap/'source_sha256.json').write_text(json.dumps({x.name:hashlib.sha256(x.read_bytes()).hexdigest()for x in snap.iterdir()},indent=2)+'\n')
++    topics=['/clock','/mavros/state','/mavros/extended_state','/mavros/estimator_status',
++        '/mavros/local_position/pose','/mavros/local_position/velocity_local','/mavros/local_position/odom',
++        '/mavros/setpoint_raw/local','/mavros/setpoint_raw/target_local','/mavros/setpoint_raw/target_attitude',
++        '/mavros/target_actuator_control','/mavros/imu/data','/mavros/imu/data_raw','/mavros/imu/mag',
++        '/mavros/global_position/raw/fix','/mavros/global_position/raw/gps_vel','/mavros/timesync_status','/mavros/time_reference',
++        '/gazebo/model_states','/hook_tip/reference','/hook_tip/trajectory_time','/hook_tip/event',
++        '/hook_tip_diagnostics/gazebo_pose','/hook_tip_diagnostics/gazebo_velocity']
++    processes=[];streams=[];player=None
++    def start(name,cmd):
++        fp=(a.output/(name+'.log')).open('w');streams.append(fp)
++        child=subprocess.Popen(cmd,env=env,stdout=fp,stderr=subprocess.STDOUT,start_new_session=True);processes.append(child);return child
++    try:
++        bag=start('rosbag',['/opt/ros/noetic/bin/rosbag','record','--buffsize=512','-O',str((a.output/'flight.bag').resolve()),*topics])
++        collector=start('truth_recorder',['/usr/bin/python3','-m','quadcopter_hook_onedof.sitl.record_gazebo_truth',
++            '--sitl-manifest',str(a.sitl_manifest),'--output',str(a.output),'--rate','100'])
++        deadline=time.monotonic()+25
++        while not(a.output/'diagnostic_ready.json').exists():
++            if collector.poll()is not None or bag.poll()is not None:raise RuntimeError('Diagnostic recorder failed before flight')
++            if time.monotonic()>deadline:raise RuntimeError('Diagnostic readiness timeout')
++            time.sleep(.1)
++        ready=json.loads((a.output/'diagnostic_ready.json').read_text())
++        if ready['first_phase_armed']is not False:raise RuntimeError('Pre-existing armed state or unknown state; no flight')
++        # Stage 1: acquire five seconds of ground diagnostics before any player.
++        start_observe=time.monotonic()
++        while time.monotonic()-start_observe<5:
++            if collector.poll()is not None or bag.poll()is not None:raise RuntimeError('Diagnostic recorder failed')
++            time.sleep(.1)
++        (a.output/'phase1_recording_validation.json').write_text(json.dumps(dict(
++            verified_before_any_player=True,unarmed_at_diagnostic_ready=True,ground_recording_s=time.monotonic()-start_observe,
++            diagnostic_logger=m['diagnostic_logger'],truth_used_for_control=False,topics_requested=topics),indent=2)+'\n')
++        player=start('player',['/usr/bin/python3','-m','quadcopter_hook_onedof.sitl.player','--mode','sitl',
++            '--sitl-manifest',str(a.sitl_manifest),'--fcu-url',m['fcu_url'],'--config',str(a.config),'--csv',str(a.csv),
++            '--rate','100','--output',str(a.output)])
++        while player.poll()is None:
++            if collector.poll()is not None or bag.poll()is not None:
++                os.killpg(player.pid,signal.SIGINT);player.wait(timeout=35)
++                raise RuntimeError('Diagnostics lost; player interrupted for guarded landing')
++            time.sleep(.1)
++        if player.returncode:raise RuntimeError('Player aborted; inspect execution_status and logs')
++    finally:
++        if player is not None and player.poll()is None:
++            os.killpg(player.pid,signal.SIGINT)
++            try:player.wait(timeout=35)
++            except subprocess.TimeoutExpired:pass
++        for child in reversed(processes):
++            if child is player:continue
++            if child.poll()is None:os.killpg(child.pid,signal.SIGINT)
++            try:child.wait(timeout=12)
++            except subprocess.TimeoutExpired:os.killpg(child.pid,signal.SIGTERM)
++        for fp in streams:fp.close()
++
++
++if __name__=='__main__':main()
+--- /dev/null
++++ quadcopter_hook_onedof/tests/test_sitl_estimator_validation.py
+@@ -0,0 +1,67 @@
++import ast
++import copy
++import json
++from pathlib import Path
++import tempfile
++import unittest
++import numpy as np
++from quadcopter_hook_onedof.sitl.launch_sitl import prepare_diagnostic_etc
++from quadcopter_hook_onedof.sitl.estimator_validation_analysis import gazebo_quaternion_to_ned,local_position_in_origin
++from quadcopter_hook_onedof.sitl.xy_tracking_analysis import quaternion_observables,project
++from quadcopter_hook_onedof.sitl.reference import PrecontactReference,DEFAULT_CONFIG
++
++
++class EstimatorValidationTests(unittest.TestCase):
++    def test_private_logger_never_mutates_shared_etc(self):
++        with tempfile.TemporaryDirectory()as temp:
++            p=Path(temp);build=p/'build';work=p/'work';build.mkdir();work.mkdir();(build/'logging').mkdir()
++            (build/'logging/logger_topics.txt').write_text('old');(build/'init').write_text('startup')
++            topic=p/'topics';topic.write_text('vehicle_local_position 10 0\n')
++            prepare_diagnostic_etc(build,work,topic)
++            self.assertFalse((work/'etc').is_symlink());self.assertFalse((work/'etc/logging').is_symlink())
++            self.assertEqual((build/'logging/logger_topics.txt').read_text(),'old')
++            self.assertEqual((work/'etc/logging/logger_topics.txt').read_text(),topic.read_text())
++            self.assertTrue((work/'etc/init').is_symlink())
++
++    def test_existing_shared_symlink_is_rejected(self):
++        with tempfile.TemporaryDirectory()as temp:
++            p=Path(temp);b=p/'build';w=p/'work';b.mkdir();w.mkdir();(w/'etc').symlink_to(b,target_is_directory=True)
++            topic=p/'topics';topic.write_text('x')
++            with self.assertRaises(RuntimeError):prepare_diagnostic_etc(b,w,topic)
++            self.assertEqual(list(b.iterdir()),[])
++
++    def test_gazebo_flu_enu_to_px4_frd_ned(self):
++        angles,_=quaternion_observables(gazebo_quaternion_to_ned(np.array([[0,0,0,1],[0,0,np.sin(.1),np.cos(.1)]])))
++        np.testing.assert_allclose(angles[:,0:2],0,atol=1e-10)
++        np.testing.assert_allclose(angles[:,2],[90,90-np.rad2deg(.2)],atol=1e-10)
++
++    def test_per_sample_origin_and_unknown_origin(self):
++        delta=project([.000001],[0],0,0)[0,0]
++        data=dict(x=np.array([0.,-delta,0]),y=np.zeros(3),z=np.array([0.,2.,0]),
++            ref_lat=np.array([0.,.000001,np.nan]),ref_lon=np.zeros(3),ref_alt=np.array([0.,2.,0.]))
++        actual=local_position_in_origin(data,[0,0,0])
++        np.testing.assert_allclose(actual[:2],0,atol=1e-8);self.assertTrue(np.isnan(actual[2]).all())
++
++    def test_truth_recorder_has_only_read_service_and_diagnostic_publishers(self):
++        source=Path(__file__).resolve().parents[1]/'sitl/record_gazebo_truth.py';tree=ast.parse(source.read_text())
++        services=[];publishers=[]
++        for x in ast.walk(tree):
++            if isinstance(x,ast.Call)and isinstance(x.func,ast.Attribute)and x.func.attr in ('ServiceProxy','Publisher'):
++                self.assertIsInstance(x.args[0],ast.Constant)
++                (services if x.func.attr=='ServiceProxy'else publishers).append(x.args[0].value)
++        self.assertEqual(services,['/gazebo/get_model_state']);self.assertTrue(publishers)
++        self.assertTrue(all(x.startswith('/hook_tip_diagnostics/')for x in publishers))
++        player=ast.parse(source.with_name('player.py').read_text())
++        subscribers=[x.args[0].value for x in ast.walk(player)if isinstance(x,ast.Call)and isinstance(x.func,ast.Attribute)and x.func.attr=='Subscriber']
++        self.assertFalse(any('gazebo'in x or 'truth'in x for x in subscribers))
++
++    def test_observation_config_does_not_change_c5_reference(self):
++        config=json.loads(DEFAULT_CONFIG.read_text());extended=copy.deepcopy(config);extended['estimator_observation_hover_s']=30
++        a,b=PrecontactReference(config=config),PrecontactReference(config=extended)
++        for t in np.linspace(0,7.37,41):
++            for field in ['position','velocity','acceleration','jerk']:
++                np.testing.assert_array_equal(a.evaluate(t)[field],b.evaluate(t)[field])
++        self.assertAlmostEqual(b.evaluate(3.67)['velocity'][0],1.5)
++
++
++if __name__=='__main__':unittest.main()

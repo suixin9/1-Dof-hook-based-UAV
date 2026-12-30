@@ -1,0 +1,17 @@
+{
+  "raw_input_sha256": {
+    "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_tracking_diagnosis_20261015/horizontal_ff_flight/flight.bag": "b66932cdc5a92b2110456c7cdcc18c61725b045f5ddafdd54243162c7d9bb2d0",
+    "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_tracking_diagnosis_20261015/horizontal_ff_sitl_instance/rootfs/log/2026-10-14/16_35_09.ulg": "79337174cfa11e6700f379a91df3cfca7e3fd5f1899f51a83e1a0b193bb75e09",
+    "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_tracking_diagnosis_20261015/horizontal_ff_flight/playback.csv": "ddc8bb9b26c90a63b267612e33da5d47d22f18891b6b5228c48063b7bd1168eb",
+    "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_tracking_diagnosis_20261015/horizontal_ff_flight/execution_status.json": "10474a1ad8c01e2e3c9f21f4dd98c4402d9941dea02e4d66e7475059f7ecae2c",
+    "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_tracking_diagnosis_20261015/analysis_horizontal_ff/diagnosis.json": "2bfee91338b2dabfa751ea48d71970ea87405fa742782719ed6dc281b20dcf4a"
+  },
+  "protected_input_count": 224,
+  "protected_input_changes": [],
+  "no_new_flight": true,
+  "no_controller_or_reference_changes": true,
+  "extra_native_world_state_recordings_found": [],
+  "kinematic_decomposition_closure_max_m": 1.3877787807814457e-17,
+  "original_c5_csv_sha256": "803c454f598e392d046fe221ad398164f9e7e058b7df6a781c34633fef81930d",
+  "tests_passed": 72
+}

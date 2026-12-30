@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "sitl_manifest": "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_magnetic_validation_20261015/sitl_instance/sitl_manifest.json",
+  "process_identity": {
+    "px4": {
+      "pid": 95034,
+      "start_ticks": "1224486",
+      "executable": "/home/sx/PX4-Autopilot/build/px4_sitl_default/bin/px4"
+    },
+    "gazebo": {
+      "pid": 95033,
+      "start_ticks": "1224486",
+      "executable": "/usr/bin/gzserver-11.15.1"
+    },
+    "mavros": {
+      "pid": 95593,
+      "start_ticks": "1224700",
+      "executable": "/opt/ros/noetic/lib/mavros/mavros_node"
+    }
+  },
+  "mapped": {
+    "mapped_library_paths": [
+      "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_magnetic_validation_20261015/magnetic_build/lib/libgazebo_magnetometer_plugin.so"
+    ],
+    "sha256": "4e9650c06faeb024fc99846005205c33be5bcf1619425338bb0a9ba6e41767cd"
+  },
+  "expected": {
+    "declination_deg": 2.88828969,
+    "inclination_deg": 63.0993042,
+    "strength_gauss": 0.4807801247
+  },
+  "observed": {
+    "declination_deg": {
+      "mean": 2.9311415415337208,
+      "std": 0.6973448075540281,
+      "samples": 747
+    },
+    "inclination_deg": {
+      "mean": 63.08922838497565,
+      "std": 0.3258879054756866,
+      "samples": 747
+    },
+    "strength_gauss": {
+      "mean": 0.4808468544011625,
+      "std": 0.0025761643883876763,
+      "samples": 747
+    }
+  },
+  "checks": {
+    "declination_deg": true,
+    "inclination_deg": true,
+    "strength_gauss": true
+  },
+  "limits": {
+    "declination_deg": 0.12,
+    "inclination_deg": 0.12,
+    "strength_gauss": 0.0006
+  },
+  "samples": 831,
+  "analyzed_samples": 747,
+  "errors": [],
+  "max_mag_truth_stamp_difference_s": 0.0040000000000048885,
+  "armed_seen": false,
+  "frames": "MAVROS FLU Tesla -> true FLU-to-world ENU quaternion -> NED Gauss",
+  "no_mode_or_arm_commands": true,
+  "source": "independent unarmed ROS bag and true pose; not estimated attitude"
+}

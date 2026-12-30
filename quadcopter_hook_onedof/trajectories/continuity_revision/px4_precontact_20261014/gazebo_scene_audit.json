@@ -1,0 +1,11 @@
+{
+  "model_names": [
+    "ground_plane",
+    "asphalt_plane",
+    "iris"
+  ],
+  "sim_time": 454.556,
+  "world_success": true,
+  "final_fcu_mode": "AUTO.LAND",
+  "armed": false
+}

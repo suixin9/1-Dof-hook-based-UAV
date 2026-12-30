@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "criterion": "For each seed, adjacent planned speeds produce at least 0.01 m/s distinct actual normal closing speeds, in a monotonic order, with the same first-contact geom pair",
+  "direction_is_prespecified": false,
+  "independent_geometry_match_required_for_causal_claim": true,
+  "separation": [
+    {
+      "seed_index": 0,
+      "actual_normal_closing_speed_adjacent_changes_mps": [
+        -0.014253691081178688,
+        -0.01577831922066214
+      ],
+      "first_contact_pair_identical": true,
+      "first_contact_time_span_ms": 3.49999999999806,
+      "hinge_angle_span_deg": 9.377175606042957
+    },
+    {
+      "seed_index": 1,
+      "actual_normal_closing_speed_adjacent_changes_mps": [
+        -0.01189725494042232,
+        -0.015899670363534235
+      ],
+      "first_contact_pair_identical": true,
+      "first_contact_time_span_ms": 2.9999999999983373,
+      "hinge_angle_span_deg": 10.399694257745812
+    },
+    {
+      "seed_index": 2,
+      "actual_normal_closing_speed_adjacent_changes_mps": [
+        -0.013126777564729686,
+        -0.01582371130397675
+      ],
+      "first_contact_pair_identical": true,
+      "first_contact_time_span_ms": 3.49999999999806,
+      "hinge_angle_span_deg": 10.084544192607973
+    }
+  ],
+  "failures": [],
+  "pilot_trials": 9
+}

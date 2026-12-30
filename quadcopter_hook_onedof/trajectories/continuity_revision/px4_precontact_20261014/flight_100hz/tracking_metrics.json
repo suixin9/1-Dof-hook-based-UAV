@@ -1,0 +1,85 @@
+{
+  "actual_flight": true,
+  "completed": true,
+  "abort_reason": null,
+  "requested_frequency_hz": 100,
+  "observed_mean_frequency_hz": 100.00053574233,
+  "observed_median_frequency_hz": 99.9691195315048,
+  "max_publish_gap_s": 0.010312976999557577,
+  "execution_time_error_s": 0.000537548000356658,
+  "position": {
+    "rmse_xyz": [
+      0.404280172390608,
+      0.02890402414273598,
+      0.11039857866757104
+    ],
+    "rmse_norm": 0.42007826243646956,
+    "max_abs_xyz": [
+      0.7553401472011911,
+      0.05744732668759935,
+      0.18447489867310063
+    ],
+    "max_norm": 0.7682227111107867
+  },
+  "velocity": {
+    "rmse_xyz": [
+      0.4106867841971764,
+      0.02744155590626083,
+      0.09744052782736319
+    ],
+    "rmse_norm": 0.4229791131581437,
+    "max_abs_xyz": [
+      1.0196417299702085,
+      0.045708174142577246,
+      0.3211463622118345
+    ],
+    "max_norm": 1.0215212270717737
+  },
+  "virtual_contact_position_error": [
+    -0.4831399402446228,
+    0.017522244247227432,
+    0.12110015080366643
+  ],
+  "virtual_contact_velocity_error": [
+    0.19744749933288275,
+    0.004315718380337699,
+    0.1156521861689836
+  ],
+  "modes": [
+    "AUTO.LOITER",
+    "OFFBOARD"
+  ],
+  "acceleration_feedforward": false,
+  "telemetry_source": "rosbag header timestamps",
+  "valid_aligned_samples": 738,
+  "c5_only_position": {
+    "rmse_xyz": [
+      0.26961270274316873,
+      0.011767524830977672,
+      0.09327953593420794
+    ],
+    "rmse_norm": 0.2855355598611583,
+    "max_abs_xyz": [
+      0.5166949447035517,
+      0.021760445676532996,
+      0.18447489867310063
+    ],
+    "max_norm": 0.5201880693814083
+  },
+  "c5_only_velocity": {
+    "rmse_xyz": [
+      0.2154010265188754,
+      0.024368409979628504,
+      0.12938139386918449
+    ],
+    "rmse_norm": 0.25244992911437625,
+    "max_abs_xyz": [
+      0.4338004167131224,
+      0.035845315863911056,
+      0.3211463622118345
+    ],
+    "max_norm": 0.43481645884434234
+  },
+  "virtual_marker_ros_stamp": 181.39192511072483,
+  "virtual_marker_ros_execution_time_error_s": -0.006074889275181405
+}

@@ -1,0 +1,7 @@
+condition,method,trials,before_contact,at_contact,after_contact,no_crossing
+clean,CoM with hovering,50,35,0,15,0
+clean,CoM without hovering,50,16,0,34,0
+clean,Hook tip without hovering,50,50,0,0,0
+noisy,CoM with hovering,50,19,0,31,0
+noisy,CoM without hovering,50,13,0,36,1
+noisy,Hook tip without hovering,50,40,0,10,0

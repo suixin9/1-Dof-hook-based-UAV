@@ -1,0 +1,93 @@
+{
+  "purpose": "Formal paper default simulation",
+  "source": "tests/results/g3_closed_ring_antal_paper_20261208",
+  "distance_m": 1.4,
+  "dynamic_cruise_speed_mps": 1.0,
+  "dynamic_ramp_s": 1.1,
+  "nominal_plane_crossing_s": 1.95,
+  "dynamic_lift_start_s": 2.1,
+  "hover_shaping": {
+    "weights": [
+      0.2819843433284841,
+      0.49807527350378533,
+      0.21994038316773043
+    ],
+    "delays_s": [
+      0.0,
+      0.664469670952851,
+      1.328939341905702
+    ],
+    "static_vertical_reference_correction_m": 0.0022890000000000007,
+    "rigid_hook_natural_frequency_rad_per_s": 4.731666134082739,
+    "damping_ratio": 0.039518317585974023
+  },
+  "mujoco_version": "2.1.5",
+  "ring_model": "tests/results/g3_closed_ring_quickcheck_20261208/G3_payload_ring.xml",
+  "ring_sha256": "d279357cb992f306dfcde3da11a53d98b65d4d95bcba8473be4e778aefce8f86",
+  "physics_step_s": 0.0005,
+  "control_period_s": 0.01,
+  "trials_per_method_condition": 50,
+  "nominal_trials": "One per method, excluded from batch counts",
+  "noise_seed": 20261208,
+  "target_bias_mm_per_axis": [
+    -3.0,
+    3.0
+  ],
+  "target_bias_sampling": "Frozen samples from the previous ring paper trial; independent y/z uniform bias",
+  "noise_injection": "Only planner target is biased. Both dynamic methods blend each bias from rest through the original planned plane time using a degree-13 Bernstein transition with zero first through sixth derivatives at both ends. Bias is held through lift. Hover uses the biased waypoint, insertion route and lift endpoint.",
+  "archive_reuse": "Clean hover (50 plus nominal) and first five clean trials per dynamic method",
+  "inputs_sha256": {
+    "tests/results/g3_closed_ring_paper_20261208/paired_samples.csv": "899b0a02a9c639527aa6f2711040d676e7b684dbc16ce3102ec45ad7257dabae",
+    "tests/results/g3_closed_ring_antal_hover_20261208/hover_antal_trials.csv": "8008c4d142241faf2718aacb1915a20dec9cdfe4398efb130f3e31621a6e3ced",
+    "tests/results/g3_closed_ring_antal_hover_20261208/antal_hover_settings.json": "4880c894b06850eb40b7db1d3bbf496bfb6db34fe2f9fdba3dbfe90aed413218",
+    "tests/results/g3_closed_ring_antal_hover_20261208/preflight/hover_route.json": "73e979bb10c2cdc55ab4be44e8563e028fbecc15f998e4472780f8d940ec9274",
+    "tests/run_antal_hover_comparison.py": "a88514dbdd0da8afe395bfa52febda4e2e93ec2857a9745a76cca74a836c3691",
+    "tests/run_closed_ring_cruise_trials.py": "b2fb33ffb192eb42e5d5d3786ffae51847e4a260c31abbde9bb191df00c1581a",
+    "planning/phase22_approx.py": "4b131b06d0ceadf30d62453e164e9cb4eac7006e6b5f38fd7650611c3522db13",
+    "tests/results/paper_final_grasping_20261208/protocol.json": "7b19e12cad4eab1568542eb6d85b3f4d994d23f1927c7975b19ace2e0fc118aa",
+    "tests/run_antal_hover_paper_trials.py": "a0909980741a5881d75b5f6119a48e4ff4d3bb6c65596f75b048e6714a1be004"
+  },
+  "hook_contact_time_constant_s": 0.005,
+  "ring_clear_bore_mm": 20.0,
+  "effective_opening_radius_mm": 5.0,
+  "hook_pair_solref": [
+    0.005,
+    1.0
+  ],
+  "nominal_dynamic_terminal_acceleration_mps2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "success": {
+    "minimum_payload_ground_clearance_m": 0.1,
+    "contact_fraction_threshold": 0.8,
+    "planned_lift_contact_window_s": 2.0,
+    "final_hold_window_s": 0.5
+  },
+  "formal_record_count": 300,
+  "source_tables_sha256": {
+    "protocol.json": "28d78d03daade9416c2d540f63cafa7561de22a55ee95b17d05eb23dc92bb384",
+    "paired_samples.csv": "899b0a02a9c639527aa6f2711040d676e7b684dbc16ce3102ec45ad7257dabae",
+    "trials.csv": "841cd77b71f11fca67ead7c8da753b859f3b27ad6feea9809d7e04d82e61c36e",
+    "nominal.csv": "adad15d97d110a1af26255892d88522bdd0a2eb56d686e82c42d89da2788b6d4",
+    "frozen_dynamic_manifest.json": "687201dc3ccbbc64570bd9fa427563673203d0f251048b9e29f59d2fee8aa55e"
+  },
+  "pinned_files_sha256": {
+    "ctrl/GeomControl.py": "e0ddd725eea80fbe5e14bd6846041f34a963f51dcc1a8a6573db69cf6b8dd14f",
+    "ctrl/RobustGeomControl.py": "7ea6f29963d202a5d1e97096be96d637029fffb6ed8c58670af503f85a2e4dab",
+    "tests/results/g3_closed_ring_quickcheck_20261208/G3_payload_ring.xml": "d279357cb992f306dfcde3da11a53d98b65d4d95bcba8473be4e778aefce8f86",
+    "assets/quad_model.stl": "b03bd2a833d8f651f6874e3d72246ffcc2cbeb4b3840787e14ba0cc061b6af66",
+    "assets/hook.stl": "eb293d7357ad4fccd7311fe07ab65197faf059b596ad289855c3765bb4c8da52",
+    "tests/results/g3_closed_ring_antal_paper_20261208/antal_hover_settings.json": "4880c894b06850eb40b7db1d3bbf496bfb6db34fe2f9fdba3dbfe90aed413218",
+    "tests/results/g3_closed_ring_antal_paper_20261208/hover_route.json": "73e979bb10c2cdc55ab4be44e8563e028fbecc15f998e4472780f8d940ec9274",
+    "tests/results/g3_closed_ring_antal_paper_20261208/reference/nominal_00_ht.npz": "b11f92cd96f3303f4c1415e1017af14832bba79e7aec0c3908ff4549d1ca988b"
+  },
+  "representative_trial_rule": "Use the unperturbed nominal record of each method; excludes formal trials",
+  "representative_sources": {
+    "hover": "tests/results/g3_closed_ring_antal_hover_20261208/raw/antal_00.npz",
+    "com": "tests/results/g3_closed_ring_antal_paper_20261208/raw/nominal_00_com.npz",
+    "ht": "tests/results/g3_closed_ring_antal_paper_20261208/raw/nominal_00_ht.npz"
+  },
+  "archive_manifest": "archive_sha256.csv"
+}

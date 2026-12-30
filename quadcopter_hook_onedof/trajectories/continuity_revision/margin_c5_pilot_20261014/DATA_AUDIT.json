@@ -1,0 +1,56 @@
+{
+  "protected_files": 1102,
+  "changed_files": [],
+  "tests": {
+    "total": 59,
+    "passed": true,
+    "modules": [
+      "test_hook_tip_export",
+      "test_trajectory_feasibility",
+      "test_hook_tip_continuous",
+      "test_mujoco_stage1_analysis",
+      "test_capture_diagnosis",
+      "test_sitl_precontact"
+    ],
+    "original_function_modules": [
+      "test_retention_protocol_unit",
+      "test_phase3_final_protocol_unit"
+    ],
+    "failures": 0,
+    "errors": 0
+  },
+  "code_sha256": {
+    "quadcopter_hook_onedof/sitl/reference.py": "ebec1688afad71e59b1135851743aa8a3056806217698884d3fbc8a5537bfba0",
+    "quadcopter_hook_onedof/sitl/guard.py": "7b3b29892ff6b94157b0ab2c0b948736f6b1b33864ffae7bcb12d72503192f7e",
+    "quadcopter_hook_onedof/sitl/launch_sitl.py": "5ae721af2c236801520dd9897c37d44853132a1211f0c697dc816c55e97413e8",
+    "quadcopter_hook_onedof/sitl/precontact_config.json": "193b73fb295932d921e222682e95c649a843929841ce5848c9831cbc66d9be01",
+    "quadcopter_hook_onedof/sitl/player.py": "6bd466215f196c84232087f13883df04da97e0129f5479d425b509d2b2369975",
+    "quadcopter_hook_onedof/sitl/__init__.py": "67bdc0bb196f2db68481d7a5131bab78550e6db14465ad29cad00f6ade0dc0f1",
+    "quadcopter_hook_onedof/sitl/analyze_tracking.py": "bf60ee0c261a762d50e3278dda5dea8e4ea998965d90cd9fd665e39415bf645a",
+    "quadcopter_hook_onedof/sitl/run_experiment.py": "2637acc7037284b9e59e422db78b69ad180096ff861cbedb2634234035f655f5",
+    "quadcopter_hook_onedof/analysis/audit_capture_factorization.py": "fe7e4d331c1f7d6db22d02aebed1c038b46f5c6fbd3cae8c6ba0ba46654b61ae",
+    "quadcopter_hook_onedof/analysis/write_margin_sitl_reports.py": "d5924ef20b26b471261fd753f76c5783556652efce2fc237f66678ecc1b79625",
+    "quadcopter_hook_onedof/analysis/write_capture_diagnosis_report.py": "905c3455cf6dbc819b4c8a7ea3d170414910654d250616040e8984b17b18b6c0",
+    "quadcopter_hook_onedof/analysis/replay_capture_contacts.py": "498bff021e7e62098aa57897d3d09795d6cad4867a9d243250de01daf6aa4b59",
+    "quadcopter_hook_onedof/analysis/capture_diagnosis.py": "3fda37b5a1ee28670869494132e49c4ee109bc589cd682899eef2e3324173977",
+    "quadcopter_hook_onedof/analysis/recheck_hook_tip_continuity_mujoco.py": "6b604d25ab7ed59bcb4504bc825f3412bac34226637254894aeab007d4f6a4f0",
+    "quadcopter_hook_onedof/analysis/mujoco_stage1_validation.py": "b873dee2a7717ac4ebeaf4beddd22bef9390ff3d6e354235232674b173682941",
+    "quadcopter_hook_onedof/analysis/compare_hook_tip_continuity.py": "bea981882d97ef9b05efe6c850bff0fa4a0d08764cb9fb4718e3285bd14a767a",
+    "quadcopter_hook_onedof/analysis/analyze_mujoco_stage1.py": "cbdc611631c79e43713065db42e8511a0eb91a2378baab76a8f4291b639de3f9",
+    "quadcopter_hook_onedof/analysis/write_mujoco_stage1_report.py": "b4a4630b4ad5bb8f831576919dc2241299440a6615f498409e4350e653944132",
+    "quadcopter_hook_onedof/analysis/__init__.py": "9f7ebb8ffbf2c508676ae800c5f62054d49250159dcd7081b11e8c286af77bad",
+    "quadcopter_hook_onedof/analysis/mujoco_stage1_lift_diagnostic.py": "dc5cf45cd5cbe74f42785a92552fcf337471eaeb4cbaddc13a64ca761c65e9cb",
+    "quadcopter_hook_onedof/analysis/margin_c5_pilot.py": "97163a9abd0a9204f5ffaff7708054406b84a3517139ccbad950457788661a15",
+    "quadcopter_hook_onedof/analysis/trajectory_feasibility.py": "88864a0eeb06e15ee83be83b5412a1275bcd117b787594cbc6b656ea3e0c1c5c",
+    "quadcopter_hook_onedof/tests/test_sitl_precontact.py": "7f7ad6e7983cbeda9a8c481e2a628817dd415b3ca4e899d219238f617d17d7b1"
+  },
+  "mujoco_version": "2.1.5",
+  "python_analysis": "3.10.20",
+  "new_integrations": 24,
+  "native_pilot_trials": 16,
+  "historical_post_trials": 4,
+  "original_history_calls": 2,
+  "note": "Each original run_reference_phase2 call also performs one original coarse rollout; hence 4 integrations for two history cases",
+  "archived_point_traces_bitwise_verified": 8,
+  "independent_random_trials_started": 0
+}

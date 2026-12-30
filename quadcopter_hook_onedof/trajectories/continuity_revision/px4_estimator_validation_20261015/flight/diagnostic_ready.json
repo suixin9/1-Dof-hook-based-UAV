@@ -1,0 +1,7 @@
+{
+  "samples": 20,
+  "first_phase_armed": false,
+  "mode": "AUTO.LOITER",
+  "source": "GetModelState(iris,world) response.header.stamp; world ENU pose/twist, FLU quaternion",
+  "source_stamp_outside_request_bounds_count": 0
+}

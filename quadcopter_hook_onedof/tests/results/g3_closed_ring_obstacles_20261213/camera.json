@@ -1,0 +1,79 @@
+{
+  "name": "obstacle_side",
+  "camera_position_world_m": [
+    0.66,
+    5.22,
+    2.35
+  ],
+  "world_camera_right_up_forward": [
+    [
+      -0.98593853696077,
+      0.16710823344519055,
+      1.2557768158671934e-09
+    ],
+    [
+      -0.06276107579469681,
+      -0.3702903389930725,
+      0.9267934560775757
+    ],
+    [
+      -0.15487481653690338,
+      -0.9137613773345947,
+      -0.37557142972946167
+    ]
+  ],
+  "camera_downward_angle_deg": 22.05963508131956,
+  "vertical_field_of_view_deg": 37.3,
+  "resolution_px": [
+    1920,
+    556
+  ],
+  "video_fps": 60,
+  "source_resolution_px": [
+    1920,
+    1080
+  ],
+  "crop_left_top_right_bottom_px": [
+    0,
+    274,
+    1920,
+    830
+  ],
+  "moving_body_rgb": [
+    0.235,
+    0.245,
+    0.265
+  ],
+  "subject_bounds_on_source_frame_ndc": [
+    [
+      -0.8515829567864385,
+      -0.4591750372084416
+    ],
+    [
+      0.9435396498504085,
+      0.4124812105129834
+    ]
+  ],
+  "cylinder_centers_screen_px": [
+    [
+      1557.912731969168,
+      259.5903312706182
+    ],
+    [
+      1098.324518690642,
+      323.93559262953045
+    ]
+  ],
+  "occluded_trajectory_samples": {
+    "obstacle_1": {
+      "drone_com": 0,
+      "hook_tip": 0,
+      "payload_com": 0
+    },
+    "obstacle_2": {
+      "drone_com": 0,
+      "hook_tip": 2001,
+      "payload_com": 0
+    }
+  }
+}

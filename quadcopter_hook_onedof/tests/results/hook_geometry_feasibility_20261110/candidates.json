@@ -1,0 +1,110 @@
+{
+  "A": {
+    "name": "A",
+    "source_time_s": 4.220000000000381,
+    "hinge_angle_rad": -0.06438142767117595,
+    "load_pose_wxyz": [
+      0.3704941931470978,
+      -0.0003326434606472945,
+      10.106501308794147,
+      -0.9999971837373475,
+      0.00016898090763199406,
+      0.0023672271235792484,
+      1.4091555019884496e-05
+    ],
+    "translation_correction_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "initial_min_hook_hook_gap_mm": 0.6777571293145688,
+    "initial_other_body_penetrations": [],
+    "section_geometry": {
+      "mouth_chord_centerline_width_mm": 51.961010939106735,
+      "mouth_clearance_width_after_radii_mm": 41.961010939106735,
+      "mouth_chord_tip_yz_mm": [
+        -28.57841318947171,
+        83.49992365397311
+      ],
+      "mouth_chord_stem_yz_mm": [
+        -2.5984793073037777,
+        38.500038173094914
+      ],
+      "target_upper_bar_section_crossings": [
+        {
+          "payload_geom_id": 14,
+          "centerline_plane_offset_mm": -13.281920492037427,
+          "section_point_yz_mm": [
+            -1.0234459102644062,
+            45.088528390191826
+          ],
+          "signed_mouth_depth_mm": 4.6582015696821495
+        },
+        {
+          "payload_geom_id": 15,
+          "centerline_plane_offset_mm": 0.0,
+          "section_point_yz_mm": [
+            -1.0340719306884913,
+            52.559864724483845
+          ],
+          "signed_mouth_depth_mm": 8.38458507867615
+        }
+      ],
+      "upper_bar_min_signed_mouth_depth_mm": 4.6582015696821495
+    }
+  },
+  "B": {
+    "name": "B",
+    "source_time_s": 4.500000000000226,
+    "hinge_angle_rad": 0.3607271465470418,
+    "load_pose_wxyz": [
+      0.08246067593230057,
+      0.0013115672728885859,
+      10.128897289509315,
+      -0.9678792628813453,
+      0.0008777542788315068,
+      -0.25118745385761526,
+      0.010668882613379574
+    ],
+    "translation_correction_mm": [
+      1.7086416435363083,
+      0.012538356064616852,
+      1.4475467186763447
+    ],
+    "initial_min_hook_hook_gap_mm": 0.4345053005341166,
+    "initial_other_body_penetrations": [],
+    "section_geometry": {
+      "mouth_chord_centerline_width_mm": 51.96101093910851,
+      "mouth_clearance_width_after_radii_mm": 41.96101093910851,
+      "mouth_chord_tip_yz_mm": [
+        -28.578413189471707,
+        83.49992365397493
+      ],
+      "mouth_chord_stem_yz_mm": [
+        -2.5984793073037773,
+        38.50003817309468
+      ],
+      "target_upper_bar_section_crossings": [
+        {
+          "payload_geom_id": 14,
+          "centerline_plane_offset_mm": 0.0,
+          "section_point_yz_mm": [
+            0.05249123043673956,
+            85.7891962192899
+          ],
+          "signed_mouth_depth_mm": 25.93988349407925
+        },
+        {
+          "payload_geom_id": 15,
+          "centerline_plane_offset_mm": 0.0,
+          "section_point_yz_mm": [
+            0.05642125567727991,
+            87.40209395951749
+          ],
+          "signed_mouth_depth_mm": 26.749718148468148
+        }
+      ],
+      "upper_bar_min_signed_mouth_depth_mm": 25.93988349407925
+    }
+  }
+}

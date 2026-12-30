@@ -1,0 +1,39 @@
+{
+  "mujoco_version": "2.1.5",
+  "gravity_mps2": 9.81,
+  "m_e_kg": 0.0014000000000000002,
+  "l_m": 0.3999999999999999,
+  "c_n_m_s_per_rad": 0.0001,
+  "k_d_per_s": 0.4464285714285716,
+  "hinge_axis_body": [
+    0.0,
+    1.0,
+    0.0
+  ],
+  "hinge_minus_drone_com_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "tip_minus_rod_end_at_zero_angles_m": [
+    0.0285784131894717,
+    3.880108957148159e-18,
+    -0.08349992365397352
+  ],
+  "rod_and_hook_masses_kg": [
+    0.0,
+    0.0014000000000000002
+  ],
+  "rigid_com_from_hinge_m": [
+    -0.0027835714285714282,
+    5.013684279363068e-18,
+    -0.4358928571428571
+  ],
+  "rigid_inertia_about_hinge_kg_m2": 0.00026739757476642857,
+  "point_mass_inertia_about_hinge_kg_m2": 0.00022399999999999992,
+  "rigid_gravity_trim_beta_deg": 0.36588056978072814,
+  "source_verified_sha256": {
+    "scene": "4a869ee4e8a18849c2026eeb837d034970ddeee331d671d4d6b7bd619596dd38",
+    "approx_reconstruction": "4b131b06d0ceadf30d62453e164e9cb4eac7006e6b5f38fd7650611c3522db13"
+  }
+}

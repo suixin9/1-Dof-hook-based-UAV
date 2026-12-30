@@ -1,0 +1,41 @@
+{
+  "gazebo": {
+    "declination_deg": 2.5636782,
+    "inclination_deg": 63.25230139999999,
+    "strength_gauss": 0.48073882
+  },
+  "px4_ecl": {
+    "declination_deg": 2.8882897523703024,
+    "inclination_deg": 63.0993065154878,
+    "strength_gauss": 0.48078016532983514
+  },
+  "site_lat_lon": [
+    47.397742,
+    8.545594
+  ],
+  "declination_lookup_difference_deg": 0.32461155237030237,
+  "true_attitude_raw_mag": {
+    "samples": 499,
+    "declination_mean_deg": 2.5690559964935065,
+    "declination_std_deg": 1.0503033626603089,
+    "inclination_mean_deg": 63.25353644958096,
+    "strength_mean_gauss": 0.4804405128178416
+  },
+  "estimated_attitude_raw_mag": {
+    "samples": 499,
+    "declination_mean_deg": 2.9029439287048424,
+    "declination_std_deg": 1.0520028583649024,
+    "inclination_mean_deg": 63.28790703822279,
+    "strength_mean_gauss": 0.4804405128178416
+  },
+  "estimated_attitude_corrected_mag": {
+    "samples": 499,
+    "declination_mean_deg": 2.9029439287048424,
+    "declination_std_deg": 1.0520028583649024,
+    "inclination_mean_deg": 63.28790703822279,
+    "strength_mean_gauss": 0.4804405128178416
+  },
+  "mag_device_id": 197388,
+  "active_ekf_mag_device_id": 197388,
+  "limits": "Source-table discrepancy and logged-input support only; does not identify the whole yaw, roll or Vy bias. Nothing was changed."
+}

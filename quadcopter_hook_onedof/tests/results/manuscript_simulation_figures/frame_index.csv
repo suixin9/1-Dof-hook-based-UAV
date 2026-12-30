@@ -1,0 +1,11 @@
+method,stage,time_s,physics_sample,file
+COM,Approach,0.9,1800,frames/COM_approach_0.9000s.png
+COM,Contact,1.0925,2185,frames/COM_contact_1.0925s.png
+COM,Lift,2.0,4000,frames/COM_lift_2.0000s.png
+COM,Transport,2.6335,5267,frames/COM_transport_2.6335s.png
+COM,Contact detail,1.1245,2249,frames/COM_contact_detail_1.1245s.png
+Hook Tip,Approach,0.9,1800,frames/HT_approach_0.9000s.png
+Hook Tip,Contact,1.037,2074,frames/HT_contact_1.0370s.png
+Hook Tip,Lift,2.166,4332,frames/HT_lift_2.1660s.png
+Hook Tip,Transport,2.712,5424,frames/HT_transport_2.7120s.png
+Hook Tip,Contact detail,1.172,2344,frames/HT_contact_detail_1.1720s.png

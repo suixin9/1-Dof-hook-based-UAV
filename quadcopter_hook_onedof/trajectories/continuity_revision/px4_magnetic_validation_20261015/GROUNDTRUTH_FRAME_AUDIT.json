@@ -1,0 +1,78 @@
+{
+  "intermediate_local_truth_comparison": {
+    "rmse_xyz": [
+      344783.74578922277,
+      58685.73397225385,
+      0.0006794353374011859
+    ],
+    "rmse_norm": 349742.54349779896,
+    "max_abs_xyz": [
+      344783.8256888284,
+      58685.858717431765,
+      0.005221594323874701
+    ],
+    "max_norm": 349742.6350406598,
+    "mean_xyz": [
+      -344783.7457892014,
+      58685.733972052665,
+      -0.0004938220285345107
+    ]
+  },
+  "checked_local_truth_comparison": {
+    "rmse_xyz": [
+      0.05275296361132332,
+      0.12108388178348431,
+      0.0006794353374011859
+    ],
+    "rmse_norm": 0.13207817090614213,
+    "max_abs_xyz": [
+      0.09117088703680874,
+      0.29511959741187554,
+      0.005221594323874701
+    ],
+    "max_norm": 0.2963372064278686,
+    "mean_xyz": [
+      -0.03622331186898299,
+      0.09125082797260393,
+      -0.0004938220285345107
+    ]
+  },
+  "checked_global_truth_comparison": {
+    "rmse_xyz": [
+      0.0044995397637489195,
+      0.006587081226649686,
+      0.0006853295447371819
+    ],
+    "rmse_norm": 0.008006570661458502,
+    "max_abs_xyz": [
+      0.014942221948316403,
+      0.011483716263816474,
+      0.003071639414562677
+    ],
+    "max_norm": 0.017825564036811705,
+    "mean_xyz": [
+      -0.003127722560537808,
+      -0.005681184140226559,
+      -0.0005211141078221009
+    ]
+  },
+  "native_origin_ranges": {
+    "ref_lat": [
+      0.0,
+      0.0
+    ],
+    "ref_lon": [
+      0.0,
+      0.0
+    ],
+    "ref_alt": [
+      0.0,
+      0.0
+    ],
+    "ref_timestamp": [
+      0.0,
+      0.0
+    ]
+  },
+  "explanation": "Initial origin-translation approximation fails for HIL native reference lat/lon0 and multi-million-metre local values; corrected inverse+forward spherical projection. HIL-local float32 quantization then dominates; HIL-global cross-check is ~8mm. Primary Gazebo-service truth and PX4 estimates unaffected to displayed precision. No firmware or flight reference changes."
+}

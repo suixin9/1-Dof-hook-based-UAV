@@ -1,0 +1,27 @@
+{
+  "method": "c5_lift_shape_diagnostic",
+  "policy": {
+    "event_index": 367,
+    "splice_index": 377,
+    "preserve_capture_window_s": 0.1,
+    "lift_total_duration_s": 1.1500000000000001,
+    "lift_distance_m": 2.0,
+    "lift_height_m": 1.0,
+    "cruise_speed_mps": 2.0,
+    "cruise_duration_s": 6.19
+  },
+  "reference_vx_min_after_splice_mps": 1.512664760673157,
+  "reference_vx_max_after_splice_mps": 2.0,
+  "reference_acceleration_norm_peak_mps2": 2.4518503040510784,
+  "model_controller_and_planners_sha256": {
+    "assets/hook_scenario.xml": "8fe4f0e32facae66293096b93616166792aa42a8d8540d1552b7a0d01ea89a82",
+    "ctrl/GeomControl.py": "e0ddd725eea80fbe5e14bd6846041f34a963f51dcc1a8a6573db69cf6b8dd14f",
+    "ctrl/RobustGeomControl.py": "7ea6f29963d202a5d1e97096be96d637029fffb6ed8c58670af503f85a2e4dab",
+    "planning/hook_tip_flatness.py": "16a5d39ad68821a0a5de2ef8c8f2d643f15a38573f4c6c178b53e227e99c4187",
+    "planning/hook_tip_continuous.py": "a49bd038aae7414b6ee7a23555318feb177a929d7f786c883825c03bac845fc6",
+    "planning/post_capture_policy.py": "8b30baa84e73dac40a94fae00b7384a3566a6fab87203ab23c5a09d08407c0ba",
+    "tests/test_hook_capture_phase2.py": "57cf9ff87fa539285a10b104afaec0ed120079751271bfe1e29aa98c4ee3d180",
+    "tests/test_hook_tip_flatness_phase1.py": "ff3e1d584c6fc3ff9f2557389344631c4066c0229928c9b4c98bc05ba038dde1"
+  },
+  "scope": "Diagnostic reference copy only, original capture target and lift endpoint/time retained. Main paired experiment unchanged."
+}

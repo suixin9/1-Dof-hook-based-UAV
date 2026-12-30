@@ -1,0 +1,3 @@
+method,first_contact_s,first_contact_x_m,first_contact_z_m,first_contact_tip_vx_mps,last_precontact_tip_vx_mps,target_center_x_m,target_center_z_m,first_forward_target_plane_crossing_s,first_forward_target_plane_crossing_vx_mps,window_end_s
+CoM without hovering,2.1305,1.0294866635680635,0.1839557356883419,0.4425974197536401,0.44079218408991483,1.0,0.17327223230631356,2.0208116552163418,0.12282863916463088,2.3805
+Hook tip without hovering,1.955,1.0049844081217316,0.1710721844985963,1.042023813066043,1.0415026350917833,1.0,0.17327223230631356,1.9502062075746718,1.0369656263031304,2.3805

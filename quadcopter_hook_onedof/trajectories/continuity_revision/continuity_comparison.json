@@ -1,0 +1,4051 @@
+{
+  "schema_version": 1,
+  "config": {
+    "planner": {
+      "init_pos_load": [
+        0.0,
+        0.0,
+        0.64
+      ],
+      "load_yaw": 0.0,
+      "load_mass": 0.1,
+      "target_speed": 1.5,
+      "cruise_speed": 2.0,
+      "dt": 0.01,
+      "approach_distance": 2.0,
+      "capture_x_offset": -0.04,
+      "capture_y_offset": -0.03,
+      "capture_z_offset": 0.0,
+      "hook_height_margin": -0.03,
+      "capture_acceleration": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lift_height": 1.0,
+      "cruise_extra_s": 5.69,
+      "terminal_mode": "position_velocity_acceleration",
+      "travel_axis": "x"
+    },
+    "frame": {
+      "enu_yaw_deg": 0.0,
+      "enu_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "variant": "c5_continuous",
+    "continuity": {
+      "timing_mode": "grid_aligned",
+      "post_capture_branch": "success"
+    }
+  },
+  "cases": {
+    "legacy": {
+      "sampling": {
+        "dt_s": 0.01,
+        "clock": "Original simulation reference clock: row_index * dt",
+        "rows": 1102,
+        "end_csv_s": 11.01,
+        "total_nominal_duration_s": 10.999523809523811,
+        "phases": [
+          {
+            "phase_id": 0,
+            "name": "hook_tip_takeoff",
+            "start_row": 0,
+            "row_count": 100,
+            "duration_nominal_s": 1.0,
+            "start_nominal_s": 0.0,
+            "start_csv_s": 0.0,
+            "last_csv_s": 0.99,
+            "controller_mode": "geom"
+          },
+          {
+            "phase_id": 1,
+            "name": "hook_tip_approach",
+            "start_row": 100,
+            "row_count": 267,
+            "duration_nominal_s": 2.6666666666666665,
+            "start_nominal_s": 1.0,
+            "start_csv_s": 1.0,
+            "last_csv_s": 3.66,
+            "controller_mode": "geom"
+          },
+          {
+            "phase_id": 2,
+            "name": "hook_tip_lift",
+            "start_row": 367,
+            "row_count": 115,
+            "duration_nominal_s": 1.1428571428571428,
+            "start_nominal_s": 3.6666666666666665,
+            "start_csv_s": 3.67,
+            "last_csv_s": 4.8100000000000005,
+            "controller_mode": "geom_load0.100"
+          },
+          {
+            "phase_id": 3,
+            "name": "hook_tip_cruise",
+            "start_row": 482,
+            "row_count": 620,
+            "duration_nominal_s": 6.190000000000001,
+            "start_nominal_s": 4.809523809523809,
+            "start_csv_s": 4.82,
+            "last_csv_s": 11.01,
+            "controller_mode": "geom_load0.100"
+          }
+        ]
+      },
+      "capture": {
+        "row": 367,
+        "t_csv_s": 3.67,
+        "t_nominal_s": 3.6666666666666665,
+        "sampling_delay_s": 0.0033333333333334103,
+        "quad_position_enu_m": [
+          -0.04,
+          0.0010000000000000009,
+          0.638
+        ],
+        "quad_velocity_enu_mps": [
+          1.2864063340317544,
+          0.0,
+          6.24321219500068e-05
+        ],
+        "quad_acceleration_enu_mps2": [
+          20.923353148187008,
+          0.0,
+          0.03159242218192526
+        ],
+        "yaw_enu_rad": 0.0,
+        "hook_position_enu_m": [
+          -0.04,
+          -0.03,
+          0.129
+        ],
+        "hook_velocity_enu_mps": [
+          1.5,
+          0.0,
+          0.0
+        ],
+        "hook_acceleration_enu_mps2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "payload_hook_point_enu_m": [
+          -0.011,
+          0.0,
+          0.159
+        ],
+        "meaning": "Planned approach endpoint; actual first collision is not predicted or measured"
+      },
+      "full_peaks": {
+        "velocity_mps": {
+          "available": true,
+          "rows": 1102,
+          "axes": {
+            "x": {
+              "min": 0.0,
+              "max": 2.000000000000224,
+              "abs_peak": 2.000000000000224,
+              "signed_at_abs_peak": 2.000000000000224,
+              "row": 912,
+              "t_s": 9.120000000000001
+            },
+            "y": {
+              "min": 0.0,
+              "max": 0.0,
+              "abs_peak": 0.0,
+              "signed_at_abs_peak": 0.0,
+              "row": 0,
+              "t_s": 0.0
+            },
+            "z": {
+              "min": -0.00216310420721455,
+              "max": 0.5920865137067466,
+              "abs_peak": 0.5920865137067466,
+              "signed_at_abs_peak": 0.5920865137067466,
+              "row": 424,
+              "t_s": 4.24
+            }
+          },
+          "norm_peak": 2.000000000000224,
+          "norm_peak_row": 912,
+          "norm_peak_t_s": 9.120000000000001
+        },
+        "acceleration_mps2": {
+          "available": true,
+          "rows": 1102,
+          "axes": {
+            "x": {
+              "min": -33.45052702908635,
+              "max": 39.574950772523486,
+              "abs_peak": 39.574950772523486,
+              "signed_at_abs_peak": 39.574950772523486,
+              "row": 482,
+              "t_s": 4.82
+            },
+            "y": {
+              "min": 0.0,
+              "max": 0.0,
+              "abs_peak": 0.0,
+              "signed_at_abs_peak": 0.0,
+              "row": 0,
+              "t_s": 0.0
+            },
+            "z": {
+              "min": -1.5912777424087476,
+              "max": 1.5957476050082464,
+              "abs_peak": 1.5957476050082464,
+              "signed_at_abs_peak": 1.5957476050082464,
+              "row": 391,
+              "t_s": 3.91
+            }
+          },
+          "norm_peak": 39.574955105733046,
+          "norm_peak_row": 482,
+          "norm_peak_t_s": 4.82
+        },
+        "jerk_finite_difference_mps3": {
+          "available": true,
+          "rows": 1102,
+          "axes": {
+            "x": {
+              "min": -1978.7475386262165,
+              "max": 3651.2738900807058,
+              "abs_peak": 3651.2738900807058,
+              "signed_at_abs_peak": 3651.2738900807058,
+              "row": 481,
+              "t_s": 4.8100000000000005
+            },
+            "y": {
+              "min": 0.0,
+              "max": 0.0,
+              "abs_peak": 0.0,
+              "signed_at_abs_peak": 0.0,
+              "row": 0,
+              "t_s": 0.0
+            },
+            "z": {
+              "min": -7.187886764278993,
+              "max": 12.875886199414918,
+              "abs_peak": 12.875886199414918,
+              "signed_at_abs_peak": 12.875886199414918,
+              "row": 369,
+              "t_s": 3.69
+            }
+          },
+          "norm_peak": 3651.286151240267,
+          "norm_peak_row": 481,
+          "norm_peak_t_s": 4.8100000000000005
+        }
+      },
+      "precontact_peaks": {
+        "velocity_mps": {
+          "available": true,
+          "rows": 368,
+          "axes": {
+            "x": {
+              "min": 0.0,
+              "max": 1.4352765004077395,
+              "abs_peak": 1.4352765004077395,
+              "signed_at_abs_peak": 1.4352765004077395,
+              "row": 363,
+              "t_s": 3.63
+            },
+            "y": {
+              "min": 0.0,
+              "max": 0.0,
+              "abs_peak": 0.0,
+              "signed_at_abs_peak": 0.0,
+              "row": 0,
+              "t_s": 0.0
+            },
+            "z": {
+              "min": -0.00216310420721455,
+              "max": 0.2586810082799984,
+              "abs_peak": 0.2586810082799984,
+              "signed_at_abs_peak": 0.2586810082799984,
+              "row": 50,
+              "t_s": 0.5
+            }
+          },
+          "norm_peak": 1.4352765312665172,
+          "norm_peak_row": 363,
+          "norm_peak_t_s": 3.63
+        },
+        "acceleration_mps2": {
+          "available": true,
+          "rows": 368,
+          "axes": {
+            "x": {
+              "min": -11.980435969063862,
+              "max": 20.923353148187008,
+              "abs_peak": 20.923353148187008,
+              "signed_at_abs_peak": 20.923353148187008,
+              "row": 367,
+              "t_s": 3.67
+            },
+            "y": {
+              "min": 0.0,
+              "max": 0.0,
+              "abs_peak": 0.0,
+              "signed_at_abs_peak": 0.0,
+              "row": 0,
+              "t_s": 0.0
+            },
+            "z": {
+              "min": -0.7957576799999533,
+              "max": 0.7957576799999533,
+              "abs_peak": 0.7957576799999533,
+              "signed_at_abs_peak": 0.7957576799999533,
+              "row": 21,
+              "t_s": 0.21
+            }
+          },
+          "norm_peak": 20.92337699906223,
+          "norm_peak_row": 367,
+          "norm_peak_t_s": 3.67
+        },
+        "jerk_finite_difference_mps3": {
+          "available": true,
+          "rows": 368,
+          "axes": {
+            "x": {
+              "min": -598.8405708105125,
+              "max": 1645.1894558625947,
+              "abs_peak": 1645.1894558625947,
+              "signed_at_abs_peak": 1645.1894558625947,
+              "row": 366,
+              "t_s": 3.66
+            },
+            "y": {
+              "min": 0.0,
+              "max": 0.0,
+              "abs_peak": 0.0,
+              "signed_at_abs_peak": 0.0,
+              "row": 0,
+              "t_s": 0.0
+            },
+            "z": {
+              "min": -4.135031999988322,
+              "max": 7.083588122375189,
+              "abs_peak": 7.083588122375189,
+              "signed_at_abs_peak": 7.083588122375189,
+              "row": 98,
+              "t_s": 0.98
+            }
+          },
+          "norm_peak": 1645.1906492074422,
+          "norm_peak_row": 366,
+          "norm_peak_t_s": 3.66
+        }
+      },
+      "quad_boundary_states": null,
+      "capture_target_delta_from_legacy": {
+        "hook_position_enu_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hook_velocity_enu_mps": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hook_acceleration_enu_mps2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "payload_hook_point_enu_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "finite_difference_consistency": {
+        "velocity_from_position": {
+          "max_norm": 4.556346636343676e-13,
+          "max_abs_xyz": [
+            4.547473508864641e-13,
+            6.938893903907228e-18,
+            2.842170943040401e-14
+          ],
+          "rmse_xyz": [
+            5.39879742682242e-14,
+            3.029068518066944e-18,
+            4.278423848479144e-15
+          ]
+        },
+        "acceleration_from_velocity": {
+          "max_norm": 3.939965054160216e-12,
+          "max_abs_xyz": [
+            3.9399594697897555e-12,
+            0.0,
+            3.9968028886505635e-14
+          ],
+          "rmse_xyz": [
+            1.722121254971201e-13,
+            0.0,
+            6.725888528836602e-15
+          ]
+        }
+      },
+      "xyz_range_m": {
+        "min": [
+          -2.04,
+          0.0010000000000000009,
+          0.5
+        ],
+        "max": [
+          14.339999999999998,
+          0.0010000000000000009,
+          1.0
+        ]
+      }
+    },
+    "revised_success": {
+      "sampling": {
+        "dt_s": 0.01,
+        "clock": "global index * dt",
+        "rows": 1102,
+        "end_csv_s": 11.01,
+        "total_nominal_duration_s": 11.010000000000002,
+        "phases": [
+          {
+            "phase_id": 0,
+            "name": "hook_tip_takeoff",
+            "start_row": 0,
+            "row_count": 100,
+            "duration_nominal_s": 1.0,
+            "start_nominal_s": 0.0,
+            "start_csv_s": 0.0,
+            "last_csv_s": 0.99,
+            "controller_mode": "geom"
+          },
+          {
+            "phase_id": 1,
+            "name": "hook_tip_approach",
+            "start_row": 100,
+            "row_count": 267,
+            "duration_nominal_s": 2.67,
+            "start_nominal_s": 1.0,
+            "start_csv_s": 1.0,
+            "last_csv_s": 3.66,
+            "controller_mode": "geom"
+          },
+          {
+            "phase_id": 2,
+            "name": "hook_tip_lift",
+            "start_row": 367,
+            "row_count": 115,
+            "duration_nominal_s": 1.1500000000000001,
+            "start_nominal_s": 3.67,
+            "start_csv_s": 3.67,
+            "last_csv_s": 4.8100000000000005,
+            "controller_mode": "geom_load0.100"
+          },
+          {
+            "phase_id": 3,
+            "name": "hook_tip_cruise",
+            "start_row": 482,
+            "row_count": 620,
+            "duration_nominal_s": 6.19,
+            "start_nominal_s": 4.82,
+            "start_csv_s": 4.82,
+            "last_csv_s": 11.01,
+            "controller_mode": "geom_load0.100"
+          }
+        ],
+        "timing_mode": "grid_aligned",
+        "legacy_nominal_durations_s": [
+          1.0,
+          2.6666666666666665,
+          1.1428571428571428,
+          6.190000000000001
+        ],
+        "duration_changes_s": [
+          0.0,
+          0.0033333333333334103,
+          0.0071428571428573395,
+          -8.881784197001252e-16
+        ]
+      },
+      "capture": {
+        "row": 367,
+        "t_csv_s": 3.67,
+        "t_nominal_s": 3.67,
+        "sampling_delay_s": 0.0,
+        "legacy_t_nominal_s": 3.6666666666666665,
+        "legacy_t_csv_s": 3.67,
+        "quad_position_enu_m": [
+          -0.04,
+          0.0010000000000000009,
+          0.638
+        ],
+        "quad_velocity_enu_mps": [
+          1.5,
+          0.0,
+          0.0
+        ],
+        "quad_acceleration_enu_mps2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "yaw_enu_rad": 0.0,
+        "hook_position_enu_m": [
+          -0.04,
+          -0.03,
+          0.129
+        ],
+        "hook_velocity_enu_mps": [
+          1.5,
+          0.0,
+          0.0
+        ],
+        "hook_acceleration_enu_mps2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "payload_hook_point_enu_m": [
+          -0.011,
+          0.0,
+          0.159
+        ],
+        "meaning": "Planned endpoint, not a measured physical impact state"
+      },
+      "full_peaks": {
+        "velocity_mps": {
+          "available": true,
+          "rows": 1102,
+          "axes": {
+            "x": {
+              "min": 0.0,
+              "max": 2.000000000000002,
+              "abs_peak": 2.000000000000002,
+              "signed_at_abs_peak": 2.000000000000002,
+              "row": 724,
+              "t_s": 7.24
+            },
+            "y": {
+              "min": 0.0,
+              "max": 0.0,
+              "abs_peak": 0.0,
+              "signed_at_abs_peak": 0.0,
+              "row": 0,
+              "t_s": 0.0
+            },
+            "z": {
+              "min": -0.009480203253954043,
+              "max": 0.8314179573650919,
+              "abs_peak": 0.8314179573650919,
+              "signed_at_abs_peak": 0.8314179573650919,
+              "row": 424,
+              "t_s": 4.24
+            }
+          },
+          "norm_peak": 2.090724359635332,
+          "norm_peak_row": 427,
+          "norm_peak_t_s": 4.2700000000000005
+        },
+        "acceleration_mps2": {
+          "available": true,
+          "rows": 1102,
+          "axes": {
+            "x": {
+              "min": -2.584313046277553,
+              "max": 2.0659475138738745,
+              "abs_peak": 2.584313046277553,
+              "signed_at_abs_peak": -2.584313046277553,
+              "row": 439,
+              "t_s": 4.39
+            },
+            "y": {
+              "min": 0.0,
+              "max": 0.0,
+              "abs_peak": 0.0,
+              "signed_at_abs_peak": 0.0,
+              "row": 0,
+              "t_s": 0.0
+            },
+            "z": {
+              "min": -3.0898272807228393,
+              "max": 3.0296641718072803,
+              "abs_peak": 3.0898272807228393,
+              "signed_at_abs_peak": -3.0898272807228393,
+              "row": 447,
+              "t_s": 4.47
+            }
+          },
+          "norm_peak": 3.603595626348469,
+          "norm_peak_row": 440,
+          "norm_peak_t_s": 4.4
+        },
+        "jerk_finite_difference_mps3": {
+          "available": true,
+          "rows": 1102,
+          "axes": {
+            "x": {
+              "min": -30.643425251602643,
+              "max": 43.51632824458861,
+              "abs_peak": 43.51632824458861,
+              "signed_at_abs_peak": 43.51632824458861,
+              "row": 447,
+              "t_s": 4.47
+            },
+            "y": {
+              "min": 0.0,
+              "max": 0.0,
+              "abs_peak": 0.0,
+              "signed_at_abs_peak": 0.0,
+              "row": 0,
+              "t_s": 0.0
+            },
+            "z": {
+              "min": -24.06359484537708,
+              "max": 17.526821491694506,
+              "abs_peak": 24.06359484537708,
+              "signed_at_abs_peak": -24.06359484537708,
+              "row": 422,
+              "t_s": 4.22
+            }
+          },
+          "norm_peak": 43.51832091301377,
+          "norm_peak_row": 447,
+          "norm_peak_t_s": 4.47
+        },
+        "jerk_analytic_mps3": {
+          "available": true,
+          "rows": 1102,
+          "axes": {
+            "x": {
+              "min": -30.812313113199142,
+              "max": 43.8119838350291,
+              "abs_peak": 43.8119838350291,
+              "signed_at_abs_peak": 43.8119838350291,
+              "row": 447,
+              "t_s": 4.47
+            },
+            "y": {
+              "min": 0.0,
+              "max": 0.0,
+              "abs_peak": 0.0,
+              "signed_at_abs_peak": 0.0,
+              "row": 0,
+              "t_s": 0.0
+            },
+            "z": {
+              "min": -24.10331888070696,
+              "max": 17.574628139301417,
+              "abs_peak": 24.10331888070696,
+              "signed_at_abs_peak": -24.10331888070696,
+              "row": 422,
+              "t_s": 4.22
+            }
+          },
+          "norm_peak": 43.81417862002614,
+          "norm_peak_row": 447,
+          "norm_peak_t_s": 4.47
+        }
+      },
+      "precontact_peaks": {
+        "velocity_mps": {
+          "available": true,
+          "rows": 368,
+          "axes": {
+            "x": {
+              "min": 0.0,
+              "max": 1.5,
+              "abs_peak": 1.5,
+              "signed_at_abs_peak": 1.5,
+              "row": 367,
+              "t_s": 3.67
+            },
+            "y": {
+              "min": 0.0,
+              "max": 0.0,
+              "abs_peak": 0.0,
+              "signed_at_abs_peak": 0.0,
+              "row": 0,
+              "t_s": 0.0
+            },
+            "z": {
+              "min": -0.009480203253954043,
+              "max": 0.37357031250000017,
+              "abs_peak": 0.37357031250000017,
+              "signed_at_abs_peak": 0.37357031250000017,
+              "row": 50,
+              "t_s": 0.5
+            }
+          },
+          "norm_peak": 1.5,
+          "norm_peak_row": 367,
+          "norm_peak_t_s": 3.67
+        },
+        "acceleration_mps2": {
+          "available": true,
+          "rows": 368,
+          "axes": {
+            "x": {
+              "min": 0.0,
+              "max": 1.0698931269749927,
+              "abs_peak": 1.0698931269749927,
+              "signed_at_abs_peak": 1.0698931269749927,
+              "row": 234,
+              "t_s": 2.34
+            },
+            "y": {
+              "min": 0.0,
+              "max": 0.0,
+              "abs_peak": 0.0,
+              "signed_at_abs_peak": 0.0,
+              "row": 0,
+              "t_s": 0.0
+            },
+            "z": {
+              "min": -1.5540901363647641,
+              "max": 1.5540901363647628,
+              "abs_peak": 1.5540901363647641,
+              "signed_at_abs_peak": -1.5540901363647641,
+              "row": 67,
+              "t_s": 0.67
+            }
+          },
+          "norm_peak": 1.5540901363647641,
+          "norm_peak_row": 67,
+          "norm_peak_t_s": 0.67
+        },
+        "jerk_finite_difference_mps3": {
+          "available": true,
+          "rows": 368,
+          "axes": {
+            "x": {
+              "min": -1.0533304250129483,
+              "max": 1.056617188645042,
+              "abs_peak": 1.056617188645042,
+              "signed_at_abs_peak": 1.056617188645042,
+              "row": 171,
+              "t_s": 1.71
+            },
+            "y": {
+              "min": 0.0,
+              "max": 0.0,
+              "abs_peak": 0.0,
+              "signed_at_abs_peak": 0.0,
+              "row": 0,
+              "t_s": 0.0
+            },
+            "z": {
+              "min": -14.918918341274995,
+              "max": 8.832750661364301,
+              "abs_peak": 14.918918341274995,
+              "signed_at_abs_peak": -14.918918341274995,
+              "row": 50,
+              "t_s": 0.5
+            }
+          },
+          "norm_peak": 14.918918341274995,
+          "norm_peak_row": 50,
+          "norm_peak_t_s": 0.5
+        },
+        "jerk_analytic_mps3": {
+          "available": true,
+          "rows": 368,
+          "axes": {
+            "x": {
+              "min": -1.0533739083483864,
+              "max": 1.0566619038507468,
+              "abs_peak": 1.0566619038507468,
+              "signed_at_abs_peak": 1.0566619038507468,
+              "row": 171,
+              "t_s": 1.71
+            },
+            "y": {
+              "min": 0.0,
+              "max": 0.0,
+              "abs_peak": 0.0,
+              "signed_at_abs_peak": 0.0,
+              "row": 0,
+              "t_s": 0.0
+            },
+            "z": {
+              "min": -14.942812499999999,
+              "max": 8.85388265258788,
+              "abs_peak": 14.942812499999999,
+              "signed_at_abs_peak": -14.942812499999999,
+              "row": 50,
+              "t_s": 0.5
+            }
+          },
+          "norm_peak": 14.942812499999999,
+          "norm_peak_row": 50,
+          "norm_peak_t_s": 0.5
+        }
+      },
+      "quad_boundary_states": [
+        {
+          "t_s": 1.0,
+          "from_phase": "hook_tip_takeoff",
+          "to_phase": "hook_tip_approach",
+          "left": {
+            "hook_derivatives_0_to_5": [
+              [
+                -2.04,
+                -0.03,
+                0.129
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "cable_derivatives_0_to_3": [
+              [
+                -0.0,
+                -0.0,
+                -1.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ]
+            ],
+            "quad_derivatives_0_to_3": [
+              [
+                -2.04,
+                0.0010000000000000009,
+                0.638
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "right": {
+            "hook_derivatives_0_to_5": [
+              [
+                -2.04,
+                -0.03,
+                0.129
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "cable_derivatives_0_to_3": [
+              [
+                -0.0,
+                -0.0,
+                -1.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ]
+            ],
+            "quad_derivatives_0_to_3": [
+              [
+                -2.04,
+                0.0010000000000000009,
+                0.638
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "jump_norm_hook_0_to_5": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "jump_norm_quad_0_to_3": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t_s": 3.67,
+          "from_phase": "hook_tip_approach",
+          "to_phase": "hook_tip_lift",
+          "left": {
+            "hook_derivatives_0_to_5": [
+              [
+                -0.04,
+                -0.03,
+                0.129
+              ],
+              [
+                1.5,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "cable_derivatives_0_to_3": [
+              [
+                -0.0,
+                -0.0,
+                -1.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ]
+            ],
+            "quad_derivatives_0_to_3": [
+              [
+                -0.04,
+                0.0010000000000000009,
+                0.638
+              ],
+              [
+                1.5,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "right": {
+            "hook_derivatives_0_to_5": [
+              [
+                -0.04,
+                -0.03,
+                0.129
+              ],
+              [
+                1.5,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "cable_derivatives_0_to_3": [
+              [
+                -0.0,
+                -0.0,
+                -1.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ]
+            ],
+            "quad_derivatives_0_to_3": [
+              [
+                -0.04,
+                0.0010000000000000009,
+                0.638
+              ],
+              [
+                1.5,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "jump_norm_hook_0_to_5": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "jump_norm_quad_0_to_3": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t_s": 4.82,
+          "from_phase": "hook_tip_lift",
+          "to_phase": "hook_tip_cruise",
+          "left": {
+            "hook_derivatives_0_to_5": [
+              [
+                1.96,
+                -0.03,
+                0.491
+              ],
+              [
+                2.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "cable_derivatives_0_to_3": [
+              [
+                -0.0,
+                -0.0,
+                -1.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ]
+            ],
+            "quad_derivatives_0_to_3": [
+              [
+                1.96,
+                0.0010000000000000009,
+                1.0
+              ],
+              [
+                2.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "right": {
+            "hook_derivatives_0_to_5": [
+              [
+                1.96,
+                -0.03,
+                0.491
+              ],
+              [
+                2.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "cable_derivatives_0_to_3": [
+              [
+                -0.0,
+                -0.0,
+                -1.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ]
+            ],
+            "quad_derivatives_0_to_3": [
+              [
+                1.96,
+                0.0010000000000000009,
+                1.0
+              ],
+              [
+                2.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "jump_norm_hook_0_to_5": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "jump_norm_quad_0_to_3": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "capture_target_delta_from_legacy": {
+        "hook_position_enu_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hook_velocity_enu_mps": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hook_acceleration_enu_mps2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "payload_hook_point_enu_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "finite_difference_consistency": {
+        "velocity_from_position": {
+          "max_norm": 0.0007287542957845417,
+          "max_abs_xyz": [
+            0.0007287187423026253,
+            1.908195823574488e-15,
+            0.0004015232587756268
+          ],
+          "rmse_xyz": [
+            8.235793590251658e-05,
+            5.474788718697207e-16,
+            7.80409159273929e-05
+          ]
+        },
+        "acceleration_from_velocity": {
+          "max_norm": 0.014338449183591324,
+          "max_abs_xyz": [
+            0.014333253242731825,
+            0.0,
+            0.004832829812012385
+          ],
+          "rmse_xyz": [
+            0.0014243683567168948,
+            0.0,
+            0.0007512872208757557
+          ]
+        }
+      },
+      "xyz_range_m": {
+        "min": [
+          -2.040000000000002,
+          0.0009999999999999766,
+          0.5
+        ],
+        "max": [
+          14.34,
+          0.0010000000000000286,
+          1.0000000000000004
+        ]
+      },
+      "dense_per_phase_peaks": [
+        {
+          "name": "hook_tip_takeoff",
+          "acceleration_norm_mps2": 1.5547803857694071,
+          "jerk_norm_mps3": 14.942812499999999
+        },
+        {
+          "name": "hook_tip_approach",
+          "acceleration_norm_mps2": 1.0708175784591207,
+          "jerk_norm_mps3": 1.0568458623128938
+        },
+        {
+          "name": "hook_tip_lift",
+          "acceleration_norm_mps2": 3.6092162117003426,
+          "jerk_norm_mps3": 44.00568031700074
+        },
+        {
+          "name": "hook_tip_cruise",
+          "acceleration_norm_mps2": 6.3874288682033124e-15,
+          "jerk_norm_mps3": 1.6624171127330382e-14
+        }
+      ]
+    },
+    "revised_failure": {
+      "sampling": {
+        "dt_s": 0.01,
+        "clock": "global index * dt",
+        "rows": 835,
+        "end_csv_s": 8.34,
+        "total_nominal_duration_s": 8.34,
+        "phases": [
+          {
+            "phase_id": 0,
+            "name": "hook_tip_takeoff",
+            "start_row": 0,
+            "row_count": 100,
+            "duration_nominal_s": 1.0,
+            "start_nominal_s": 0.0,
+            "start_csv_s": 0.0,
+            "last_csv_s": 0.99,
+            "controller_mode": "geom"
+          },
+          {
+            "phase_id": 1,
+            "name": "hook_tip_approach",
+            "start_row": 100,
+            "row_count": 267,
+            "duration_nominal_s": 2.67,
+            "start_nominal_s": 1.0,
+            "start_csv_s": 1.0,
+            "last_csv_s": 3.66,
+            "controller_mode": "geom"
+          },
+          {
+            "phase_id": 2,
+            "name": "hook_tip_abort_decelerate",
+            "start_row": 367,
+            "row_count": 267,
+            "duration_nominal_s": 2.67,
+            "start_nominal_s": 3.67,
+            "start_csv_s": 3.67,
+            "last_csv_s": 6.33,
+            "controller_mode": "geom"
+          },
+          {
+            "phase_id": 3,
+            "name": "hook_tip_abort_hold",
+            "start_row": 634,
+            "row_count": 201,
+            "duration_nominal_s": 2.0,
+            "start_nominal_s": 6.34,
+            "start_csv_s": 6.34,
+            "last_csv_s": 8.34,
+            "controller_mode": "geom"
+          }
+        ],
+        "timing_mode": "grid_aligned",
+        "legacy_nominal_durations_s": [
+          1.0,
+          2.6666666666666665,
+          2.6666666666666665,
+          2.0
+        ],
+        "duration_changes_s": [
+          0.0,
+          0.0033333333333334103,
+          0.0033333333333334103,
+          0.0
+        ]
+      },
+      "capture": {
+        "row": 367,
+        "t_csv_s": 3.67,
+        "t_nominal_s": 3.67,
+        "sampling_delay_s": 0.0,
+        "legacy_t_nominal_s": 3.6666666666666665,
+        "legacy_t_csv_s": 3.67,
+        "quad_position_enu_m": [
+          -0.04,
+          0.0010000000000000009,
+          0.638
+        ],
+        "quad_velocity_enu_mps": [
+          1.5,
+          0.0,
+          0.0
+        ],
+        "quad_acceleration_enu_mps2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "yaw_enu_rad": 0.0,
+        "hook_position_enu_m": [
+          -0.04,
+          -0.03,
+          0.129
+        ],
+        "hook_velocity_enu_mps": [
+          1.5,
+          0.0,
+          0.0
+        ],
+        "hook_acceleration_enu_mps2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "payload_hook_point_enu_m": [
+          -0.011,
+          0.0,
+          0.159
+        ],
+        "meaning": "Planned endpoint, not a measured physical impact state"
+      },
+      "full_peaks": {
+        "velocity_mps": {
+          "available": true,
+          "rows": 835,
+          "axes": {
+            "x": {
+              "min": 0.0,
+              "max": 1.5,
+              "abs_peak": 1.5,
+              "signed_at_abs_peak": 1.5,
+              "row": 367,
+              "t_s": 3.67
+            },
+            "y": {
+              "min": 0.0,
+              "max": 0.0,
+              "abs_peak": 0.0,
+              "signed_at_abs_peak": 0.0,
+              "row": 0,
+              "t_s": 0.0
+            },
+            "z": {
+              "min": -0.009495158792842056,
+              "max": 0.37357031250000017,
+              "abs_peak": 0.37357031250000017,
+              "signed_at_abs_peak": 0.37357031250000017,
+              "row": 50,
+              "t_s": 0.5
+            }
+          },
+          "norm_peak": 1.5,
+          "norm_peak_row": 367,
+          "norm_peak_t_s": 3.67
+        },
+        "acceleration_mps2": {
+          "available": true,
+          "rows": 835,
+          "axes": {
+            "x": {
+              "min": -1.0698931269749918,
+              "max": 1.0698931269749927,
+              "abs_peak": 1.0698931269749927,
+              "signed_at_abs_peak": 1.0698931269749927,
+              "row": 234,
+              "t_s": 2.34
+            },
+            "y": {
+              "min": 0.0,
+              "max": 0.0,
+              "abs_peak": 0.0,
+              "signed_at_abs_peak": 0.0,
+              "row": 0,
+              "t_s": 0.0
+            },
+            "z": {
+              "min": -1.5540901363647641,
+              "max": 1.5540901363647628,
+              "abs_peak": 1.5540901363647641,
+              "signed_at_abs_peak": -1.5540901363647641,
+              "row": 67,
+              "t_s": 0.67
+            }
+          },
+          "norm_peak": 1.5540901363647641,
+          "norm_peak_row": 67,
+          "norm_peak_t_s": 0.67
+        },
+        "jerk_finite_difference_mps3": {
+          "available": true,
+          "rows": 835,
+          "axes": {
+            "x": {
+              "min": -1.0533304250129483,
+              "max": 1.056617188645042,
+              "abs_peak": 1.056617188645042,
+              "signed_at_abs_peak": 1.056617188645042,
+              "row": 171,
+              "t_s": 1.71
+            },
+            "y": {
+              "min": 0.0,
+              "max": 0.0,
+              "abs_peak": 0.0,
+              "signed_at_abs_peak": 0.0,
+              "row": 0,
+              "t_s": 0.0
+            },
+            "z": {
+              "min": -14.918918341274995,
+              "max": 8.832750661364301,
+              "abs_peak": 14.918918341274995,
+              "signed_at_abs_peak": -14.918918341274995,
+              "row": 50,
+              "t_s": 0.5
+            }
+          },
+          "norm_peak": 14.918918341274995,
+          "norm_peak_row": 50,
+          "norm_peak_t_s": 0.5
+        },
+        "jerk_analytic_mps3": {
+          "available": true,
+          "rows": 835,
+          "axes": {
+            "x": {
+              "min": -1.0533739083483864,
+              "max": 1.056661903850748,
+              "abs_peak": 1.056661903850748,
+              "signed_at_abs_peak": 1.056661903850748,
+              "row": 563,
+              "t_s": 5.63
+            },
+            "y": {
+              "min": 0.0,
+              "max": 0.0,
+              "abs_peak": 0.0,
+              "signed_at_abs_peak": 0.0,
+              "row": 0,
+              "t_s": 0.0
+            },
+            "z": {
+              "min": -14.942812499999999,
+              "max": 8.85388265258788,
+              "abs_peak": 14.942812499999999,
+              "signed_at_abs_peak": -14.942812499999999,
+              "row": 50,
+              "t_s": 0.5
+            }
+          },
+          "norm_peak": 14.942812499999999,
+          "norm_peak_row": 50,
+          "norm_peak_t_s": 0.5
+        }
+      },
+      "precontact_peaks": {
+        "velocity_mps": {
+          "available": true,
+          "rows": 368,
+          "axes": {
+            "x": {
+              "min": 0.0,
+              "max": 1.5,
+              "abs_peak": 1.5,
+              "signed_at_abs_peak": 1.5,
+              "row": 367,
+              "t_s": 3.67
+            },
+            "y": {
+              "min": 0.0,
+              "max": 0.0,
+              "abs_peak": 0.0,
+              "signed_at_abs_peak": 0.0,
+              "row": 0,
+              "t_s": 0.0
+            },
+            "z": {
+              "min": -0.009480203253954043,
+              "max": 0.37357031250000017,
+              "abs_peak": 0.37357031250000017,
+              "signed_at_abs_peak": 0.37357031250000017,
+              "row": 50,
+              "t_s": 0.5
+            }
+          },
+          "norm_peak": 1.5,
+          "norm_peak_row": 367,
+          "norm_peak_t_s": 3.67
+        },
+        "acceleration_mps2": {
+          "available": true,
+          "rows": 368,
+          "axes": {
+            "x": {
+              "min": 0.0,
+              "max": 1.0698931269749927,
+              "abs_peak": 1.0698931269749927,
+              "signed_at_abs_peak": 1.0698931269749927,
+              "row": 234,
+              "t_s": 2.34
+            },
+            "y": {
+              "min": 0.0,
+              "max": 0.0,
+              "abs_peak": 0.0,
+              "signed_at_abs_peak": 0.0,
+              "row": 0,
+              "t_s": 0.0
+            },
+            "z": {
+              "min": -1.5540901363647641,
+              "max": 1.5540901363647628,
+              "abs_peak": 1.5540901363647641,
+              "signed_at_abs_peak": -1.5540901363647641,
+              "row": 67,
+              "t_s": 0.67
+            }
+          },
+          "norm_peak": 1.5540901363647641,
+          "norm_peak_row": 67,
+          "norm_peak_t_s": 0.67
+        },
+        "jerk_finite_difference_mps3": {
+          "available": true,
+          "rows": 368,
+          "axes": {
+            "x": {
+              "min": -1.0533304250129483,
+              "max": 1.056617188645042,
+              "abs_peak": 1.056617188645042,
+              "signed_at_abs_peak": 1.056617188645042,
+              "row": 171,
+              "t_s": 1.71
+            },
+            "y": {
+              "min": 0.0,
+              "max": 0.0,
+              "abs_peak": 0.0,
+              "signed_at_abs_peak": 0.0,
+              "row": 0,
+              "t_s": 0.0
+            },
+            "z": {
+              "min": -14.918918341274995,
+              "max": 8.832750661364301,
+              "abs_peak": 14.918918341274995,
+              "signed_at_abs_peak": -14.918918341274995,
+              "row": 50,
+              "t_s": 0.5
+            }
+          },
+          "norm_peak": 14.918918341274995,
+          "norm_peak_row": 50,
+          "norm_peak_t_s": 0.5
+        },
+        "jerk_analytic_mps3": {
+          "available": true,
+          "rows": 368,
+          "axes": {
+            "x": {
+              "min": -1.0533739083483864,
+              "max": 1.0566619038507468,
+              "abs_peak": 1.0566619038507468,
+              "signed_at_abs_peak": 1.0566619038507468,
+              "row": 171,
+              "t_s": 1.71
+            },
+            "y": {
+              "min": 0.0,
+              "max": 0.0,
+              "abs_peak": 0.0,
+              "signed_at_abs_peak": 0.0,
+              "row": 0,
+              "t_s": 0.0
+            },
+            "z": {
+              "min": -14.942812499999999,
+              "max": 8.85388265258788,
+              "abs_peak": 14.942812499999999,
+              "signed_at_abs_peak": -14.942812499999999,
+              "row": 50,
+              "t_s": 0.5
+            }
+          },
+          "norm_peak": 14.942812499999999,
+          "norm_peak_row": 50,
+          "norm_peak_t_s": 0.5
+        }
+      },
+      "quad_boundary_states": [
+        {
+          "t_s": 1.0,
+          "from_phase": "hook_tip_takeoff",
+          "to_phase": "hook_tip_approach",
+          "left": {
+            "hook_derivatives_0_to_5": [
+              [
+                -2.04,
+                -0.03,
+                0.129
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "cable_derivatives_0_to_3": [
+              [
+                -0.0,
+                -0.0,
+                -1.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ]
+            ],
+            "quad_derivatives_0_to_3": [
+              [
+                -2.04,
+                0.0010000000000000009,
+                0.638
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "right": {
+            "hook_derivatives_0_to_5": [
+              [
+                -2.04,
+                -0.03,
+                0.129
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "cable_derivatives_0_to_3": [
+              [
+                -0.0,
+                -0.0,
+                -1.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ]
+            ],
+            "quad_derivatives_0_to_3": [
+              [
+                -2.04,
+                0.0010000000000000009,
+                0.638
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "jump_norm_hook_0_to_5": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "jump_norm_quad_0_to_3": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t_s": 3.67,
+          "from_phase": "hook_tip_approach",
+          "to_phase": "hook_tip_abort_decelerate",
+          "left": {
+            "hook_derivatives_0_to_5": [
+              [
+                -0.04,
+                -0.03,
+                0.129
+              ],
+              [
+                1.5,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "cable_derivatives_0_to_3": [
+              [
+                -0.0,
+                -0.0,
+                -1.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ]
+            ],
+            "quad_derivatives_0_to_3": [
+              [
+                -0.04,
+                0.0010000000000000009,
+                0.638
+              ],
+              [
+                1.5,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "right": {
+            "hook_derivatives_0_to_5": [
+              [
+                -0.04,
+                -0.03,
+                0.129
+              ],
+              [
+                1.5,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "cable_derivatives_0_to_3": [
+              [
+                -0.0,
+                -0.0,
+                -1.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ]
+            ],
+            "quad_derivatives_0_to_3": [
+              [
+                -0.04,
+                0.0010000000000000009,
+                0.638
+              ],
+              [
+                1.5,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "jump_norm_hook_0_to_5": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "jump_norm_quad_0_to_3": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t_s": 6.34,
+          "from_phase": "hook_tip_abort_decelerate",
+          "to_phase": "hook_tip_abort_hold",
+          "left": {
+            "hook_derivatives_0_to_5": [
+              [
+                1.96,
+                -0.03,
+                0.129
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "cable_derivatives_0_to_3": [
+              [
+                -0.0,
+                -0.0,
+                -1.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ]
+            ],
+            "quad_derivatives_0_to_3": [
+              [
+                1.96,
+                0.0010000000000000009,
+                0.638
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "right": {
+            "hook_derivatives_0_to_5": [
+              [
+                1.96,
+                -0.03,
+                0.129
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "cable_derivatives_0_to_3": [
+              [
+                -0.0,
+                -0.0,
+                -1.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                -0.0
+              ]
+            ],
+            "quad_derivatives_0_to_3": [
+              [
+                1.96,
+                0.0010000000000000009,
+                0.638
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "jump_norm_hook_0_to_5": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "jump_norm_quad_0_to_3": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "capture_target_delta_from_legacy": {
+        "hook_position_enu_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hook_velocity_enu_mps": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hook_acceleration_enu_mps2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "payload_hook_point_enu_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "finite_difference_consistency": {
+        "velocity_from_position": {
+          "max_norm": 0.00024892736664849924,
+          "max_abs_xyz": [
+            1.7610808152518365e-05,
+            2.248201624865942e-15,
+            0.00024892736664849924
+          ],
+          "rmse_xyz": [
+            1.135948349995868e-05,
+            4.67790638358929e-16,
+            4.366496896523716e-05
+          ]
+        },
+        "acceleration_from_velocity": {
+          "max_norm": 0.0021729435388979645,
+          "max_abs_xyz": [
+            0.00013583022338744128,
+            0.0,
+            0.0021729435388979645
+          ],
+          "rmse_xyz": [
+            3.0273104368589166e-05,
+            0.0,
+            0.0004407952142897417
+          ]
+        }
+      },
+      "xyz_range_m": {
+        "min": [
+          -2.040000000000002,
+          0.0009999999999999766,
+          0.5
+        ],
+        "max": [
+          1.9600000000000004,
+          0.0010000000000000286,
+          0.6380000000000001
+        ]
+      },
+      "dense_per_phase_peaks": [
+        {
+          "name": "hook_tip_takeoff",
+          "acceleration_norm_mps2": 1.5547803857694071,
+          "jerk_norm_mps3": 14.942812499999999
+        },
+        {
+          "name": "hook_tip_approach",
+          "acceleration_norm_mps2": 1.0708175784591207,
+          "jerk_norm_mps3": 1.0568458623128938
+        },
+        {
+          "name": "hook_tip_abort_decelerate",
+          "acceleration_norm_mps2": 1.070817578459121,
+          "jerk_norm_mps3": 1.0568458623128938
+        },
+        {
+          "name": "hook_tip_abort_hold",
+          "acceleration_norm_mps2": 0.0,
+          "jerk_norm_mps3": 0.0
+        }
+      ]
+    }
+  },
+  "legacy_analytic_boundaries_by_mode": {
+    "position": [
+      {
+        "t_nominal_s": 1.0,
+        "from_phase": "hook_tip_takeoff",
+        "to_phase": "hook_tip_approach",
+        "left": {
+          "hook_derivatives_0_to_5": [
+            [
+              -2.04,
+              -0.03,
+              0.129
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              8.280000000000001
+            ],
+            [
+              0.0,
+              0.0,
+              49.68000000000001
+            ],
+            [
+              0.0,
+              0.0,
+              99.36000000000001
+            ]
+          ],
+          "quad_derivatives_0_to_3": [
+            [
+              -2.04,
+              0.0010000000000000009,
+              0.638
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              -3.686710015309796e-16
+            ],
+            [
+              0.0,
+              0.0,
+              8.280000000000003
+            ]
+          ],
+          "cable_derivatives_0_to_3": [
+            [
+              -0.0,
+              -0.0,
+              -1.0
+            ],
+            [
+              -0.0,
+              -0.0,
+              -0.0
+            ],
+            [
+              -0.0,
+              -0.0,
+              7.243045216718656e-16
+            ],
+            [
+              -0.0,
+              -0.0,
+              -2.8972180866874623e-15
+            ]
+          ]
+        },
+        "right": {
+          "hook_derivatives_0_to_5": [
+            [
+              -2.04,
+              -0.03,
+              0.129
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              6.328125,
+              0.0,
+              0.0
+            ],
+            [
+              -14.23828125,
+              0.0,
+              0.0
+            ],
+            [
+              10.6787109375,
+              0.0,
+              0.0
+            ]
+          ],
+          "quad_derivatives_0_to_3": [
+            [
+              -2.04,
+              0.0010000000000000009,
+              0.638
+            ],
+            [
+              0.3283400229357798,
+              0.0,
+              0.0
+            ],
+            [
+              -0.7387650516055045,
+              0.0,
+              -0.211801906996991
+            ],
+            [
+              6.472318378087818,
+              0.0,
+              1.4296628722296891
+            ]
+          ],
+          "cable_derivatives_0_to_3": [
+            [
+              -0.0,
+              -0.0,
+              -1.0
+            ],
+            [
+              -0.6450688073394495,
+              -0.0,
+              -0.0
+            ],
+            [
+              1.4514048165137614,
+              -0.0,
+              0.41611376620233986
+            ],
+            [
+              -0.28328757974031127,
+              -0.0,
+              -2.808767921865794
+            ]
+          ]
+        },
+        "jump_norm_hook_0_to_5": [
+          0.0,
+          0.0,
+          0.0,
+          10.42130347008593,
+          51.6800837165934,
+          99.93219935179394
+        ],
+        "jump_norm_cable_0_to_3": [
+          0.0,
+          0.6450688073394495,
+          1.5098763551438377,
+          2.8230177278468154
+        ],
+        "jump_norm_quad_0_to_3": [
+          0.0,
+          0.3283400229357798,
+          0.7685270647682134,
+          9.424331485651477
+        ]
+      },
+      {
+        "t_nominal_s": 3.6666666666666665,
+        "from_phase": "hook_tip_approach",
+        "to_phase": "hook_tip_lift",
+        "left": {
+          "hook_derivatives_0_to_5": [
+            [
+              -0.04,
+              -0.03,
+              0.129
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              6.328125,
+              0.0,
+              0.0
+            ],
+            [
+              14.23828125,
+              0.0,
+              0.0
+            ],
+            [
+              10.6787109375,
+              0.0,
+              0.0
+            ]
+          ],
+          "quad_derivatives_0_to_3": [
+            [
+              -0.04,
+              0.0010000000000000009,
+              0.638
+            ],
+            [
+              0.3283400229357798,
+              0.0,
+              0.0
+            ],
+            [
+              0.7387650516055045,
+              0.0,
+              -0.211801906996991
+            ],
+            [
+              6.472318378087818,
+              0.0,
+              -1.4296628722296891
+            ]
+          ],
+          "cable_derivatives_0_to_3": [
+            [
+              -0.0,
+              -0.0,
+              -1.0
+            ],
+            [
+              -0.6450688073394495,
+              -0.0,
+              -0.0
+            ],
+            [
+              -1.4514048165137614,
+              -0.0,
+              0.41611376620233986
+            ],
+            [
+              -0.28328757974031127,
+              -0.0,
+              2.808767921865794
+            ]
+          ]
+        },
+        "right": {
+          "hook_derivatives_0_to_5": [
+            [
+              -0.04,
+              -0.03,
+              0.129
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              43.640625000000014,
+              0.0,
+              14.550703125000004
+            ],
+            [
+              -196.95703125000009,
+              0.0,
+              -76.39119140625002
+            ],
+            [
+              316.53808593750017,
+              0.0,
+              133.68458496093754
+            ]
+          ],
+          "quad_derivatives_0_to_3": [
+            [
+              -0.04,
+              0.0010000000000000009,
+              0.638
+            ],
+            [
+              2.26433008409786,
+              0.0,
+              0.0
+            ],
+            [
+              -16.936423911078343,
+              0.0,
+              -10.07306626670063
+            ],
+            [
+              53.892246883587916,
+              0.0,
+              240.58009907130076
+            ]
+          ],
+          "cable_derivatives_0_to_3": [
+            [
+              -0.0,
+              -0.0,
+              -1.0
+            ],
+            [
+              -4.448585626911316,
+              -0.0,
+              -0.0
+            ],
+            [
+              33.27391731056649,
+              -0.0,
+              19.789914079961946
+            ],
+            [
+              -20.14071096972083,
+              -0.0,
+              -444.0656108964651
+            ]
+          ]
+        },
+        "jump_norm_hook_0_to_5": [
+          0.0,
+          0.0,
+          0.0,
+          40.0492898524042,
+          224.58645138662976,
+          333.7986302122417
+        ],
+        "jump_norm_cable_0_to_3": [
+          0.0,
+          3.8035168195718665,
+          39.76420671190261,
+          447.3153559939096
+        ],
+        "jump_norm_quad_0_to_3": [
+          0.0,
+          1.9359900611620802,
+          20.23998121635843,
+          246.61178904389593
+        ]
+      },
+      {
+        "t_nominal_s": 4.809523809523809,
+        "from_phase": "hook_tip_lift",
+        "to_phase": "hook_tip_cruise",
+        "left": {
+          "hook_derivatives_0_to_5": [
+            [
+              1.96,
+              -0.03,
+              0.491
+            ],
+            [
+              2.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              25.26562500000001,
+              0.0,
+              14.550703125000004
+            ],
+            [
+              164.80078125000009,
+              0.0,
+              76.39119140625002
+            ],
+            [
+              316.53808593750017,
+              0.0,
+              133.68458496093754
+            ]
+          ],
+          "quad_derivatives_0_to_3": [
+            [
+              1.96,
+              0.0010000000000000009,
+              1.0
+            ],
+            [
+              3.310927943425077,
+              0.0,
+              0.0
+            ],
+            [
+              4.6619521926768455,
+              0.0,
+              -3.3762909093373317
+            ],
+            [
+              -35.76684224059139,
+              0.0,
+              -21.46982772151405
+            ]
+          ],
+          "cable_derivatives_0_to_3": [
+            [
+              -0.0,
+              -0.0,
+              -1.0
+            ],
+            [
+              -2.5754969418960254,
+              -0.0,
+              -0.0
+            ],
+            [
+              -9.159041635907359,
+              -0.0,
+              6.633184497715779
+            ],
+            [
+              119.90661540391237,
+              -0.0,
+              70.76725117193331
+            ]
+          ]
+        },
+        "right": {
+          "hook_derivatives_0_to_5": [
+            [
+              1.96,
+              -0.03,
+              0.491
+            ],
+            [
+              2.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              -3.4770439307502256e-16,
+              0.0,
+              0.0
+            ],
+            [
+              -4.4937562917611985e-17,
+              0.0,
+              0.0
+            ],
+            [
+              8.348658700364095e-17,
+              0.0,
+              0.0
+            ]
+          ],
+          "quad_derivatives_0_to_3": [
+            [
+              1.96,
+              0.0010000000000000009,
+              1.0
+            ],
+            [
+              2.0,
+              0.0,
+              0.0
+            ],
+            [
+              -2.3316227854296126e-18,
+              0.0,
+              -6.394404759389451e-34
+            ],
+            [
+              -3.433726221489417e-16,
+              0.0,
+              -2.47925224919785e-34
+            ]
+          ],
+          "cable_derivatives_0_to_3": [
+            [
+              -0.0,
+              -0.0,
+              -1.0
+            ],
+            [
+              3.5443872892458974e-17,
+              -0.0,
+              -0.0
+            ],
+            [
+              4.580791326973699e-18,
+              -0.0,
+              1.2562681256167881e-33
+            ],
+            [
+              -8.510355453989903e-18,
+              -0.0,
+              4.870829566204027e-34
+            ]
+          ]
+        },
+        "jump_norm_hook_0_to_5": [
+          0.0,
+          0.0,
+          0.0,
+          29.15604170789496,
+          181.64501541489298,
+          343.6101397007288
+        ],
+        "jump_norm_cable_0_to_3": [
+          0.0,
+          2.5754969418960254,
+          11.308721425033932,
+          139.23218110786476
+        ],
+        "jump_norm_quad_0_to_3": [
+          0.0,
+          1.3109279434250771,
+          5.756139205342271,
+          41.71595026191835
+        ]
+      }
+    ],
+    "position_velocity": [
+      {
+        "t_nominal_s": 1.0,
+        "from_phase": "hook_tip_takeoff",
+        "to_phase": "hook_tip_approach",
+        "left": {
+          "hook_derivatives_0_to_5": [
+            [
+              -2.04,
+              -0.03,
+              0.129
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              -0.8280000000000001
+            ],
+            [
+              0.0,
+              0.0,
+              -1.6560000000000001
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "quad_derivatives_0_to_3": [
+            [
+              -2.04,
+              0.0010000000000000009,
+              0.638
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              -0.8280000000000001
+            ],
+            [
+              0.0,
+              0.0,
+              -1.6560000000000001
+            ]
+          ],
+          "cable_derivatives_0_to_3": [
+            [
+              -0.0,
+              -0.0,
+              -1.0
+            ],
+            [
+              -0.0,
+              -0.0,
+              -0.0
+            ],
+            [
+              -0.0,
+              -0.0,
+              -0.0
+            ],
+            [
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          ]
+        },
+        "right": {
+          "hook_derivatives_0_to_5": [
+            [
+              -2.04,
+              -0.03,
+              0.129
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.5625,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "quad_derivatives_0_to_3": [
+            [
+              -2.010862080883481,
+              0.0010000000000000009,
+              0.6371653093920906
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.5625,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "cable_derivatives_0_to_3": [
+            [
+              -0.057245420661137435,
+              -0.0,
+              -0.9983601363302369
+            ],
+            [
+              -0.0,
+              -0.0,
+              -0.0
+            ],
+            [
+              -0.0,
+              -0.0,
+              -0.0
+            ],
+            [
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          ]
+        },
+        "jump_norm_hook_0_to_5": [
+          0.0,
+          0.0,
+          1.0009946303552282,
+          1.6560000000000001,
+          0.0,
+          0.0
+        ],
+        "jump_norm_cable_0_to_3": [
+          0.057268903774439314,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "jump_norm_quad_0_to_3": [
+          0.02914987202118952,
+          0.0,
+          1.0009946303552282,
+          1.6560000000000001
+        ]
+      },
+      {
+        "t_nominal_s": 3.6666666666666665,
+        "from_phase": "hook_tip_approach",
+        "to_phase": "hook_tip_lift",
+        "left": {
+          "hook_derivatives_0_to_5": [
+            [
+              -0.04,
+              -0.03,
+              0.129
+            ],
+            [
+              1.5,
+              0.0,
+              0.0
+            ],
+            [
+              0.5625,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "quad_derivatives_0_to_3": [
+            [
+              -0.010862080883481045,
+              0.0010000000000000009,
+              0.6371653093920906
+            ],
+            [
+              1.5,
+              0.0,
+              0.0
+            ],
+            [
+              0.5625,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "cable_derivatives_0_to_3": [
+            [
+              -0.057245420661137435,
+              -0.0,
+              -0.9983601363302369
+            ],
+            [
+              -0.0,
+              -0.0,
+              -0.0
+            ],
+            [
+              -0.0,
+              -0.0,
+              -0.0
+            ],
+            [
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          ]
+        },
+        "right": {
+          "hook_derivatives_0_to_5": [
+            [
+              -0.04,
+              -0.03,
+              0.129
+            ],
+            [
+              1.5,
+              0.0,
+              0.0
+            ],
+            [
+              0.4375,
+              0.0,
+              1.6629375
+            ],
+            [
+              0.0,
+              0.0,
+              -2.910140625
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "quad_derivatives_0_to_3": [
+            [
+              -0.020604290163050782,
+              0.0010000000000000009,
+              0.6376303239484654
+            ],
+            [
+              1.5049126289038508,
+              0.0,
+              -0.00018733433747330377
+            ],
+            [
+              0.4399867742271551,
+              0.0,
+              1.662795153457075
+            ],
+            [
+              0.0018868329313053444,
+              0.0,
+              -2.9102847891534465
+            ]
+          ],
+          "cable_derivatives_0_to_3": [
+            [
+              -0.03810552030834817,
+              -0.0,
+              -0.9992737209203642
+            ],
+            [
+              -0.009651530262968128,
+              -0.0,
+              0.0003680438850163139
+            ],
+            [
+              -0.004885607518968728,
+              -0.0,
+              0.00027965921989185
+            ],
+            [
+              -0.003706940925943702,
+              -0.0,
+              0.0002832301639424743
+            ]
+          ]
+        },
+        "jump_norm_hook_0_to_5": [
+          0.0,
+          0.0,
+          1.6676288942406372,
+          2.910140625,
+          0.0,
+          0.0
+        ],
+        "jump_norm_cable_0_to_3": [
+          0.019161691530708364,
+          0.009658545062186516,
+          0.004893605021727264,
+          0.003717745332080081
+        ],
+        "jump_norm_quad_0_to_3": [
+          0.00975330098913056,
+          0.004916199436652962,
+          1.667302375950327,
+          2.910285400801171
+        ]
+      },
+      {
+        "t_nominal_s": 4.809523809523809,
+        "from_phase": "hook_tip_lift",
+        "to_phase": "hook_tip_cruise",
+        "left": {
+          "hook_derivatives_0_to_5": [
+            [
+              1.96,
+              -0.03,
+              0.491
+            ],
+            [
+              2.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.4375,
+              0.0,
+              -1.6629375
+            ],
+            [
+              0.0,
+              0.0,
+              -2.910140625
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "quad_derivatives_0_to_3": [
+            [
+              1.9872941453303328,
+              0.0010000000000000009,
+              0.9992676751778403
+            ],
+            [
+              2.0097214678276147,
+              0.0,
+              -0.000522046096317741
+            ],
+            [
+              0.44441508523295886,
+              0.0,
+              -1.6634953179058325
+            ],
+            [
+              0.007367584516683805,
+              0.0,
+              -2.91093477323739
+            ]
+          ],
+          "cable_derivatives_0_to_3": [
+            [
+              -0.05362307530517266,
+              -0.0,
+              -0.998561247893596
+            ],
+            [
+              -0.01909915093833943,
+              -0.0,
+              0.0010256308375594125
+            ],
+            [
+              -0.01358562914137297,
+              -0.0,
+              0.001095909441714163
+            ],
+            [
+              -0.014474625769516317,
+              -0.0,
+              0.001560212647131481
+            ]
+          ]
+        },
+        "right": {
+          "hook_derivatives_0_to_5": [
+            [
+              1.96,
+              -0.03,
+              0.491
+            ],
+            [
+              2.0,
+              0.0,
+              0.0
+            ],
+            [
+              -7.174300643781301e-17,
+              0.0,
+              0.0
+            ],
+            [
+              1.1590146435834087e-17,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "quad_derivatives_0_to_3": [
+            [
+              1.96,
+              0.0010000000000000009,
+              1.0
+            ],
+            [
+              2.0,
+              0.0,
+              4.397929495624525e-36
+            ],
+            [
+              -7.174300643781301e-17,
+              0.0,
+              -7.104894177099394e-37
+            ],
+            [
+              1.1590146435834087e-17,
+              0.0,
+              -5.52497864406301e-71
+            ]
+          ],
+          "cable_derivatives_0_to_3": [
+            [
+              7.313252440144037e-18,
+              -0.0,
+              -1.0
+            ],
+            [
+              -1.1814624297486327e-18,
+              -0.0,
+              -8.640332997297692e-36
+            ],
+            [
+              -3.062468645047385e-53,
+              -0.0,
+              1.395853472907543e-36
+            ],
+            [
+              4.947445307023239e-54,
+              -0.0,
+              1.085457493922006e-70
+            ]
+          ]
+        },
+        "jump_norm_hook_0_to_5": [
+          0.0,
+          0.0,
+          1.7195253353487554,
+          2.910140625,
+          0.0,
+          0.0
+        ],
+        "jump_norm_cable_0_to_3": [
+          0.05364237329581811,
+          0.019126669474334123,
+          0.013629759230131716,
+          0.01455847020369293
+        ],
+        "jump_norm_quad_0_to_3": [
+          0.027303968007571344,
+          0.009735474762436037,
+          1.7218366475009308,
+          2.910944096911554
+        ]
+      }
+    ],
+    "position_velocity_acceleration": [
+      {
+        "t_nominal_s": 1.0,
+        "from_phase": "hook_tip_takeoff",
+        "to_phase": "hook_tip_approach",
+        "left": {
+          "hook_derivatives_0_to_5": [
+            [
+              -2.04,
+              -0.03,
+              0.129
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              8.280000000000001
+            ],
+            [
+              0.0,
+              0.0,
+              49.68000000000001
+            ],
+            [
+              0.0,
+              0.0,
+              99.36000000000001
+            ]
+          ],
+          "quad_derivatives_0_to_3": [
+            [
+              -2.04,
+              0.0010000000000000009,
+              0.638
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              -3.686710015309796e-16
+            ],
+            [
+              0.0,
+              0.0,
+              8.280000000000003
+            ]
+          ],
+          "cable_derivatives_0_to_3": [
+            [
+              -0.0,
+              -0.0,
+              -1.0
+            ],
+            [
+              -0.0,
+              -0.0,
+              -0.0
+            ],
+            [
+              -0.0,
+              -0.0,
+              7.243045216718656e-16
+            ],
+            [
+              -0.0,
+              -0.0,
+              -2.8972180866874623e-15
+            ]
+          ]
+        },
+        "right": {
+          "hook_derivatives_0_to_5": [
+            [
+              -2.04,
+              -0.03,
+              0.129
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.265625,
+              0.0,
+              0.0
+            ],
+            [
+              -0.9492187499999999,
+              0.0,
+              0.0
+            ],
+            [
+              -2.498001805406602e-16,
+              0.0,
+              0.0
+            ]
+          ],
+          "quad_derivatives_0_to_3": [
+            [
+              -2.04,
+              0.0010000000000000009,
+              0.638
+            ],
+            [
+              0.06566800458715596,
+              0.0,
+              0.0
+            ],
+            [
+              -0.04925100344036696,
+              0.0,
+              -0.008472076279879639
+            ],
+            [
+              1.2623459567150694,
+              0.0,
+              0.019062171629729185
+            ]
+          ],
+          "cable_derivatives_0_to_3": [
+            [
+              -0.0,
+              -0.0,
+              -1.0
+            ],
+            [
+              -0.1290137614678899,
+              -0.0,
+              -0.0
+            ],
+            [
+              0.09676032110091741,
+              -0.0,
+              0.016644550648093594
+            ],
+            [
+              0.006442128261160103,
+              -0.0,
+              -0.03745023895821058
+            ]
+          ]
+        },
+        "jump_norm_hook_0_to_5": [
+          0.0,
+          0.0,
+          0.0,
+          8.376168971589877,
+          49.68906737135798,
+          99.36000000000001
+        ],
+        "jump_norm_cable_0_to_3": [
+          0.0,
+          0.1290137614678899,
+          0.09818146874960454,
+          0.03800028176948289
+        ],
+        "jump_norm_quad_0_to_3": [
+          0.0,
+          0.06566800458715596,
+          0.0499743675935487,
+          8.356830207598684
+        ]
+      },
+      {
+        "t_nominal_s": 3.6666666666666665,
+        "from_phase": "hook_tip_approach",
+        "to_phase": "hook_tip_lift",
+        "left": {
+          "hook_derivatives_0_to_5": [
+            [
+              -0.04,
+              -0.03,
+              0.129
+            ],
+            [
+              1.5,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              -1.2656250000000004,
+              0.0,
+              0.0
+            ],
+            [
+              -0.9492187500000006,
+              0.0,
+              0.0
+            ],
+            [
+              -2.498001805406602e-16,
+              0.0,
+              0.0
+            ]
+          ],
+          "quad_derivatives_0_to_3": [
+            [
+              -0.04,
+              0.0010000000000000009,
+              0.638
+            ],
+            [
+              1.434331995412844,
+              0.0,
+              0.0
+            ],
+            [
+              -0.049251003440366994,
+              0.0,
+              -0.008472076279879644
+            ],
+            [
+              -1.2623459567150699,
+              0.0,
+              -0.019062171629729206
+            ]
+          ],
+          "cable_derivatives_0_to_3": [
+            [
+              -0.0,
+              -0.0,
+              -1.0
+            ],
+            [
+              0.12901376146788995,
+              -0.0,
+              -0.0
+            ],
+            [
+              0.09676032110091748,
+              -0.0,
+              0.016644550648093604
+            ],
+            [
+              -0.006442128261160059,
+              -0.0,
+              0.03745023895821062
+            ]
+          ]
+        },
+        "right": {
+          "hook_derivatives_0_to_5": [
+            [
+              -0.04,
+              -0.03,
+              0.129
+            ],
+            [
+              1.5,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              2.2968750000000147,
+              0.0,
+              14.550703125000004
+            ],
+            [
+              -4.019531250000058,
+              0.0,
+              -76.39119140625002
+            ],
+            [
+              9.015010959956271e-14,
+              0.0,
+              133.68458496093754
+            ]
+          ],
+          "quad_derivatives_0_to_3": [
+            [
+              -0.04,
+              0.0010000000000000009,
+              0.638
+            ],
+            [
+              1.6191752675840987,
+              0.0,
+              0.0
+            ],
+            [
+              -0.5620906506796474,
+              0.0,
+              -0.027903230655679897
+            ],
+            [
+              7.562521676260969,
+              0.0,
+              14.945520239152847
+            ]
+          ],
+          "cable_derivatives_0_to_3": [
+            [
+              -0.0,
+              -0.0,
+              -1.0
+            ],
+            [
+              -0.2341360856269128,
+              -0.0,
+              -0.0
+            ],
+            [
+              1.1043038323765173,
+              -0.0,
+              0.05481970659269135
+            ],
+            [
+              -10.345081878705214,
+              -0.0,
+              -0.7756721299662941
+            ]
+          ]
+        },
+        "jump_norm_hook_0_to_5": [
+          0.0,
+          0.0,
+          0.0,
+          14.98046620375631,
+          76.45286746299305,
+          133.68458496093754
+        ],
+        "jump_norm_cable_0_to_3": [
+          0.0,
+          0.36314984709480275,
+          1.0082664675793591,
+          10.37056603451843
+        ],
+        "jump_norm_quad_0_to_3": [
+          0.0,
+          0.18484327217125474,
+          0.5132076319978939,
+          17.37288161096631
+        ]
+      },
+      {
+        "t_nominal_s": 4.809523809523809,
+        "from_phase": "hook_tip_lift",
+        "to_phase": "hook_tip_cruise",
+        "left": {
+          "hook_derivatives_0_to_5": [
+            [
+              1.96,
+              -0.03,
+              0.491
+            ],
+            [
+              2.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              -2.296874999999992,
+              0.0,
+              14.550703125000004
+            ],
+            [
+              -4.019531249999955,
+              0.0,
+              76.39119140625002
+            ],
+            [
+              9.015010959956271e-14,
+              0.0,
+              133.68458496093754
+            ]
+          ],
+          "quad_derivatives_0_to_3": [
+            [
+              1.96,
+              0.0010000000000000009,
+              1.0
+            ],
+            [
+              1.8808247324159026,
+              0.0,
+              0.0
+            ],
+            [
+              0.14497721413530065,
+              0.0,
+              -0.027903230655680632
+            ],
+            [
+              -0.13830909570402294,
+              0.0,
+              14.65253631726821
+            ]
+          ],
+          "cable_derivatives_0_to_3": [
+            [
+              -0.0,
+              -0.0,
+              -1.0
+            ],
+            [
+              0.2341360856269105,
+              -0.0,
+              -0.0
+            ],
+            [
+              -0.28482753268231953,
+              -0.0,
+              0.05481970659269279
+            ],
+            [
+              -4.240797454412513,
+              -0.0,
+              -0.2000652107430386
+            ]
+          ]
+        },
+        "right": {
+          "hook_derivatives_0_to_5": [
+            [
+              1.96,
+              -0.03,
+              0.491
+            ],
+            [
+              2.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              -3.4770439307502256e-16,
+              0.0,
+              0.0
+            ],
+            [
+              -4.4937562917611985e-17,
+              0.0,
+              0.0
+            ],
+            [
+              8.348658700364095e-17,
+              0.0,
+              0.0
+            ]
+          ],
+          "quad_derivatives_0_to_3": [
+            [
+              1.96,
+              0.0010000000000000009,
+              1.0
+            ],
+            [
+              2.0,
+              0.0,
+              0.0
+            ],
+            [
+              -2.3316227854296126e-18,
+              0.0,
+              -6.394404759389451e-34
+            ],
+            [
+              -3.433726221489417e-16,
+              0.0,
+              -2.47925224919785e-34
+            ]
+          ],
+          "cable_derivatives_0_to_3": [
+            [
+              -0.0,
+              -0.0,
+              -1.0
+            ],
+            [
+              3.5443872892458974e-17,
+              -0.0,
+              -0.0
+            ],
+            [
+              4.580791326973699e-18,
+              -0.0,
+              1.2562681256167881e-33
+            ],
+            [
+              -8.510355453989903e-18,
+              -0.0,
+              4.870829566204027e-34
+            ]
+          ]
+        },
+        "jump_norm_hook_0_to_5": [
+          0.0,
+          0.0,
+          0.0,
+          14.730872214417918,
+          76.49686762172718,
+          133.68458496093754
+        ],
+        "jump_norm_cable_0_to_3": [
+          0.0,
+          0.23413608562691046,
+          0.29005503547569506,
+          4.245514001614092
+        ],
+        "jump_norm_quad_0_to_3": [
+          0.0,
+          0.11917526758409736,
+          0.14763801305712881,
+          14.653189070465796
+        ]
+      }
+    ]
+  },
+  "method": "Audit exact legacy polynomials and analytic normalized-vector derivatives; revised task-space C5 polynomials, analytic CoM derivatives, explicit phase timing. No CSV filtering/deletion.",
+  "physical_contact": "No simulated/measured post-impact state is reset; offline branch references require future measured-state/event-conditioned execution.",
+  "deployment_status": "Not certified for real flight; hardware limits unmeasured, grasp outcomes need revalidation",
+  "branch_precontact_exactly_identical": true,
+  "png_files": [
+    "comparison_full.png",
+    "comparison_precontact.png",
+    "comparison_capture.png",
+    "comparison_lift_cruise.png"
+  ],
+  "originals_preserved": {
+    "before_sha256": {
+      "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/planning/hook_tip_flatness.py": "16a5d39ad68821a0a5de2ef8c8f2d643f15a38573f4c6c178b53e227e99c4187",
+      "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/planning/fast_hook_trajectory.py": "cf4186c2a7d11b1440214d60930868b17acdacc5d97107b6b52c0e9f44458818",
+      "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/planning/export_hook_tip_reference.py": "577868bb5e55922cf36c86af2f47b9db21011cf66af58fa08ebbe71b7e612e3a",
+      "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/hook_tip_reference.csv": "a2ab15500afc67b37ef4b03083678c9acefb0a4ee6cce1578a530d78e8636ff9",
+      "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/hook_tip_precontact_reference.csv": "25be8b960657ea2ca3a2745dfb2bb2c611bd55912e6eda870298ac112f8348de",
+      "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/hook_tip_reference.metadata.json": "d5ed5075410ffddc2013d29c556c2e16c6792eb95965b6420820092e5e74a9ff"
+    },
+    "all_unchanged": true
+  }
+}

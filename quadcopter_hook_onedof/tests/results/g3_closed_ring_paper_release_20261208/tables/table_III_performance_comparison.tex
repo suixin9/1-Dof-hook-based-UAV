@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\caption{Performance comparison}
+\label{tab:table_III_performance_comparison}
+\begin{tabular}{lrrrr}
+\toprule
+Method & \shortstack{Hook tip position error at\\the target plane (mm) ($n$)} & \shortstack{Peak contact\\force (N)} & \shortstack{Peak joint\\angle (deg)} & \shortstack{CoM tracking\\RMSE (mm)} \\
+\midrule
+\multicolumn{5}{l}{\textit{Accurate target position}} \\
+CoM with hovering & \(4.678\pm0.302\) (50) & \(0.876\pm0.055\) & \(9.451\pm0.178\) & \(13.549\pm0.542\) \\
+CoM without hovering & \(2.859\pm1.503\) (21) & \(2.649\pm0.397\) & \(27.993\pm1.192\) & \(36.702\pm0.601\) \\
+Hook tip without hovering & \(2.023\pm0.850\) (50) & \(5.468\pm1.180\) & \(28.915\pm0.242\) & \(34.363\pm0.583\) \\
+\addlinespace
+\multicolumn{5}{l}{\textit{Target position error ($\pm 3$ mm per axis)}} \\
+CoM with hovering & \(3.597\pm1.131\) (36) & \(0.844\pm0.175\) & \(9.381\pm0.407\) & \(13.980\pm0.753\) \\
+CoM without hovering & \(2.650\pm1.414\) (18) & \(2.646\pm0.308\) & \(27.842\pm1.096\) & \(36.626\pm0.801\) \\
+Hook tip without hovering & \(2.123\pm1.053\) (50) & \(4.951\pm1.272\) & \(28.041\pm1.353\) & \(34.371\pm0.711\) \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize Mean $\pm$ sample standard deviation across successful trials. The hook tip position error is radial in the true target plane. Its $n$ counts trials with a measured crossing. Missing crossings are excluded from that metric. The remaining metrics are evaluated from task initiation to completion.}
+\end{table*}

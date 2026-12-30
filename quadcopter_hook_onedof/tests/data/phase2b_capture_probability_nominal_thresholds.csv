@@ -1,0 +1,4 @@
+rho,selected_nominals,selected_trials,coverage,capture_successes,empirical_capture_rate,capture_rate_wilson_low,capture_rate_wilson_high,empirical_target_met,wilson_target_met
+0.7,6,60,0.06666666666666667,31,0.5166666666666667,0.39307594850843575,0.6382515871422999,False,False
+0.8,0,0,0.0,0,nan,nan,nan,False,False
+0.9,0,0,0.0,0,nan,nan,nan,False,False

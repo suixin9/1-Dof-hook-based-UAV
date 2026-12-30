@@ -1,0 +1,29 @@
+﻿编号,图片名称,原始路径,新路径,所属实验,原图或重绘,图片用途
+A1,四旋翼—1-DoF 无源挂钩系统与钩尖规划模型,quadcopter_hook_onedof/tests/results/fig2_model_hook_tip_planning.png,01_研究背景与系统结构/01_A1_system_structure.png,第一篇论文/系统模型,原图复制,介绍四旋翼、无源关节、连接杆、挂钩与载荷，并引出钩尖规划。
+A2,无人机与载荷挂钩的实际碰撞胶囊几何,quadcopter_hook_onedof/tests/results/hook_geometry_feasibility_20261110/candidate_B_3d.png,01_研究背景与系统结构/02_A2_collision_capsule_geometry.png,A2/A3 几何可行性校核,原图复制,说明连接段、内弯承载段、自由端、载荷挂钩和开口方向。
+B1,已有论文的动态捕获总体框架,quadcopter_hook_onedof/tests/results/fig1_dynamic_capture_overview.png,02_前期研究基础/03_B1_paper_overview.png,第一篇论文总体图,原图复制,概括接近、锁区进入、持续捕获与逃逸，并展示既有规划框架。
+B2,COM、固定偏置、单点钩尖与捕获窗口方法对照,quadcopter_hook_onedof/tests/results/phase2c_four_method_robustness.png,02_前期研究基础/04_B2_planning_methods_comparison.png,第一篇论文 Phase 2C,原图等比高清导出,说明钩尖规划及捕获窗口设计对持续捕获、时序、摆动和载荷指标的作用。
+B3,真实动力学下的内侧进入三阶段,A3-Extended 三张真实状态图（详见来源 CSV）,02_前期研究基础/05_B3_dynamic_inner_entry_stages.png,A3-Extended 完整任务,原状态裁剪并排,用同一次仿真的首次接触、首次内侧进入和起吊后保持说明真实过程。
+C1,首次接触与内侧承载建立的接触力时序,quadcopter_hook_onedof/tests/results/contact_load_b2_20261110/contact_force_timeline.png,03_关键实验结果/06_C1_contact_force_timeline.png,B2 接触载荷实验,原图复制,区分首次碰撞峰值与进入内侧承载附近的合力峰值及时间窗口。
+C2,真实接触点速度分解,quadcopter_hook_onedof/tests/results/contact_speed_b3_narrow_20261110/contact_velocity_decomposition.png,03_关键实验结果/07_C2_contact_velocity_decomposition.png,B3 窄范围速度实验,原图复制,说明接触点速度由机体平动、机体旋转和无源关节旋转共同构成。
+C3,轨迹参数—真实接触状态归一化灵敏度,quadcopter_hook_onedof/tests/results/joint_contact_state_b4_20261110/normalized_sensitivity_heatmap.png,03_关键实验结果/08_C3_normalized_sensitivity.png,B4 联合接触状态实验,原图复制,展示局部位置和速度修正对接触时刻、速度及挂钩状态的不同作用方向。
+C4,局部线性预测与真实仿真对照,quadcopter_hook_onedof/tests/results/joint_contact_state_b4_20261110/linear_prediction_vs_simulation.png,03_关键实验结果/09_C4_linear_prediction_validation.png,B4 联合接触状态实验,原图复制,说明局部预测接触状态具有初步可行性。
+C5,目标 X/Z 位置偏差敏感性,quadcopter_hook_onedof/tests/results/target_position_uncertainty_c0_20261112/target_offset_sensitivity.png,03_关键实验结果/10_C5_target_offset_sensitivity.png,C0 目标位置偏差实验,原图复制,对比 X 偏差主要改变相位与状态、Z 偏差可能改变接触路径并失去内侧承载。
+C6,目标 Z 偏差与短时内侧承载边界,quadcopter_hook_onedof/tests/results/target_z_boundary_c0b_20261112/z_capture_boundary.png,03_关键实验结果/11_C6_z_capture_boundary.png,C0b Z 边界辨识,原图复制,展示共同保持区间、两侧过渡带、首触分支、法向速度和接触点变化。
+C7,不同目标高度下的接触点、法向与分支分布,quadcopter_hook_onedof/tests/results/target_z_boundary_c0b_20261112/contact_point_normal_map.png,03_关键实验结果/12_C7_contact_branch_distribution.png,C0b Z 边界辨识,原图复制,说明不同分支可保持、同一分支也可出现不同结果，支持混合状态描述。
+D1,无源挂钩动态捕获的关键难点,quadcopter_hook_onedof/tools/build_opening_report_materials.py,04_新绘制的研究方案图/13_D1_contact_challenge_schematic.png,研究方案,新绘制科研示意图,解释机体轨迹准确不等于真实接触状态准确。
+D1-SVG,无源挂钩动态捕获的关键难点（可编辑矢量版）,quadcopter_hook_onedof/tools/build_opening_report_materials.py,04_新绘制的研究方案图/13_D1_contact_challenge_schematic.svg,研究方案,新绘制 SVG,Windows 下继续编辑或高质量印刷
+D2,动态捕获的三个力学阶段,quadcopter_hook_onedof/tools/build_opening_report_materials.py,04_新绘制的研究方案图/14_D2_three_mechanical_stages.png,研究方案,新绘制科研示意图,分解首次接触、内侧进入和持续承载阶段的主要变量。
+D2-SVG,动态捕获的三个力学阶段（可编辑矢量版）,quadcopter_hook_onedof/tools/build_opening_report_materials.py,04_新绘制的研究方案图/14_D2_three_mechanical_stages.svg,研究方案,新绘制 SVG,Windows 下继续编辑或高质量印刷
+D3,硕士课题总体技术路线,quadcopter_hook_onedof/tools/build_opening_report_materials.py,04_新绘制的研究方案图/15_D3_master_research_route.png,研究方案,新绘制科研示意图,区分已完成基础、拟研究任务、反馈回路和可选自适应增强。
+D3-SVG,硕士课题总体技术路线（可编辑矢量版）,quadcopter_hook_onedof/tools/build_opening_report_materials.py,04_新绘制的研究方案图/15_D3_master_research_route.svg,研究方案,新绘制 SVG,Windows 下继续编辑或高质量印刷
+D4,三个研究内容的逻辑关系,quadcopter_hook_onedof/tools/build_opening_report_materials.py,04_新绘制的研究方案图/16_D4_three_research_modules.png,研究方案,新绘制科研示意图,展示建模分析、预测优化、验证增强三个研究内容的递进关系。
+D4-SVG,三个研究内容的逻辑关系（可编辑矢量版）,quadcopter_hook_onedof/tools/build_opening_report_materials.py,04_新绘制的研究方案图/16_D4_three_research_modules.svg,研究方案,新绘制 SVG,Windows 下继续编辑或高质量印刷
+C8,A3-Extended 完整任务全时域状态,quadcopter_hook_onedof/tests/results/dynamic_inner_entry_full_horizon_20261110/full_horizon_states.png,05_备用图片/17_C8_full_horizon_states.png,A3-Extended 完整时域验证,原图等比高清导出,备用展示动态接触、内侧承载及后续运输阶段。
+A1-PDF,系统结构矢量原图,quadcopter_hook_onedof/tests/results/fig2_model_hook_tip_planning.pdf,01_研究背景与系统结构/01_A1_system_structure_vector.pdf,第一篇论文,原图复制,矢量源文件或备用/溯源
+B1-PDF,论文总览矢量原图,quadcopter_hook_onedof/tests/results/fig1_dynamic_capture_overview.pdf,02_前期研究基础/03_B1_paper_overview_vector.pdf,第一篇论文,原图复制,矢量源文件或备用/溯源
+B3-1,B3 原始状态：首次接触,quadcopter_hook_onedof/tests/results/dynamic_inner_entry_full_horizon_20261110/seed0_dt500us_first_force_3d.png,05_备用图片/B3_source_1_first_contact.png,A3-Extended,原图复制,矢量源文件或备用/溯源
+B3-2,B3 原始状态：首次内侧进入,quadcopter_hook_onedof/tests/results/dynamic_inner_entry_full_horizon_20261110/seed0_dt500us_first_inner_3d.png,05_备用图片/B3_source_2_first_inner.png,A3-Extended,原图复制,矢量源文件或备用/溯源
+B3-3,B3 原始状态：起吊后持续保持,quadcopter_hook_onedof/tests/results/dynamic_inner_entry_full_horizon_20261110/seed0_dt500us_t8.20_3d.png,05_备用图片/B3_source_3_sustained_holding.png,A3-Extended,原图复制,矢量源文件或备用/溯源
+B2-alt,第一篇论文最终多速度验证,quadcopter_hook_onedof/tests/results/fig7_independent_multispeed_evaluation.png,05_备用图片/paper_final_multispeed_evaluation.png,第一篇论文,原图复制,矢量源文件或备用/溯源
+C5-alt,C0 代表性完整任务,quadcopter_hook_onedof/tests/results/target_position_uncertainty_c0_20261112/representative_full_horizon.png,05_备用图片/C0_representative_full_horizon.png,C0,原图复制,矢量源文件或备用/溯源

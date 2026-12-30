@@ -1,0 +1,35 @@
+{
+  "executed": false,
+  "reason": "Existing bag/ULog resolves true Y motion and kinematic inconsistency; exact sensor-bias root and translational integrator remain unobserved.",
+  "fixed_reference_speed_mps": 1.5,
+  "publish_hz": 100,
+  "strict_start": {
+    "position_tolerance_m": 0.04,
+    "velocity_tolerance_mps": 0.05,
+    "sustained_s": 2
+  },
+  "px4_parameters": "unchanged; no gain tuning",
+  "first_factor": "Only extend and record estimator convergence/hover observation window; preserve control/reference/configuration",
+  "extra_observation": [
+    "Gazebo model pose/world velocity and simulation timestamp",
+    "true/estimated attitude",
+    "actual rotor speeds",
+    "GPS/IMU sampling and receipt time",
+    "EKF instance/reset counters",
+    "internal velocity integrator and filtered derivative if available"
+  ],
+  "acceptance_limits": {
+    "position_truth_bias_m": null,
+    "velocity_truth_bias_mps": null,
+    "attitude_truth_bias_deg": null,
+    "position_velocity_integral_residual_m": null
+  },
+  "limit_note": "Pending capture-geometry accuracy budget; not measured vehicle capability.",
+  "later_independent_hypotheses": [
+    "GPS noise declaration/fusion weighting",
+    "sensor delay accounting",
+    "IMU/magnetic estimation bias",
+    "only after estimation stable: attitude response and aerodynamic compensation"
+  ],
+  "safety": "Verified localhost PX4 v1.12 SITL only; all existing health, space, mode, connection and timeout checks retained; no real FCU."
+}

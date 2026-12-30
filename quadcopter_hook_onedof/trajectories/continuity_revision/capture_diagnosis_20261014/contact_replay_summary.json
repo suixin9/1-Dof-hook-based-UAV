@@ -1,0 +1,1194 @@
+{
+  "extra_simulations": 6,
+  "kind": "deterministic replays, no new parameter trials",
+  "cases": [
+    {
+      "trial_id": "v1.5_r00_legacy",
+      "outcome": "sustained_capture",
+      "archived_dynamics_match": true,
+      "first_contact_points": [
+        {
+          "geom_ids": [
+            3,
+            15
+          ],
+          "point_world": [
+            -0.02730382140934978,
+            0.0005017819076176573,
+            0.19277584128076974
+          ],
+          "point_payload": [
+            -0.0005235245108118142,
+            -0.016303599734378053,
+            -0.016049598222784078
+          ],
+          "normal_payload": [
+            0.10962057721695528,
+            0.8297196077554639,
+            -0.54731042522205
+          ],
+          "relative_surface_velocity_payload": [
+            0.0012045897256047556,
+            1.4956500962875168,
+            0.0017682638656447596
+          ],
+          "relative_normal_speed": 1.2401344698039198,
+          "tangential_relative_speed": 0.836086290476357,
+          "distance_m": -0.0004484263063916638,
+          "world_force_on_hook": [
+            -0.09154056530164772,
+            -0.004708282180576905,
+            0.04799425224228668
+          ],
+          "wrench_contact": [
+            0.10171569570199822,
+            0.01588578709521473,
+            0.010336840975724279,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "impulse_world_ns": [
+            -9.154056530164773e-05,
+            -4.708282180576905e-06,
+            4.799425224228668e-05
+          ]
+        },
+        {
+          "geom_ids": [
+            4,
+            15
+          ],
+          "point_world": [
+            -0.027304894364846958,
+            0.0012389439294134775,
+            0.19235011268246854
+          ],
+          "point_payload": [
+            -0.0012606871533001464,
+            -0.01630408508287414,
+            -0.01647532682175244
+          ],
+          "normal_payload": [
+            0.2682743373817715,
+            0.8433372485101094,
+            -0.46562985855480704
+          ],
+          "relative_surface_velocity_payload": [
+            0.0012046422267696364,
+            1.4957000545701702,
+            0.0017681160036619305
+          ],
+          "relative_normal_speed": 1.2608794556081029,
+          "tangential_relative_speed": 0.8045534345608881,
+          "distance_m": -0.0006015076536664016,
+          "world_force_on_hook": [
+            -0.12098523909721247,
+            0.011094514520433,
+            0.05754723315299994
+          ],
+          "wrench_contact": [
+            0.13182179400534608,
+            0.02509664183113197,
+            0.008085392348642098,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "impulse_world_ns": [
+            -0.00012098523909721247,
+            1.1094514520433001e-05,
+            5.754723315299994e-05
+          ]
+        }
+      ],
+      "early_gaps_peak_hook_surface_distance_m": 0.014320182357355389,
+      "active_contact_tangent_speed_median_mps": 0.003985243831642445,
+      "contact_geom_pairs": [
+        "3-15",
+        "3-16",
+        "4-15",
+        "4-16",
+        "6-13",
+        "6-14",
+        "6-15",
+        "6-16",
+        "7-13",
+        "7-14",
+        "7-15",
+        "7-16"
+      ],
+      "same_pair_contact_paths": [
+        {
+          "pair": "3-15",
+          "start_s": 3.667999999999707,
+          "end_s": 3.7199999999997013,
+          "samples": 53,
+          "point_path_length_m": 0.012042833446761863,
+          "net_point_displacement_m": 0.010890584030679459,
+          "median_tangential_relative_speed_mps": 0.13305867010466826
+        },
+        {
+          "pair": "3-16",
+          "start_s": 3.668999999999707,
+          "end_s": 3.721999999999701,
+          "samples": 54,
+          "point_path_length_m": 0.008607998677042823,
+          "net_point_displacement_m": 0.0071647243831929105,
+          "median_tangential_relative_speed_mps": 0.08705843439662486
+        },
+        {
+          "pair": "4-15",
+          "start_s": 3.667999999999707,
+          "end_s": 3.720999999999701,
+          "samples": 54,
+          "point_path_length_m": 0.011883997377094975,
+          "net_point_displacement_m": 0.010736057019611242,
+          "median_tangential_relative_speed_mps": 0.1437756042919154
+        },
+        {
+          "pair": "4-16",
+          "start_s": 3.668999999999707,
+          "end_s": 3.722999999999701,
+          "samples": 55,
+          "point_path_length_m": 0.008767117257062024,
+          "net_point_displacement_m": 0.007332514982171401,
+          "median_tangential_relative_speed_mps": 0.12239315570874443
+        },
+        {
+          "pair": "6-13",
+          "start_s": 3.829999999999689,
+          "end_s": 3.9179999999996795,
+          "samples": 89,
+          "point_path_length_m": 0.016138888368533097,
+          "net_point_displacement_m": 0.014947264190198954,
+          "median_tangential_relative_speed_mps": 0.09693990331286163
+        },
+        {
+          "pair": "6-14",
+          "start_s": 3.8369999999996884,
+          "end_s": 3.9179999999996795,
+          "samples": 82,
+          "point_path_length_m": 0.011055291631458596,
+          "net_point_displacement_m": 0.01072503042497753,
+          "median_tangential_relative_speed_mps": 0.09799366002559524
+        },
+        {
+          "pair": "6-16",
+          "start_s": 3.7569999999996972,
+          "end_s": 3.787999999999694,
+          "samples": 32,
+          "point_path_length_m": 0.004835709441829157,
+          "net_point_displacement_m": 0.0041439269212511015,
+          "median_tangential_relative_speed_mps": 0.18341780307099498
+        },
+        {
+          "pair": "7-13",
+          "start_s": 3.8279999999996894,
+          "end_s": 3.9179999999996795,
+          "samples": 91,
+          "point_path_length_m": 0.01597998278045176,
+          "net_point_displacement_m": 0.013344516477746005,
+          "median_tangential_relative_speed_mps": 0.09839632121964408
+        },
+        {
+          "pair": "7-14",
+          "start_s": 3.8339999999996888,
+          "end_s": 3.9179999999996795,
+          "samples": 85,
+          "point_path_length_m": 0.01219547848995433,
+          "net_point_displacement_m": 0.011808145318262957,
+          "median_tangential_relative_speed_mps": 0.10202645961582636
+        },
+        {
+          "pair": "7-16",
+          "start_s": 3.750999999999698,
+          "end_s": 3.7889999999996937,
+          "samples": 39,
+          "point_path_length_m": 0.00637450640651453,
+          "net_point_displacement_m": 0.0054256365682738405,
+          "median_tangential_relative_speed_mps": 0.24413734822188085
+        }
+      ],
+      "ground_contact_absence_candidate_s": 3.8379999999996883,
+      "ground_contact_absence_confirmation_s": 3.887999999999688,
+      "ground_departure_note": "absence of load/hook1-plane contacts for 50 ms; model has ground plane, no stand or sensor; may be a transient bounce"
+    },
+    {
+      "trial_id": "v1.5_r00_c5_continuous",
+      "outcome": "sustained_capture",
+      "archived_dynamics_match": true,
+      "first_contact_points": [
+        {
+          "geom_ids": [
+            3,
+            15
+          ],
+          "point_world": [
+            -0.027458413090038387,
+            0.0005018461368757107,
+            0.19270126928087167
+          ],
+          "point_payload": [
+            -0.0005237118455340919,
+            -0.016458191212458232,
+            -0.01612417043505522
+          ],
+          "normal_payload": [
+            0.1076377735045025,
+            0.8461932863554015,
+            -0.5218917817345271
+          ],
+          "relative_surface_velocity_payload": [
+            0.0011985695797552584,
+            1.5051135558922477,
+            0.0010532045619015475
+          ],
+          "relative_normal_speed": 1.2731963387541385,
+          "tangential_relative_speed": 0.802708194129442,
+          "distance_m": -0.00026899519596275574,
+          "world_force_on_hook": [
+            -0.09833912035346198,
+            -0.003233797050959807,
+            0.06545461948480723
+          ],
+          "wrench_contact": [
+            0.1170366402121239,
+            0.015843386791065613,
+            -0.004093798970019387,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "impulse_world_ns": [
+            -9.833912035346199e-05,
+            -3.2337970509598073e-06,
+            6.545461948480723e-05
+          ]
+        },
+        {
+          "geom_ids": [
+            4,
+            15
+          ],
+          "point_world": [
+            -0.027455841745435822,
+            0.0012219992395957145,
+            0.1922853677008462
+          ],
+          "point_payload": [
+            -0.0012438626722860832,
+            -0.016455045820166714,
+            -0.016540072010760038
+          ],
+          "normal_payload": [
+            0.259470781613864,
+            0.8581859022883603,
+            -0.4429355151737142
+          ],
+          "relative_surface_velocity_payload": [
+            0.0011985770051379703,
+            1.5051230384651697,
+            0.0010532634196162177
+          ],
+          "relative_normal_speed": 1.2915198407571964,
+          "tangential_relative_speed": 0.7728999985766591,
+          "distance_m": -0.00041231028365142953,
+          "world_force_on_hook": [
+            -0.11497866709042377,
+            0.009633166839681243,
+            0.07057725586688449
+          ],
+          "wrench_contact": [
+            0.13245092487173982,
+            0.025512553040644256,
+            -0.009995147468664953,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "impulse_world_ns": [
+            -0.00011497866709042378,
+            9.633166839681243e-06,
+            7.057725586688448e-05
+          ]
+        }
+      ],
+      "early_gaps_peak_hook_surface_distance_m": 0.014451714765722271,
+      "active_contact_tangent_speed_median_mps": 0.004240607854497716,
+      "contact_geom_pairs": [
+        "3-15",
+        "3-16",
+        "4-15",
+        "4-16",
+        "6-13",
+        "6-14",
+        "6-15",
+        "6-16",
+        "7-13",
+        "7-14",
+        "7-15",
+        "7-16"
+      ],
+      "same_pair_contact_paths": [
+        {
+          "pair": "3-15",
+          "start_s": 3.666999999999707,
+          "end_s": 3.7169999999997017,
+          "samples": 51,
+          "point_path_length_m": 0.011782767818077178,
+          "net_point_displacement_m": 0.010630616469350755,
+          "median_tangential_relative_speed_mps": 0.13423972366315448
+        },
+        {
+          "pair": "3-16",
+          "start_s": 3.667999999999707,
+          "end_s": 3.7199999999997013,
+          "samples": 53,
+          "point_path_length_m": 0.008763958505754121,
+          "net_point_displacement_m": 0.00733360379054442,
+          "median_tangential_relative_speed_mps": 0.08896721633541045
+        },
+        {
+          "pair": "4-15",
+          "start_s": 3.666999999999707,
+          "end_s": 3.7179999999997015,
+          "samples": 52,
+          "point_path_length_m": 0.011629661275968302,
+          "net_point_displacement_m": 0.01047816736604974,
+          "median_tangential_relative_speed_mps": 0.1472643114811154
+        },
+        {
+          "pair": "4-16",
+          "start_s": 3.667999999999707,
+          "end_s": 3.720999999999701,
+          "samples": 54,
+          "point_path_length_m": 0.008962130083483776,
+          "net_point_displacement_m": 0.007524638730230569,
+          "median_tangential_relative_speed_mps": 0.12956620040905087
+        },
+        {
+          "pair": "6-13",
+          "start_s": 3.8339999999996888,
+          "end_s": 3.9169999999996796,
+          "samples": 84,
+          "point_path_length_m": 0.016254761514305,
+          "net_point_displacement_m": 0.015100742239429716,
+          "median_tangential_relative_speed_mps": 0.10526752965424811
+        },
+        {
+          "pair": "6-14",
+          "start_s": 3.8429999999996878,
+          "end_s": 3.9169999999996796,
+          "samples": 75,
+          "point_path_length_m": 0.009918477240297967,
+          "net_point_displacement_m": 0.00970569576600809,
+          "median_tangential_relative_speed_mps": 0.098002448331605
+        },
+        {
+          "pair": "6-16",
+          "start_s": 3.7539999999996976,
+          "end_s": 3.7909999999996935,
+          "samples": 38,
+          "point_path_length_m": 0.005254567688322415,
+          "net_point_displacement_m": 0.004386915027811669,
+          "median_tangential_relative_speed_mps": 0.1616370821611291
+        },
+        {
+          "pair": "7-13",
+          "start_s": 3.832999999999689,
+          "end_s": 3.9169999999996796,
+          "samples": 85,
+          "point_path_length_m": 0.01563948315672327,
+          "net_point_displacement_m": 0.013515033236218273,
+          "median_tangential_relative_speed_mps": 0.10599912121954079
+        },
+        {
+          "pair": "7-14",
+          "start_s": 3.838999999999688,
+          "end_s": 3.9169999999996796,
+          "samples": 79,
+          "point_path_length_m": 0.011478277353082931,
+          "net_point_displacement_m": 0.011205124093316548,
+          "median_tangential_relative_speed_mps": 0.1041089994250679
+        },
+        {
+          "pair": "7-16",
+          "start_s": 3.748999999999698,
+          "end_s": 3.7919999999996934,
+          "samples": 44,
+          "point_path_length_m": 0.0066517038360700805,
+          "net_point_displacement_m": 0.005590028581939284,
+          "median_tangential_relative_speed_mps": 0.21332224786967385
+        }
+      ],
+      "ground_contact_absence_candidate_s": 3.8429999999996878,
+      "ground_contact_absence_confirmation_s": 3.8929999999996876,
+      "ground_departure_note": "absence of load/hook1-plane contacts for 50 ms; model has ground plane, no stand or sensor; may be a transient bounce"
+    },
+    {
+      "trial_id": "v1.5_r04_legacy",
+      "outcome": "transient_escape",
+      "archived_dynamics_match": true,
+      "first_contact_points": [
+        {
+          "geom_ids": [
+            3,
+            15
+          ],
+          "point_world": [
+            -0.02730370818530762,
+            0.0005018517646730176,
+            0.19278401622594388
+          ],
+          "point_payload": [
+            -0.0005235942776817035,
+            -0.01630348646597324,
+            -0.016041423277454333
+          ],
+          "normal_payload": [
+            0.10953443339673169,
+            0.8289334186240652,
+            -0.5485176345284419
+          ],
+          "relative_surface_velocity_payload": [
+            0.0011299248939843464,
+            1.3984153363843093,
+            0.00012316366151648246
+          ],
+          "relative_normal_speed": 1.159249413688136,
+          "tangential_relative_speed": 0.7821173452865671,
+          "distance_m": -0.0004396405505608242,
+          "world_force_on_hook": [
+            -0.08715652250362034,
+            -0.00504157116092969,
+            0.08212221605320048
+          ],
+          "wrench_contact": [
+            0.116751147507385,
+            0.017858932293000562,
+            -0.02039517877455814,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "impulse_world_ns": [
+            -8.715652250362034e-05,
+            -5.0415711609296895e-06,
+            8.212221605320049e-05
+          ]
+        },
+        {
+          "geom_ids": [
+            4,
+            15
+          ],
+          "point_world": [
+            -0.027299093324122295,
+            0.0012647408771294167,
+            0.19234345712780887
+          ],
+          "point_payload": [
+            -0.0012864794733130232,
+            -0.016298263492047094,
+            -0.016481982368414597
+          ],
+          "normal_payload": [
+            0.27382180758266794,
+            0.8422794744546375,
+            -0.4643133689703327
+          ],
+          "relative_surface_velocity_payload": [
+            0.0011299035072896188,
+            1.398368929457382,
+            0.0001226505258641304
+          ],
+          "relative_normal_speed": 1.1780698909389473,
+          "tangential_relative_speed": 0.7533845543014323,
+          "distance_m": -0.0006035280047982927,
+          "world_force_on_hook": [
+            -0.11480481218649846,
+            0.012056876532253645,
+            0.0986886537193736
+          ],
+          "wrench_contact": [
+            0.14583858962000007,
+            0.02887724668710142,
+            -0.03101892885409037,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "impulse_world_ns": [
+            -0.00011480481218649847,
+            1.2056876532253645e-05,
+            9.868865371937361e-05
+          ]
+        }
+      ],
+      "early_gaps_peak_hook_surface_distance_m": 0.012268102050589386,
+      "active_contact_tangent_speed_median_mps": 0.10507955628669363,
+      "contact_geom_pairs": [
+        "3-15",
+        "3-16",
+        "4-15",
+        "4-16",
+        "6-16",
+        "7-16"
+      ],
+      "same_pair_contact_paths": [
+        {
+          "pair": "3-15",
+          "start_s": 3.6639999999997075,
+          "end_s": 3.714999999999702,
+          "samples": 52,
+          "point_path_length_m": 0.010235905385147112,
+          "net_point_displacement_m": 0.008854032899610492,
+          "median_tangential_relative_speed_mps": 0.0972141156816616
+        },
+        {
+          "pair": "3-16",
+          "start_s": 3.6649999999997074,
+          "end_s": 3.7199999999997013,
+          "samples": 56,
+          "point_path_length_m": 0.008229081120508673,
+          "net_point_displacement_m": 0.006479859865337382,
+          "median_tangential_relative_speed_mps": 0.08867774339575413
+        },
+        {
+          "pair": "4-15",
+          "start_s": 3.6639999999997075,
+          "end_s": 3.7159999999997018,
+          "samples": 53,
+          "point_path_length_m": 0.010109156768550735,
+          "net_point_displacement_m": 0.00869297471872459,
+          "median_tangential_relative_speed_mps": 0.1135986714138549
+        },
+        {
+          "pair": "4-16",
+          "start_s": 3.6649999999997074,
+          "end_s": 3.720999999999701,
+          "samples": 57,
+          "point_path_length_m": 0.008425781768704885,
+          "net_point_displacement_m": 0.006696579116610192,
+          "median_tangential_relative_speed_mps": 0.11558488193340975
+        },
+        {
+          "pair": "6-16",
+          "start_s": 3.7559999999996974,
+          "end_s": 3.8249999999996898,
+          "samples": 70,
+          "point_path_length_m": 0.005708180026137284,
+          "net_point_displacement_m": 0.004708438554168126,
+          "median_tangential_relative_speed_mps": 0.08713508446600987
+        },
+        {
+          "pair": "7-16",
+          "start_s": 3.748999999999698,
+          "end_s": 3.8259999999996896,
+          "samples": 78,
+          "point_path_length_m": 0.0068894475460517255,
+          "net_point_displacement_m": 0.0057518384879935965,
+          "median_tangential_relative_speed_mps": 0.10911186486846519
+        }
+      ],
+      "ground_contact_absence_candidate_s": null,
+      "ground_contact_absence_confirmation_s": null,
+      "ground_departure_note": "absence of load/hook1-plane contacts for 50 ms; model has ground plane, no stand or sensor; may be a transient bounce"
+    },
+    {
+      "trial_id": "v1.5_r04_c5_continuous",
+      "outcome": "transient_escape",
+      "archived_dynamics_match": true,
+      "first_contact_points": [
+        {
+          "geom_ids": [
+            3,
+            15
+          ],
+          "point_world": [
+            -0.02752504221880707,
+            0.0005018870546978532,
+            0.19275143107693676
+          ],
+          "point_payload": [
+            -0.0005238058218982106,
+            -0.016524820356427643,
+            -0.016074008730523136
+          ],
+          "normal_payload": [
+            0.10586027866268836,
+            0.8455358575669614,
+            -0.5233189419177957
+          ],
+          "relative_surface_velocity_payload": [
+            0.0011231612650868185,
+            1.4093352505470436,
+            -0.0018680162131441342
+          ],
+          "relative_normal_speed": 1.1927399561032956,
+          "tangential_relative_speed": 0.7507343048808983,
+          "distance_m": -0.0001038268835989141,
+          "world_force_on_hook": [
+            -0.0975891745108794,
+            -0.002957232626687987,
+            0.09681275670615673
+          ],
+          "wrench_contact": [
+            0.1328762764014725,
+            0.017028545666145735,
+            -0.03096814282039178,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "impulse_world_ns": [
+            -9.75891745108794e-05,
+            -2.957232626687987e-06,
+            9.681275670615673e-05
+          ]
+        },
+        {
+          "geom_ids": [
+            4,
+            15
+          ],
+          "point_world": [
+            -0.02751490750723993,
+            0.0012736366632998713,
+            0.1923058477070183
+          ],
+          "point_payload": [
+            -0.0012955471152614696,
+            -0.016514070471117918,
+            -0.01651959208567415
+          ],
+          "normal_payload": [
+            0.2661842384652705,
+            0.8573953486852824,
+            -0.44047606886811363
+          ],
+          "relative_surface_velocity_payload": [
+            0.0011230925423011133,
+            1.4092484547538457,
+            -0.0018699911715902783
+          ],
+          "relative_normal_speed": 1.2094057061410477,
+          "tangential_relative_speed": 0.7234112270233417,
+          "distance_m": -0.0002657864137173265,
+          "world_force_on_hook": [
+            -0.10602699329306425,
+            0.009687397740493046,
+            0.09898283769009598
+          ],
+          "wrench_contact": [
+            0.13710113776684013,
+            0.02770755552953325,
+            -0.039607329227677554,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "impulse_world_ns": [
+            -0.00010602699329306426,
+            9.687397740493046e-06,
+            9.898283769009598e-05
+          ]
+        }
+      ],
+      "early_gaps_peak_hook_surface_distance_m": 0.018484124084035835,
+      "active_contact_tangent_speed_median_mps": 0.1941941635430297,
+      "contact_geom_pairs": [
+        "3-15",
+        "3-16",
+        "4-15",
+        "4-16",
+        "6-16",
+        "7-16"
+      ],
+      "same_pair_contact_paths": [
+        {
+          "pair": "3-15",
+          "start_s": 3.6619999999997077,
+          "end_s": 3.7109999999997023,
+          "samples": 50,
+          "point_path_length_m": 0.009689459859723077,
+          "net_point_displacement_m": 0.008116994677053107,
+          "median_tangential_relative_speed_mps": 0.08862053507275687
+        },
+        {
+          "pair": "3-16",
+          "start_s": 3.6639999999997075,
+          "end_s": 3.7169999999997017,
+          "samples": 54,
+          "point_path_length_m": 0.007645031993700431,
+          "net_point_displacement_m": 0.005800029709964895,
+          "median_tangential_relative_speed_mps": 0.09418407051319494
+        },
+        {
+          "pair": "4-15",
+          "start_s": 3.6619999999997077,
+          "end_s": 3.711999999999702,
+          "samples": 51,
+          "point_path_length_m": 0.009558168410613905,
+          "net_point_displacement_m": 0.007915483647277306,
+          "median_tangential_relative_speed_mps": 0.10869860183361332
+        },
+        {
+          "pair": "4-16",
+          "start_s": 3.6639999999997075,
+          "end_s": 3.7179999999997015,
+          "samples": 55,
+          "point_path_length_m": 0.007799569460680015,
+          "net_point_displacement_m": 0.005988524930668244,
+          "median_tangential_relative_speed_mps": 0.1191666572001734
+        },
+        {
+          "pair": "6-16",
+          "start_s": 3.7529999999996977,
+          "end_s": 3.7889999999996937,
+          "samples": 37,
+          "point_path_length_m": 0.005130620121751875,
+          "net_point_displacement_m": 0.004677485818063296,
+          "median_tangential_relative_speed_mps": 0.20007199172840734
+        },
+        {
+          "pair": "7-16",
+          "start_s": 3.7459999999996985,
+          "end_s": 3.7899999999996936,
+          "samples": 45,
+          "point_path_length_m": 0.0065257168242937695,
+          "net_point_displacement_m": 0.006052447946739516,
+          "median_tangential_relative_speed_mps": 0.25059911554664804
+        }
+      ],
+      "ground_contact_absence_candidate_s": null,
+      "ground_contact_absence_confirmation_s": null,
+      "ground_departure_note": "absence of load/hook1-plane contacts for 50 ms; model has ground plane, no stand or sensor; may be a transient bounce"
+    },
+    {
+      "trial_id": "v1.75_r00_legacy",
+      "outcome": "sustained_capture",
+      "archived_dynamics_match": true,
+      "first_contact_points": [
+        {
+          "geom_ids": [
+            3,
+            15
+          ],
+          "point_world": [
+            -0.0274899208018913,
+            0.0005018343136074115,
+            0.19261101939502878
+          ],
+          "point_payload": [
+            -0.0005237251127021065,
+            -0.0164896987997537,
+            -0.01621442036418234
+          ],
+          "normal_payload": [
+            0.10807448505361454,
+            0.8561067865865134,
+            -0.5053722149474684
+          ],
+          "relative_surface_velocity_payload": [
+            0.0014291556256958709,
+            1.761725646095674,
+            0.003353860714898485
+          ],
+          "relative_normal_speed": 1.5066847889662112,
+          "tangential_relative_speed": 0.91301231627868,
+          "distance_m": -0.00030807109666460344,
+          "world_force_on_hook": [
+            -0.1160044938385562,
+            -0.0033201698316931267,
+            0.06938760612832813
+          ],
+          "wrench_contact": [
+            0.13403219383855408,
+            0.017817293560735005,
+            -0.0007880784642175509,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "impulse_world_ns": [
+            -0.0001160044938385562,
+            -3.3201698316931266e-06,
+            6.938760612832813e-05
+          ]
+        },
+        {
+          "geom_ids": [
+            4,
+            15
+          ],
+          "point_world": [
+            -0.02748746263750786,
+            0.0011831188865929843,
+            0.1922175579185152
+          ],
+          "point_payload": [
+            -0.001205007512172072,
+            -0.01648669757052137,
+            -0.016607881836573305
+          ],
+          "normal_payload": [
+            0.252008385113569,
+            0.8670000238937736,
+            -0.4298868832619199
+          ],
+          "relative_surface_velocity_payload": [
+            0.001429246340766821,
+            1.761810808047008,
+            0.0033543532356920614
+          ],
+          "relative_normal_speed": 1.5264082022774792,
+          "tangential_relative_speed": 0.8798116945131034,
+          "distance_m": -0.00043676652561358206,
+          "world_force_on_hook": [
+            -0.13407771956571432,
+            0.010309369863435513,
+            0.07395837477800232
+          ],
+          "wrench_contact": [
+            0.15065692927818117,
+            0.028467073851435307,
+            -0.006713758822964502,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "impulse_world_ns": [
+            -0.00013407771956571433,
+            1.0309369863435513e-05,
+            7.395837477800232e-05
+          ]
+        }
+      ],
+      "early_gaps_peak_hook_surface_distance_m": 0.014568103890352613,
+      "active_contact_tangent_speed_median_mps": 0.00479741983183262,
+      "contact_geom_pairs": [
+        "3-15",
+        "3-16",
+        "4-15",
+        "4-16",
+        "6-13",
+        "6-14",
+        "6-15",
+        "6-16",
+        "7-13",
+        "7-14",
+        "7-15",
+        "7-16"
+      ],
+      "same_pair_contact_paths": [
+        {
+          "pair": "3-15",
+          "start_s": 3.2819999999997496,
+          "end_s": 3.3349999999997437,
+          "samples": 54,
+          "point_path_length_m": 0.014990991249411627,
+          "net_point_displacement_m": 0.01373245971851021,
+          "median_tangential_relative_speed_mps": 0.1760803875046889
+        },
+        {
+          "pair": "3-16",
+          "start_s": 3.2829999999997495,
+          "end_s": 3.331999999999744,
+          "samples": 50,
+          "point_path_length_m": 0.009536635416471862,
+          "net_point_displacement_m": 0.008180895254083994,
+          "median_tangential_relative_speed_mps": 0.12024049655203325
+        },
+        {
+          "pair": "4-15",
+          "start_s": 3.2819999999997496,
+          "end_s": 3.3359999999997436,
+          "samples": 55,
+          "point_path_length_m": 0.0149813783831211,
+          "net_point_displacement_m": 0.01375804997905935,
+          "median_tangential_relative_speed_mps": 0.18090495497348494
+        },
+        {
+          "pair": "4-16",
+          "start_s": 3.2829999999997495,
+          "end_s": 3.332999999999744,
+          "samples": 51,
+          "point_path_length_m": 0.009830313150974695,
+          "net_point_displacement_m": 0.00843684338332991,
+          "median_tangential_relative_speed_mps": 0.13615038101625657
+        },
+        {
+          "pair": "6-13",
+          "start_s": 3.415999999999735,
+          "end_s": 3.531999999999722,
+          "samples": 117,
+          "point_path_length_m": 0.01608536880399299,
+          "net_point_displacement_m": 0.013287293684962002,
+          "median_tangential_relative_speed_mps": 0.10446765232204469
+        },
+        {
+          "pair": "6-14",
+          "start_s": 3.422999999999734,
+          "end_s": 3.531999999999722,
+          "samples": 110,
+          "point_path_length_m": 0.01276593380981555,
+          "net_point_displacement_m": 0.010630575199967915,
+          "median_tangential_relative_speed_mps": 0.12216310202156497
+        },
+        {
+          "pair": "6-16",
+          "start_s": 3.36699999999974,
+          "end_s": 3.377999999999739,
+          "samples": 12,
+          "point_path_length_m": 0.0029103680357464874,
+          "net_point_displacement_m": 0.0027573276759605184,
+          "median_tangential_relative_speed_mps": 0.44522021385254645
+        },
+        {
+          "pair": "7-13",
+          "start_s": 3.413999999999735,
+          "end_s": 3.531999999999722,
+          "samples": 119,
+          "point_path_length_m": 0.016455791490350907,
+          "net_point_displacement_m": 0.012116112892956712,
+          "median_tangential_relative_speed_mps": 0.10597856841723777
+        },
+        {
+          "pair": "7-14",
+          "start_s": 3.4199999999997344,
+          "end_s": 3.531999999999722,
+          "samples": 113,
+          "point_path_length_m": 0.01334527426006776,
+          "net_point_displacement_m": 0.01056466828937796,
+          "median_tangential_relative_speed_mps": 0.1292986187412521
+        },
+        {
+          "pair": "7-16",
+          "start_s": 3.360999999999741,
+          "end_s": 3.378999999999739,
+          "samples": 19,
+          "point_path_length_m": 0.004269520575486111,
+          "net_point_displacement_m": 0.0038513153225983774,
+          "median_tangential_relative_speed_mps": 0.46722213062523915
+        }
+      ],
+      "ground_contact_absence_candidate_s": 3.439999999999732,
+      "ground_contact_absence_confirmation_s": 3.489999999999732,
+      "ground_departure_note": "absence of load/hook1-plane contacts for 50 ms; model has ground plane, no stand or sensor; may be a transient bounce"
+    },
+    {
+      "trial_id": "v1.75_r00_c5_continuous",
+      "outcome": "transient_escape",
+      "archived_dynamics_match": true,
+      "first_contact_points": [
+        {
+          "geom_ids": [
+            3,
+            15
+          ],
+          "point_world": [
+            -0.02748794091351046,
+            0.0005018226640203472,
+            0.19247189497099954
+          ],
+          "point_payload": [
+            -0.000523711886480732,
+            -0.01648771873015267,
+            -0.016353544785491562
+          ],
+          "normal_payload": [
+            0.10966771671453307,
+            0.8683347975219743,
+            -0.48370204808651884
+          ],
+          "relative_surface_velocity_payload": [
+            0.001416026675505166,
+            1.7778928085841914,
+            0.0009582450447914652
+          ],
+          "relative_normal_speed": 1.543497979279303,
+          "tangential_relative_speed": 0.882337662202631,
+          "distance_m": -0.0004491147956701899,
+          "world_force_on_hook": [
+            -0.1148054474893494,
+            -0.0031651574799317337,
+            0.030943353396235516
+          ],
+          "wrench_contact": [
+            0.11432195669302074,
+            0.01571713601165037,
+            0.02883161403697724,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "impulse_world_ns": [
+            -0.0001148054474893494,
+            -3.165157479931734e-06,
+            3.094335339623552e-05
+          ]
+        },
+        {
+          "geom_ids": [
+            4,
+            15
+          ],
+          "point_world": [
+            -0.02749157068026779,
+            0.0010925076342249266,
+            0.19213075266321986
+          ],
+          "point_payload": [
+            -0.0011143995598781342,
+            -0.016490877648888947,
+            -0.016694687097611186
+          ],
+          "normal_payload": [
+            0.23578089424317603,
+            0.878009531109742,
+            -0.41654127429384435
+          ],
+          "relative_surface_velocity_payload": [
+            0.0014160357772043317,
+            1.7779044578249616,
+            0.0009581214152534738
+          ],
+          "relative_normal_speed": 1.560951836439406,
+          "tangential_relative_speed": 0.8511031363026961,
+          "distance_m": -0.0005471597819220794,
+          "world_force_on_hook": [
+            -0.13579256788633487,
+            0.009107149168270422,
+            0.032464188594530104
+          ],
+          "wrench_contact": [
+            0.13491618675896222,
+            0.02326104509352521,
+            0.028862285630507925,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "impulse_world_ns": [
+            -0.00013579256788633488,
+            9.107149168270422e-06,
+            3.24641885945301e-05
+          ]
+        }
+      ],
+      "early_gaps_peak_hook_surface_distance_m": 0.048230018631312266,
+      "active_contact_tangent_speed_median_mps": 0.331049373446578,
+      "contact_geom_pairs": [
+        "3-15",
+        "3-16",
+        "4-15",
+        "4-16",
+        "6-13",
+        "6-14",
+        "6-16",
+        "7-13",
+        "7-14",
+        "7-16"
+      ],
+      "same_pair_contact_paths": [
+        {
+          "pair": "3-15",
+          "start_s": 3.288999999999749,
+          "end_s": 3.3369999999997435,
+          "samples": 49,
+          "point_path_length_m": 0.015486268869123491,
+          "net_point_displacement_m": 0.014299174825652938,
+          "median_tangential_relative_speed_mps": 0.20559122268428548
+        },
+        {
+          "pair": "3-16",
+          "start_s": 3.2899999999997487,
+          "end_s": 3.332999999999744,
+          "samples": 44,
+          "point_path_length_m": 0.009590698246628837,
+          "net_point_displacement_m": 0.008424817716170457,
+          "median_tangential_relative_speed_mps": 0.13438486486396345
+        },
+        {
+          "pair": "4-15",
+          "start_s": 3.288999999999749,
+          "end_s": 3.3369999999997435,
+          "samples": 49,
+          "point_path_length_m": 0.01513735108196384,
+          "net_point_displacement_m": 0.01400730808962999,
+          "median_tangential_relative_speed_mps": 0.21839826493713757
+        },
+        {
+          "pair": "4-16",
+          "start_s": 3.2899999999997487,
+          "end_s": 3.333999999999744,
+          "samples": 45,
+          "point_path_length_m": 0.009869983132330177,
+          "net_point_displacement_m": 0.008614330759689917,
+          "median_tangential_relative_speed_mps": 0.16991855331394756
+        },
+        {
+          "pair": "6-13",
+          "start_s": 3.413999999999735,
+          "end_s": 3.448999999999731,
+          "samples": 36,
+          "point_path_length_m": 0.011575692772179012,
+          "net_point_displacement_m": 0.009317556490013021,
+          "median_tangential_relative_speed_mps": 0.24795161766734108
+        },
+        {
+          "pair": "6-14",
+          "start_s": 3.422999999999734,
+          "end_s": 3.4449999999997316,
+          "samples": 23,
+          "point_path_length_m": 0.004660125608128536,
+          "net_point_displacement_m": 0.004130601535937201,
+          "median_tangential_relative_speed_mps": 0.3276742387839671
+        },
+        {
+          "pair": "6-16",
+          "start_s": 3.3649999999997404,
+          "end_s": 3.376999999999739,
+          "samples": 13,
+          "point_path_length_m": 0.0032156140167390623,
+          "net_point_displacement_m": 0.0030078428499374023,
+          "median_tangential_relative_speed_mps": 0.43768953999678534
+        },
+        {
+          "pair": "7-13",
+          "start_s": 3.412999999999735,
+          "end_s": 3.4479999999997313,
+          "samples": 36,
+          "point_path_length_m": 0.011683317532859953,
+          "net_point_displacement_m": 0.009299001687266056,
+          "median_tangential_relative_speed_mps": 0.3056350525105672
+        },
+        {
+          "pair": "7-14",
+          "start_s": 3.4189999999997345,
+          "end_s": 3.4459999999997315,
+          "samples": 28,
+          "point_path_length_m": 0.0062431058788361676,
+          "net_point_displacement_m": 0.005736025100501813,
+          "median_tangential_relative_speed_mps": 0.39670070560960025
+        },
+        {
+          "pair": "7-16",
+          "start_s": 3.359999999999741,
+          "end_s": 3.377999999999739,
+          "samples": 19,
+          "point_path_length_m": 0.004492410800695395,
+          "net_point_displacement_m": 0.004026281072652817,
+          "median_tangential_relative_speed_mps": 0.4618060910426352
+        }
+      ],
+      "ground_contact_absence_candidate_s": null,
+      "ground_contact_absence_confirmation_s": null,
+      "ground_departure_note": "absence of load/hook1-plane contacts for 50 ms; model has ground plane, no stand or sensor; may be a transient bounce"
+    }
+  ],
+  "mujoco_version": "2.1.5",
+  "point_tracking_limitation": "geom pairs can change; contact.pos is not a material marker"
+}

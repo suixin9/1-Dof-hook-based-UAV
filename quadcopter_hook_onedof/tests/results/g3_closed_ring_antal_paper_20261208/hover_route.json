@@ -1,0 +1,8 @@
+{
+  "insertion_depth_m": 0.012499999999999997,
+  "entry_z_offset_m": 0.004499999999999995,
+  "seat_rise_m": 0.006358196413797746,
+  "min_entry_capsule_gap_m": 0.0005864662381854322,
+  "min_upward_contact_normal": 0.8503793861168696,
+  "seed_pose_gap_m": -4.2518969305807564e-05
+}

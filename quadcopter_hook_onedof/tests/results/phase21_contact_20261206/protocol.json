@@ -1,0 +1,1839 @@
+{
+  "configuration": {
+    "diagnostic_window_s": [
+      0.4,
+      0.55
+    ],
+    "plot_contact_window_end_s": 0.58,
+    "steps_ms": [
+      1.0,
+      0.5,
+      0.25
+    ],
+    "time_constants_ms": [
+      20.0,
+      10.0,
+      5.0
+    ],
+    "compliance_step_ms": 0.5,
+    "verification_step_ms": 0.25,
+    "bench_elevation_m": 0.2,
+    "bench_duration_s": 3.0,
+    "bench_measurement_window_s": 0.5,
+    "separation_displacement_m": 0.001
+  },
+  "frozen_inputs_sha256": {
+    "scene": "4a869ee4e8a18849c2026eeb837d034970ddeee331d671d4d6b7bd619596dd38",
+    "reference": "4e287990b84a17e46729780d2f2037fc5ba98e5aac418d549fb9334c7e5d49dc",
+    "original_1ms": "311b96131884daba1fc362a6acb6787368cc30f76ba607da2e02a23f63241520",
+    "original_0.5ms": "f7a016e08e5a97bbbdcbd98197bef427a5193d4bd1bc594ba54808f087028bd6",
+    "fixture_pose": "a541403a7d5cbd825afce775cac344c1030c6129bd14bf986f63628073d69685",
+    "controller": "7ea6f29963d202a5d1e97096be96d637029fffb6ed8c58670af503f85a2e4dab",
+    "controller_base": "e0ddd725eea80fbe5e14bd6846041f34a963f51dcc1a8a6573db69cf6b8dd14f"
+  },
+  "mujoco": "2.1.5",
+  "control_dt_s": 0.01,
+  "baseline_observed_parameters": {
+    "solref": [
+      0.02,
+      1.0
+    ],
+    "solimp": [
+      0.9,
+      0.95,
+      0.001,
+      0.5,
+      2.0
+    ],
+    "friction": [
+      1.0,
+      1.0,
+      0.005,
+      0.0001,
+      0.0001
+    ],
+    "condim": 3,
+    "margin": 0.0,
+    "gap": 0.0,
+    "includemargin": 0.0
+  },
+  "runs": {
+    "tau20_dt1": {
+      "solver_options": {
+        "solver": "mjSOL_NEWTON",
+        "iterations": 100,
+        "integrator": "mjINT_EULER",
+        "tolerance": 1e-08,
+        "cone": "mjCONE_PYRAMIDAL",
+        "refsafe": true,
+        "disableflags": 0,
+        "enableflags": 0
+      },
+      "observed_pair_parameters": {
+        "drone_hook_2 / payload_hook_5": {
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_2 / payload_hook_6": {
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_1 / payload_hook_5": {
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_1 / payload_hook_6": {
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_3 / payload_hook_5": {
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_3 / payload_hook_6": {
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_4 / payload_hook_5": {
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_4 / payload_hook_6": {
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        }
+      },
+      "predefined_pair_count": 0
+    },
+    "tau20_dt0.5": {
+      "solver_options": {
+        "solver": "mjSOL_NEWTON",
+        "iterations": 100,
+        "integrator": "mjINT_EULER",
+        "tolerance": 1e-08,
+        "cone": "mjCONE_PYRAMIDAL",
+        "refsafe": true,
+        "disableflags": 0,
+        "enableflags": 0
+      },
+      "observed_pair_parameters": {
+        "drone_hook_2 / payload_hook_5": {
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_2 / payload_hook_6": {
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_1 / payload_hook_5": {
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_1 / payload_hook_6": {
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        }
+      },
+      "predefined_pair_count": 0
+    },
+    "tau20_dt0.25": {
+      "solver_options": {
+        "solver": "mjSOL_NEWTON",
+        "iterations": 100,
+        "integrator": "mjINT_EULER",
+        "tolerance": 1e-08,
+        "cone": "mjCONE_PYRAMIDAL",
+        "refsafe": true,
+        "disableflags": 0,
+        "enableflags": 0
+      },
+      "observed_pair_parameters": {
+        "drone_hook_2 / payload_hook_5": {
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_2 / payload_hook_6": {
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_1 / payload_hook_5": {
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_1 / payload_hook_6": {
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        }
+      },
+      "predefined_pair_count": 0
+    },
+    "tau10_dt0.5": {
+      "solver_options": {
+        "solver": "mjSOL_NEWTON",
+        "iterations": 100,
+        "integrator": "mjINT_EULER",
+        "tolerance": 1e-08,
+        "cone": "mjCONE_PYRAMIDAL",
+        "refsafe": true,
+        "disableflags": 0,
+        "enableflags": 0
+      },
+      "observed_pair_parameters": {
+        "drone_hook_2 / payload_hook_5": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_2 / payload_hook_6": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_1 / payload_hook_5": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_1 / payload_hook_6": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_4 / payload_hook_5": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_4 / payload_hook_6": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_3 / payload_hook_5": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_3 / payload_hook_6": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        }
+      },
+      "predefined_pair_count": 40
+    },
+    "tau5_dt0.5": {
+      "solver_options": {
+        "solver": "mjSOL_NEWTON",
+        "iterations": 100,
+        "integrator": "mjINT_EULER",
+        "tolerance": 1e-08,
+        "cone": "mjCONE_PYRAMIDAL",
+        "refsafe": true,
+        "disableflags": 0,
+        "enableflags": 0
+      },
+      "observed_pair_parameters": {
+        "drone_hook_2 / payload_hook_5": {
+          "solref": [
+            0.005,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_2 / payload_hook_6": {
+          "solref": [
+            0.005,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_1 / payload_hook_5": {
+          "solref": [
+            0.005,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_1 / payload_hook_6": {
+          "solref": [
+            0.005,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_3 / payload_hook_5": {
+          "solref": [
+            0.005,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_3 / payload_hook_6": {
+          "solref": [
+            0.005,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_4 / payload_hook_5": {
+          "solref": [
+            0.005,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_4 / payload_hook_6": {
+          "solref": [
+            0.005,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        }
+      },
+      "predefined_pair_count": 40
+    },
+    "static_tau20_dt0.5": {
+      "solver_options": {
+        "solver": "mjSOL_NEWTON",
+        "iterations": 100,
+        "integrator": "mjINT_EULER",
+        "tolerance": 1e-08,
+        "cone": "mjCONE_PYRAMIDAL",
+        "refsafe": true,
+        "disableflags": 0,
+        "enableflags": 0
+      },
+      "observed_pair_parameters": {
+        "drone_hook_3 / payload_hook_5": {
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_3 / payload_hook_6": {
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_4 / payload_hook_5": {
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_4 / payload_hook_6": {
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        }
+      },
+      "predefined_pair_count": 0
+    },
+    "static_tau10_dt0.5": {
+      "solver_options": {
+        "solver": "mjSOL_NEWTON",
+        "iterations": 100,
+        "integrator": "mjINT_EULER",
+        "tolerance": 1e-08,
+        "cone": "mjCONE_PYRAMIDAL",
+        "refsafe": true,
+        "disableflags": 0,
+        "enableflags": 0
+      },
+      "observed_pair_parameters": {
+        "drone_hook_3 / payload_hook_5": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_3 / payload_hook_6": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_4 / payload_hook_5": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_4 / payload_hook_6": {
+          "solref": [
+            0.01,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        }
+      },
+      "predefined_pair_count": 40
+    },
+    "static_tau5_dt0.5": {
+      "solver_options": {
+        "solver": "mjSOL_NEWTON",
+        "iterations": 100,
+        "integrator": "mjINT_EULER",
+        "tolerance": 1e-08,
+        "cone": "mjCONE_PYRAMIDAL",
+        "refsafe": true,
+        "disableflags": 0,
+        "enableflags": 0
+      },
+      "observed_pair_parameters": {
+        "drone_hook_3 / payload_hook_5": {
+          "solref": [
+            0.005,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_3 / payload_hook_6": {
+          "solref": [
+            0.005,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_4 / payload_hook_5": {
+          "solref": [
+            0.005,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_4 / payload_hook_6": {
+          "solref": [
+            0.005,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        }
+      },
+      "predefined_pair_count": 40
+    },
+    "tau5_dt0.25": {
+      "solver_options": {
+        "solver": "mjSOL_NEWTON",
+        "iterations": 100,
+        "integrator": "mjINT_EULER",
+        "tolerance": 1e-08,
+        "cone": "mjCONE_PYRAMIDAL",
+        "refsafe": true,
+        "disableflags": 0,
+        "enableflags": 0
+      },
+      "observed_pair_parameters": {
+        "drone_hook_2 / payload_hook_5": {
+          "solref": [
+            0.005,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_2 / payload_hook_6": {
+          "solref": [
+            0.005,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_1 / payload_hook_5": {
+          "solref": [
+            0.005,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_1 / payload_hook_6": {
+          "solref": [
+            0.005,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_3 / payload_hook_5": {
+          "solref": [
+            0.005,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_3 / payload_hook_6": {
+          "solref": [
+            0.005,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_4 / payload_hook_5": {
+          "solref": [
+            0.005,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_4 / payload_hook_6": {
+          "solref": [
+            0.005,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        }
+      },
+      "predefined_pair_count": 40
+    },
+    "static_tau5_dt0.25": {
+      "solver_options": {
+        "solver": "mjSOL_NEWTON",
+        "iterations": 100,
+        "integrator": "mjINT_EULER",
+        "tolerance": 1e-08,
+        "cone": "mjCONE_PYRAMIDAL",
+        "refsafe": true,
+        "disableflags": 0,
+        "enableflags": 0
+      },
+      "observed_pair_parameters": {
+        "drone_hook_3 / payload_hook_5": {
+          "solref": [
+            0.005,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_3 / payload_hook_6": {
+          "solref": [
+            0.005,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_4 / payload_hook_5": {
+          "solref": [
+            0.005,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_4 / payload_hook_6": {
+          "solref": [
+            0.005,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        }
+      },
+      "predefined_pair_count": 40
+    },
+    "fixed_tau20_dt1": {
+      "solver_options": {
+        "solver": "mjSOL_NEWTON",
+        "iterations": 100,
+        "integrator": "mjINT_EULER",
+        "tolerance": 1e-08,
+        "cone": "mjCONE_PYRAMIDAL",
+        "refsafe": true,
+        "disableflags": 0,
+        "enableflags": 0
+      },
+      "observed_pair_parameters": {
+        "drone_hook_2 / payload_hook_5": {
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_2 / payload_hook_6": {
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_1 / payload_hook_5": {
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_1 / payload_hook_6": {
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        }
+      },
+      "predefined_pair_count": 0
+    },
+    "fixed_tau20_dt0.5": {
+      "solver_options": {
+        "solver": "mjSOL_NEWTON",
+        "iterations": 100,
+        "integrator": "mjINT_EULER",
+        "tolerance": 1e-08,
+        "cone": "mjCONE_PYRAMIDAL",
+        "refsafe": true,
+        "disableflags": 0,
+        "enableflags": 0
+      },
+      "observed_pair_parameters": {
+        "drone_hook_2 / payload_hook_5": {
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_2 / payload_hook_6": {
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_1 / payload_hook_5": {
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        },
+        "drone_hook_1 / payload_hook_6": {
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "friction": [
+            1.0,
+            1.0,
+            0.005,
+            0.0001,
+            0.0001
+          ],
+          "condim": 3,
+          "margin": 0.0,
+          "gap": 0.0,
+          "includemargin": 0.0
+        }
+      },
+      "predefined_pair_count": 0
+    }
+  },
+  "selected_tau_ms": 5.0,
+  "comparisons": {
+    "original_1_vs_0.5": {
+      "first_load_divergence_s": null,
+      "first_relative_hook_divergence_s": 0.448,
+      "first_force_divergence_0.1N_s": 0.442,
+      "max_load_separation_mm": 0.01832086599063672,
+      "max_force_difference_N": 0.3540781790118382,
+      "threshold_mm": 1.0,
+      "max_load_separation_before_0_427_mm": 4.724364866345335e-08
+    },
+    "original_0.5_vs_0.25": {
+      "first_load_divergence_s": null,
+      "first_relative_hook_divergence_s": null,
+      "first_force_divergence_0.1N_s": 0.441,
+      "max_load_separation_mm": 0.0026059222503579033,
+      "max_force_difference_N": 0.37187955626775726,
+      "threshold_mm": 1.0,
+      "max_load_separation_before_0_427_mm": 1.514973253869312e-08
+    },
+    "fixed_1_vs_0.5": {
+      "first_load_divergence_s": null,
+      "first_relative_hook_divergence_s": 0.448,
+      "first_force_divergence_0.1N_s": 0.442,
+      "max_load_separation_mm": 0.018272374828877794,
+      "max_force_difference_N": 0.3544795578601073,
+      "threshold_mm": 1.0,
+      "max_load_separation_before_0_427_mm": 1.5765245315559193e-10
+    },
+    "selected_0.5_vs_0.25": {
+      "first_load_divergence_s": null,
+      "first_relative_hook_divergence_s": 0.5045000000000001,
+      "first_force_divergence_0.1N_s": 0.4285,
+      "max_load_separation_mm": 0.018105434453290017,
+      "max_force_difference_N": 0.21930032136863464,
+      "threshold_mm": 1.0,
+      "max_load_separation_before_0_427_mm": 1.514973253869312e-08
+    }
+  },
+  "static_fixture_qpos": [
+    1.0,
+    -3.880108957148159e-18,
+    0.8877959927255128,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.25,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "equal_tau_overlay_audit": {
+    "state_count": 301,
+    "max_load_force_difference_N": 0.0
+  },
+  "payload_weight_N": 0.596448
+}

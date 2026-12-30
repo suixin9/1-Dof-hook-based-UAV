@@ -1,0 +1,39 @@
+{
+  "frozen_model_sha256": "b0f18b29e1618040a5237d003635abe6374a1598ad8b3af8f4be7532d822c01a",
+  "planned_event_s": 4.2,
+  "fixed_target": true,
+  "height_correction_m": 0.01,
+  "physical_timestep_s": 0.0005,
+  "seeds": [
+    0,
+    1
+  ],
+  "position_grid_mm": [
+    -5,
+    0,
+    5
+  ],
+  "velocity_grid_mps": [
+    -0.03,
+    0.0,
+    0.03
+  ],
+  "reference_position_pulse_s": [
+    3.6,
+    4.0,
+    4.24,
+    4.55
+  ],
+  "reference_velocity_pulse_s": [
+    3.95,
+    4.2,
+    4.55
+  ],
+  "trial_count": 18,
+  "full_horizon_runs": 0,
+  "geometry_gate": {
+    "passed": true,
+    "failures": [],
+    "criterion": "same first hook geom pair within each seed; adjacent grid geometry shifts <=10 mm and normal rotations <=20 deg"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "extra_hover_s": 30,
+  "hover_windows_s": {
+    "early": [
+      5,
+      10
+    ],
+    "middle": [
+      10,
+      20
+    ],
+    "late": [
+      20,
+      30
+    ],
+    "all": [
+      0,
+      30
+    ]
+  },
+  "strict_initial_last_s": 2,
+  "dynamic_window_from_c5_start_s": [
+    1,
+    3.67
+  ],
+  "primary_comparison": "within same trial early/late/dynamic; old trial contextual only",
+  "trajectory_speed_mps": 1.5,
+  "reference_and_px4_parameters_unchanged": true,
+  "truth_for_control": false,
+  "one_trial_only": true,
+  "single_factor": "Generated Gazebo magnetic reference: ECL lookup for declination, inclination and strength",
+  "baseline": "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_estimator_validation_20261015",
+  "parameters_or_noise_changed": false,
+  "ground_verification": {
+    "duration_wall_s": 20,
+    "skip_initial_s": 2,
+    "min_samples": 500,
+    "declination_tolerance_deg": 0.12,
+    "inclination_tolerance_deg": 0.12,
+    "strength_tolerance_gauss": 0.0006,
+    "require_unarmed": true,
+    "require_loaded_library_hash": true
+  }
+}

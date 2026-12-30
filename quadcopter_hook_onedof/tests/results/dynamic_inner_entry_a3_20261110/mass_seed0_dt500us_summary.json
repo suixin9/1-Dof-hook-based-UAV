@@ -1,0 +1,62 @@
+{
+  "trial": "mass_seed0_dt500us",
+  "seed_index": 0,
+  "random_seed": 10717635718390995590,
+  "physics_timestep_s": 0.0005,
+  "consistent_mass_inertia": true,
+  "repaired_reference": false,
+  "load_initial_pose_wxyz": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "initial_disturbance": {
+    "drone_pos": [
+      -0.008461494872550854,
+      -0.00313574347282682,
+      -0.005861897005215371
+    ],
+    "drone_vel": [
+      -0.0012816344668501768,
+      -0.003141197899673969,
+      0.012676557535649988
+    ],
+    "theta": 0.0026798572793385184,
+    "alpha": 0.026582039488454057
+  },
+  "load_box_mass_kg": 0.1,
+  "load_box_inertia_kg_m2": [
+    0.0002708333333333334,
+    0.0002708333333333334,
+    0.00037499999999999995
+  ],
+  "load_hook_mass_kg": 0.0008000000000000001,
+  "contact_solref_time_constant_s": 0.01,
+  "first_positive_hook_contact_s": 4.22200000000038,
+  "first_inner_region_s": 4.337,
+  "longest_inner_region_span_s": 3.8629999999999995,
+  "max_inside_depth_during_contact_mm": 28.327194090280457,
+  "max_capsule_penetration_mm": 2.4535389634881644,
+  "peak_penetration_time_s": 7.3100000000000005,
+  "sampled_states_penetration_over_3mm": 0,
+  "near_complete_penetration": false,
+  "max_control_fraction_of_limit": 2.7016681025780147,
+  "control_updates_exceeding_limit": 4,
+  "control_update_count": 821,
+  "after_lift_contact_ratio": 1.0,
+  "last_half_contact_ratio": 1.0,
+  "last_half_inner_region_ratio": 1.0,
+  "last_half_min_inside_depth_mm": 26.986893957666073,
+  "last_half_max_penetration_mm": 1.828765833353372,
+  "last_half_mean_weighted_slip_mps": 0.0030050743878665257,
+  "end_inside_depth_mm": 27.901876467506725,
+  "end_inner_force_n": 2.5511786720223064,
+  "end_load_z_m": 0.38037420753187967,
+  "peak_load_z_m": 0.9013989450044462,
+  "end_contact_pairs": "6/14;6/15;7/14;7/15",
+  "qualified_dynamic_reach": true
+}

@@ -35,6 +35,8 @@
             <geom type="capsule" pos="0 0.02598 0.07000" euler="0.00000 0 0" size="0.005 0.01800" mass="0.0001"/>
             <geom type="capsule" pos="0 0.01299 0.09250" euler="1.04720 0 0" size="0.005 0.01800" mass="0.0001"/>
             <geom type="capsule" pos="0 -0.01299 0.09250" euler="2.09440 0 0" size="0.005 0.01800" mass="0.0001"/>
+            <!-- Lowest point of drone hook (for distance/contact phase logic) -->
+            <site name="hook0_tip" pos="0 -0.031 0.109" type="sphere" size="0.003" rgba="1 0 0 1"/>
 
 
 
@@ -66,6 +68,8 @@
             <geom type="capsule" pos="0 0.01061 0.09561" euler="1.17810 0 0" size="0.005 0.01378" mass="0.0001"/>
             <geom type="capsule" pos="0 -0.01061 0.09561" euler="1.96350 0 0" size="0.005 0.01378" mass="0.0001"/>
             <geom type="capsule" pos="0 -0.02561 0.08061" euler="2.74889 0 0" size="0.005 0.01378" mass="0.0001"/>
+            <!-- Highest point of payload hook (for distance/contact phase logic) -->
+            <site name="payload_hook_point" pos="0 -0.011 0.109" type="sphere" size="0.003" rgba="0 1 0 1"/>
 
 
 

@@ -1,0 +1,27 @@
+{
+  "ring_xml": "tests/results/g3_closed_ring_quickcheck_20261208/G3_payload_ring.xml",
+  "ring_sha256": "d279357cb992f306dfcde3da11a53d98b65d4d95bcba8473be4e778aefce8f86",
+  "initial_samples_sha256": "a86d19875bf8b8fee3e10013f202ccee73357c1660c666593d458a777fb62db3",
+  "all_samples_sha256": "899b0a02a9c639527aa6f2711040d676e7b684dbc16ce3102ec45ad7257dabae",
+  "mujoco_version": "2.1.5",
+  "approach_distance_m": 1.0,
+  "dynamic_approach_duration_s": 1.33,
+  "dynamic_terminal_speed_mps": 1.5,
+  "dynamic_terminal_ax_mps2": 0.0,
+  "physics_step_s": 0.0005,
+  "ring_bore_mm": 20.0,
+  "effective_disk_radius_mm": 5.0,
+  "pairs_per_condition": 50,
+  "noise_seed": 20261208,
+  "noise_distribution": "Per-trial independent uniform world y,z target estimate bias in [-3,3] mm",
+  "conditions": [
+    "Frozen initial perturbations with a correct target estimate",
+    "Same initial perturbations, same y,z target estimate bias for all three methods"
+  ],
+  "analysis": "Primary results use all 50 frozen initial states; nominal checks are excluded. Formal tables use the unmodified success and metric definitions from the paper trial runner.",
+  "hover_baseline": "Existing corrected ZVD-shaped approach, alignment, insertion and seating technique; the nominal route is generated geometrically on the true ring once, before outcomes. In noisy runs the hover reference uses the same estimated target as both dynamic methods.",
+  "success_protocol_sha256": "7b19e12cad4eab1568542eb6d85b3f4d994d23f1927c7975b19ace2e0fc118aa",
+  "reference_code_sha256": "4b131b06d0ceadf30d62453e164e9cb4eac7006e6b5f38fd7650611c3522db13",
+  "controller_sha256": "e0ddd725eea80fbe5e14bd6846041f34a963f51dcc1a8a6573db69cf6b8dd14f",
+  "robust_controller_sha256": "7ea6f29963d202a5d1e97096be96d637029fffb6ed8c58670af503f85a2e4dab"
+}

@@ -1,0 +1,35 @@
+{
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 60,
+  "field_of_view_deg": 34.0,
+  "camera_distance_m": 4.259057853174482,
+  "camera_lookat_m": [
+    1.4194924399619013,
+    0.0012443307809566378,
+    0.8340061389793237
+  ],
+  "camera_azimuth_deg": 90.0,
+  "camera_elevation_deg": -3.0,
+  "source_rule": "The archived unperturbed nominal run for each method",
+  "hover": {
+    "source": "tests/results/g3_closed_ring_antal_hover_20261208/raw/antal_00.npz",
+    "source_sha256": "9e1c162c88980f6e672ab00ee283f831f3be600147a1d52eabe09a478bd01444",
+    "frames": 747,
+    "simulation_end_s": 12.42
+  },
+  "com": {
+    "source": "tests/results/g3_closed_ring_antal_paper_20261208/raw/nominal_00_com.npz",
+    "source_sha256": "b9ed11b286d70523765ecd7d1c566cbb8d9b2f25f3f87f5e29854e638dbc56e6",
+    "frames": 307,
+    "simulation_end_s": 5.1000000000000005
+  },
+  "ht": {
+    "source": "tests/results/g3_closed_ring_antal_paper_20261208/raw/nominal_00_ht.npz",
+    "source_sha256": "f28b6782375707a9e344107d0042c6e7215f3f9feac74403ef003ebe35408f9a",
+    "frames": 307,
+    "simulation_end_s": 5.1000000000000005
+  }
+}

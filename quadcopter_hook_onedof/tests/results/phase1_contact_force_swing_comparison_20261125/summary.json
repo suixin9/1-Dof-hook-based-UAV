@@ -1,0 +1,20 @@
+[
+  {
+    "method": "baseline_com",
+    "first_contact_s": 3.6479999999997093,
+    "saved_first_contact_s": 3.6479999999997093,
+    "maximum_abs_swing_deg": 29.927648573825966,
+    "peak_contact_force_N": 4.602847820403835,
+    "positive_contact_samples": 7293,
+    "replay_max_alpha_error_rad": 0.0
+  },
+  {
+    "method": "hook_tip_flatness",
+    "first_contact_s": 3.668999999999707,
+    "saved_first_contact_s": 3.668999999999707,
+    "maximum_abs_swing_deg": 24.308596278683158,
+    "peak_contact_force_N": 3.920757879917617,
+    "positive_contact_samples": 7265,
+    "replay_max_alpha_error_rad": 0.0
+  }
+]

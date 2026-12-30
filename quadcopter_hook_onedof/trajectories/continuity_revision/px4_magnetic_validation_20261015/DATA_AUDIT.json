@@ -1,0 +1,48 @@
+{
+  "protected_file_count": 537,
+  "protected_changed": [],
+  "original_assets_match_baseline": true,
+  "config_identical": true,
+  "logger_identical": true,
+  "source_csv_sha256": "803c454f598e392d046fe221ad398164f9e7e058b7df6a781c34633fef81930d",
+  "common_parameter_changes": {},
+  "parameter_coverage_difference": {},
+  "recorded_initial_parameters": 655,
+  "publish_rates": {
+    "estimator_observation_hover": {
+      "samples": 3000,
+      "mean_hz": 99.9997807340582,
+      "max_gap_s": 0.01019545199960703
+    },
+    "c5_precontact": {
+      "samples": 367,
+      "mean_hz": 100.00105809859905,
+      "max_gap_s": 0.010310622999895713
+    }
+  },
+  "owned_processes_still_running": {
+    "px4": false,
+    "gazebo": false,
+    "mavros": false
+  },
+  "loaded_gazebo_plugins": {
+    "/home/sx/PX4-Autopilot/build/px4_sitl_default/build_gazebo/libgazebo_mavlink_interface.so": "71bf9894654ff57d1b3f0721a7a7655f5224ecb8e1e787ae9fac2dc5406850b9",
+    "/home/sx/PX4-Autopilot/build/px4_sitl_default/build_gazebo/libgazebo_imu_plugin.so": "0e1a59032b6dfe0137b6f628a7a608e7e20a6577b5fbdcf8afa4166038dc07a5",
+    "/home/sx/PX4-Autopilot/build/px4_sitl_default/build_gazebo/libgazebo_barometer_plugin.so": "37ce27f3e38affdb919c782ce0a81cfe07910c524fb2c820e47501b8c2a65391",
+    "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_magnetic_validation_20261015/magnetic_build/lib/libgazebo_magnetometer_plugin.so": "4e9650c06faeb024fc99846005205c33be5bcf1619425338bb0a9ba6e41767cd",
+    "/home/sx/PX4-Autopilot/build/px4_sitl_default/build_gazebo/libgazebo_groundtruth_plugin.so": "fe5b80cd5b6b064f5ea6ba1c4bcdfabf1055b165485b226c1335e217bd274cec",
+    "/home/sx/PX4-Autopilot/build/px4_sitl_default/build_gazebo/libgazebo_motor_model.so": "7619a1ff9fc46996d4c189a5f191c105c580f534cef43b7bfcc14c0a5b6b79ac",
+    "/home/sx/PX4-Autopilot/build/px4_sitl_default/build_gazebo/libgazebo_multirotor_base_plugin.so": "e495af9fa964c86412134ebe3c2baf288971f3783c907c4c07bcd61e7461a8e6",
+    "/home/sx/PX4-Autopilot/build/px4_sitl_default/build_gazebo/libgazebo_gps_plugin.so": "08176c16805c3460bf3512ee2780e36eee1886a616901e8a145f128e950ffb6e",
+    "/opt/ros/noetic/lib/libgazebo_ros_api_plugin.so": "faeded3fbb7807bcb57d917ae30311d1504344123ff27337f702f9ebc629c219"
+  },
+  "completed_flight_count": 1,
+  "completed": true,
+  "armed_at_exit": false,
+  "execution_error_s": 0.0007265079992793133,
+  "notes": [
+    "Original control/player unchanged; wrapper adds only mandatory magnetic verification guard.",
+    "Latest projection audit changes offline coordinate conversion only; flight implementation_at_run is frozen.",
+    "Failed offline link preparations and intermediate comparisons retained separately; only one flight."
+  ]
+}

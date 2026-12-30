@@ -1,0 +1,49 @@
+{
+  "protected_files": 933,
+  "changed_files": [],
+  "all_main_traces_verified": 128,
+  "independent_replays_bitwise_verified": 6,
+  "original_core_and_results_unchanged": true,
+  "environment": {
+    "python": "3.10.20",
+    "mujoco": "2.1.5",
+    "numpy": "1.26.4",
+    "scipy": "1.8.0",
+    "model_timestep": 0.001,
+    "integrator": 0,
+    "solver": 2,
+    "iterations": 100,
+    "tolerance": 1e-08,
+    "hook_geom_friction": [
+      1.0,
+      0.005,
+      0.0001
+    ],
+    "hook_geom_solref": [
+      0.02,
+      1.0
+    ],
+    "hook_geom_solimp": [
+      0.9,
+      0.95,
+      0.001,
+      0.5,
+      2.0
+    ],
+    "hook_geom_condim": 3
+  },
+  "execution_scripts": [
+    "analysis.capture_diagnosis",
+    "analysis.replay_capture_contacts",
+    "analysis.audit_capture_factorization",
+    "analysis.write_capture_diagnosis_report"
+  ],
+  "tests": {
+    "previous_and_new_unittest_count": 40,
+    "previous_and_new_passed": true,
+    "function_style_original_tests": 7,
+    "function_style_passed": true,
+    "total": 47,
+    "new_tests": 8
+  }
+}

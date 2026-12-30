@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "planner_function": "hook_tip_flatness.construct_cable_equivalent_hook_tip_reference",
+  "parameter_basis": "Phase 1 nominal hook-tip flatness experiment; configurable via JSON",
+  "config": {
+    "planner": {
+      "init_pos_load": [
+        0.0,
+        0.0,
+        0.64
+      ],
+      "load_yaw": 0.0,
+      "load_mass": 0.1,
+      "target_speed": 1.5,
+      "cruise_speed": 2.0,
+      "dt": 0.01,
+      "approach_distance": 2.0,
+      "capture_x_offset": -0.04,
+      "capture_y_offset": -0.03,
+      "capture_z_offset": 0.0,
+      "hook_height_margin": -0.03,
+      "capture_velocity": null,
+      "capture_acceleration": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "capture_hold_duration": 0.0,
+      "capture_hold_velocity": null,
+      "capture_hold_position_offset": null,
+      "lift_height": 1.0,
+      "cruise_extra_s": 5.69,
+      "effective_length": null,
+      "terminal_mode": "position_velocity_acceleration",
+      "travel_axis": "x"
+    },
+    "frame": {
+      "enu_yaw_deg": 0.0,
+      "enu_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "source_sha256": {
+    "planning/export_hook_tip_reference.py": "577868bb5e55922cf36c86af2f47b9db21011cf66af58fa08ebbe71b7e612e3a",
+    "planning/hook_tip_flatness.py": "16a5d39ad68821a0a5de2ef8c8f2d643f15a38573f4c6c178b53e227e99c4187",
+    "planning/fast_hook_trajectory.py": "cf4186c2a7d11b1440214d60930868b17acdacc5d97107b6b52c0e9f44458818"
+  },
+  "columns": [
+    "t",
+    "x",
+    "y",
+    "z",
+    "vx",
+    "vy",
+    "vz",
+    "ax",
+    "ay",
+    "az",
+    "yaw",
+    "hook_x",
+    "hook_y",
+    "hook_z",
+    "hook_vx",
+    "hook_vy",
+    "hook_vz",
+    "hook_ax",
+    "hook_ay",
+    "hook_az",
+    "cable_dx",
+    "cable_dy",
+    "cable_dz",
+    "specific_tension",
+    "phase_id",
+    "t_contact",
+    "is_planned_capture"
+  ],
+  "units": {
+    "time": "s",
+    "position": "m",
+    "velocity": "m/s",
+    "acceleration": "m/s^2",
+    "yaw": "rad",
+    "cable_direction": "unit vector",
+    "specific_tension": "m/s^2"
+  },
+  "coordinate_frame": {
+    "source": "planner_world: right-handed, z up; horizontal compass alignment unspecified",
+    "output": "local ENU by explicit user-configurable alignment assumption",
+    "alignment": "Rz(enu_yaw_deg) maps planner axes into local ENU; offset maps origins",
+    "identity_assumption": "At zero rotation, planner +x is East, +y is North, +z is Up",
+    "R_enu_from_planner": [
+      [
+        1.0,
+        -0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "offset_enu_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "yaw_convention": "counterclockwise from output +x about +z, wrapped to [-pi, pi)"
+  },
+  "sampling": {
+    "dt_s": 0.01,
+    "clock": "Original simulation reference clock: row_index * dt",
+    "rows": 1102,
+    "end_csv_s": 11.01,
+    "total_nominal_duration_s": 10.999523809523811,
+    "phases": [
+      {
+        "phase_id": 0,
+        "name": "hook_tip_takeoff",
+        "start_row": 0,
+        "row_count": 100,
+        "duration_nominal_s": 1.0,
+        "start_nominal_s": 0.0,
+        "start_csv_s": 0.0,
+        "last_csv_s": 0.99,
+        "controller_mode": "geom"
+      },
+      {
+        "phase_id": 1,
+        "name": "hook_tip_approach",
+        "start_row": 100,
+        "row_count": 267,
+        "duration_nominal_s": 2.6666666666666665,
+        "start_nominal_s": 1.0,
+        "start_csv_s": 1.0,
+        "last_csv_s": 3.66,
+        "controller_mode": "geom"
+      },
+      {
+        "phase_id": 2,
+        "name": "hook_tip_lift",
+        "start_row": 367,
+        "row_count": 115,
+        "duration_nominal_s": 1.1428571428571428,
+        "start_nominal_s": 3.6666666666666665,
+        "start_csv_s": 3.67,
+        "last_csv_s": 4.8100000000000005,
+        "controller_mode": "geom_load0.100"
+      },
+      {
+        "phase_id": 3,
+        "name": "hook_tip_cruise",
+        "start_row": 482,
+        "row_count": 620,
+        "duration_nominal_s": 6.190000000000001,
+        "start_nominal_s": 4.809523809523809,
+        "start_csv_s": 4.82,
+        "last_csv_s": 11.01,
+        "controller_mode": "geom_load0.100"
+      }
+    ]
+  },
+  "planned_capture": {
+    "row": 367,
+    "t_csv_s": 3.67,
+    "t_nominal_s": 3.6666666666666665,
+    "sampling_delay_s": 0.0033333333333334103,
+    "quad_position_enu_m": [
+      -0.04,
+      0.0010000000000000009,
+      0.638
+    ],
+    "quad_velocity_enu_mps": [
+      1.2864063340317544,
+      0.0,
+      6.24321219500068e-05
+    ],
+    "quad_acceleration_enu_mps2": [
+      20.923353148187008,
+      0.0,
+      0.03159242218192526
+    ],
+    "yaw_enu_rad": 0.0,
+    "hook_position_enu_m": [
+      -0.04,
+      -0.03,
+      0.129
+    ],
+    "hook_velocity_enu_mps": [
+      1.5,
+      0.0,
+      0.0
+    ],
+    "hook_acceleration_enu_mps2": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload_hook_point_enu_m": [
+      -0.011,
+      0.0,
+      0.159
+    ],
+    "meaning": "Planned approach endpoint; actual first collision is not predicted or measured"
+  },
+  "diagnostics": {
+    "full": {
+      "max_position_step": 0.020000000000004903,
+      "max_position_step_at_s": 9.13,
+      "max_velocity_step": 0.7313403642597838,
+      "max_velocity_step_at_s": 4.83,
+      "max_acceleration_step": 70.08982757695077,
+      "max_acceleration_step_at_s": 4.82,
+      "max_speed_mps": 2.000000000000224,
+      "max_speed_mps_at_s": 9.120000000000001,
+      "max_acceleration_mps2": 39.574955105733046,
+      "max_acceleration_mps2_at_s": 4.82,
+      "min_z_m": 0.5,
+      "min_specific_tension_mps2": 8.221620943885537
+    },
+    "precontact": {
+      "max_position_step": 0.014352945456964573,
+      "max_position_step_at_s": 3.63,
+      "max_velocity_step": 0.23938734240795145,
+      "max_velocity_step_at_s": 3.66,
+      "max_acceleration_step": 28.35093159179624,
+      "max_acceleration_step_at_s": 3.67,
+      "max_speed_mps": 1.4352765312665172,
+      "max_speed_mps_at_s": 3.63,
+      "max_acceleration_mps2": 20.92337699906223,
+      "max_acceleration_mps2_at_s": 3.67,
+      "min_z_m": 0.5,
+      "min_specific_tension_mps2": 9.01328184
+    },
+    "boundary_steps": [
+      {
+        "t_s": 1.0,
+        "delta_position_m": [
+          0.0,
+          0.0,
+          1.3593828002145258e-06
+        ],
+        "delta_velocity_mps": [
+          0.032721374865518627,
+          0.0,
+          -0.0004886249510727136
+        ],
+        "delta_acceleration_mps2": [
+          1.6268982280465139,
+          0.0,
+          0.05231137823163978
+        ]
+      },
+      {
+        "t_s": 3.67,
+        "delta_position_m": [
+          0.009563245508336003,
+          0.0,
+          1.8732809325960886e-07
+        ],
+        "delta_velocity_mps": [
+          0.09083620171895168,
+          0.0,
+          4.331582947880719e-06
+        ],
+        "delta_acceleration_mps2": [
+          28.350909511768286,
+          0.0,
+          0.03538330448998872
+        ]
+      },
+      {
+        "t_s": 4.82,
+        "delta_position_m": [
+          0.005373192715799613,
+          0.0,
+          1.7063190138610906e-07
+        ],
+        "delta_velocity_mps": [
+          0.0601586512404495,
+          0.0,
+          -0.00036185907922314797
+        ],
+        "delta_acceleration_mps2": [
+          70.08979307437157,
+          0.0,
+          0.06954536982850534
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "Nominal cable-equivalent reference, not measured motion of the rigid 1DoF hook.",
+    "Quad velocity/acceleration are the original global finite differences; boundary spikes are preserved.",
+    "A C2 hook polynomial does not ensure continuous derivatives of the reconstructed quad position.",
+    "Precontact export includes the planned capture row and uses full-reference derivatives, including adjacent postcontact samples.",
+    "CSV export does not establish PX4 tracking feasibility; the trajectory ends at nonzero cruise velocity.",
+    "init_pos_load[2] is ignored by the existing geometry helper, which sets load_root z=0."
+  ],
+  "files": {
+    "hook_tip_reference.csv": {
+      "rows": 1102,
+      "sha256": "a2ab15500afc67b37ef4b03083678c9acefb0a4ee6cce1578a530d78e8636ff9",
+      "round_trip_verified": true
+    },
+    "hook_tip_precontact_reference.csv": {
+      "rows": 368,
+      "sha256": "25be8b960657ea2ca3a2745dfb2bb2c611bd55912e6eda870298ac112f8348de",
+      "round_trip_verified": true
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "range_m": 1.0,
+  "speed_mps": 1.5,
+  "terminal_acceleration_mps2": 0.0,
+  "approach_duration_s": 1.33,
+  "step_s": 0.0005,
+  "control_dt_s": 0.01,
+  "solref": [
+    0.005,
+    1
+  ],
+  "source_scene_sha256": "4a869ee4e8a18849c2026eeb837d034970ddeee331d671d4d6b7bd619596dd38",
+  "sample_sha256": "a86d19875bf8b8fee3e10013f202ccee73357c1660c666593d458a777fb62db3",
+  "success_protocol": "tests/results/paper_final_grasping_20261208/protocol.json",
+  "random_pairs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "hover_pair_subset": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "hover_nominal_approach_s": 4.0,
+  "hover_nominal_standoff_m": 0.1,
+  "hover_insert_speed_cap_mps": 0.12,
+  "hover_seat_speed_cap_mps": 0.065,
+  "hover_gate": [
+    0.005,
+    0.03,
+    2.0
+  ],
+  "minimum_sampled_horizontal_capsule_gap_m": 0.00025,
+  "maximum_static_and_nominal_hover_penetration_mm": 1.0,
+  "geometry_path_family": "straight x entry at fixed natural trim and z, then vertical seat; seven z offsets, 0.5 mm x entry sampling, root-refined bearing onset"
+}

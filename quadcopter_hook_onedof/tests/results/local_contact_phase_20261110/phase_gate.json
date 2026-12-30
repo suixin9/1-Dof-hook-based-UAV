@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "resolution_threshold_ms": 3.0,
+  "planned_event_s": 4.2,
+  "checks": 18,
+  "failure_trials": []
+}

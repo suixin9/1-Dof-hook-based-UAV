@@ -1,0 +1,30 @@
+{
+  "reference_speed_mps": 1.5,
+  "player_rate_hz": 100,
+  "extra_hover_s": 30,
+  "variants": [
+    "ideal",
+    "rate_50hz",
+    "delay_30ms",
+    "noise_only"
+  ],
+  "fusion_parameters": {
+    "EKF2_AID_MASK": 24,
+    "EKF2_HGT_MODE": 3,
+    "EKF2_EV_DELAY": 0
+  },
+  "keep_ekf_noise_parameters": true,
+  "measurement_interface": "/mavros/vision_pose/pose_cov",
+  "fusion": "external XYZ position, vision height and yaw; no external velocity; Roll/Pitch inertial",
+  "truth": "independent second Gazebo service reader; never delivered directly to player",
+  "preflight_min_ev_fused_s": 5,
+  "maximum_authorized_full_trials": 4,
+  "noise_values": "synthetic diagnostic choices, not measured mocap capabilities",
+  "no_hardware": true,
+  "clock_gate_before_first_flight": {
+    "minimum_px4_hrt_s": 65,
+    "mavros_offset_observed_filtered_agreement_s": 0.005,
+    "mavros_stable_range_2s_s": 0.002,
+    "reason": "PX4 v1.12 sync_stamp requires 500 good TIMESYNC samples; reject receipt-time fallback for latency tests"
+  }
+}

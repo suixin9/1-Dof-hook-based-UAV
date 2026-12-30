@@ -1,0 +1,14 @@
+{
+  "reference.py": "ebec1688afad71e59b1135851743aa8a3056806217698884d3fbc8a5537bfba0",
+  "guard.py": "7b3b29892ff6b94157b0ab2c0b948736f6b1b33864ffae7bcb12d72503192f7e",
+  "launch_sitl.py": "5ae721af2c236801520dd9897c37d44853132a1211f0c697dc816c55e97413e8",
+  "setpoint_policy.py": "773894fed3e5e0184fc982bd4df38af9aeff4e9b56a260fcd4b5442dc4b00531",
+  "precontact_config.json": "fb197838da2c39d48a916268bb52551b951f7f1e3678cf611c56ba5023349048",
+  "player.py": "24ef2aadb88a4b678c553f099e25d074301c23e2f95262b78b5cde2fb108b662",
+  "reference.csv": "803c454f598e392d046fe221ad398164f9e7e058b7df6a781c34633fef81930d",
+  "__init__.py": "67bdc0bb196f2db68481d7a5131bab78550e6db14465ad29cad00f6ade0dc0f1",
+  "analyze_tracking.py": "f5a93ac206399d3e02490aa47f3dc97e6531ac253bd5c20e83b5cfde5aed8fd9",
+  "run_experiment.py": "de48c74bc13667dcffabf014378c1477aec9964b76ed021fc5070d6e8a5c2dee",
+  "diagnose_tracking.py": "60a0bd9caabce9f08d21095a75bc498198012b355415680a0fbea1573a938b2e",
+  "initialization.py": "b0d61327674d1cecbab09548cb081b1ed79a785ee70e53146ce0b859d17c669e"
+}

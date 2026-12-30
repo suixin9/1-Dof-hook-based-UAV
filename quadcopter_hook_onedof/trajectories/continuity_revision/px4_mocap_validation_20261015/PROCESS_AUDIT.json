@@ -1,0 +1,133 @@
+{
+  "host_namespace_process_audit": true,
+  "active_owned_processes": [],
+  "checked": [
+    {
+      "run": "rate_50hz",
+      "process": "px4",
+      "pid": 24458,
+      "same_process_active": false
+    },
+    {
+      "run": "rate_50hz",
+      "process": "gazebo",
+      "pid": 24457,
+      "same_process_active": false
+    },
+    {
+      "run": "rate_50hz",
+      "process": "mavros",
+      "pid": 25046,
+      "same_process_active": false
+    },
+    {
+      "run": "interface_check",
+      "process": "px4",
+      "pid": 16227,
+      "same_process_active": false
+    },
+    {
+      "run": "interface_check",
+      "process": "gazebo",
+      "pid": 16226,
+      "same_process_active": false
+    },
+    {
+      "run": "interface_check",
+      "process": "mavros",
+      "pid": 16805,
+      "same_process_active": false
+    },
+    {
+      "run": "ideal_startup_failed_01",
+      "process": "px4",
+      "pid": 18855,
+      "same_process_active": false
+    },
+    {
+      "run": "ideal_startup_failed_01",
+      "process": "gazebo",
+      "pid": 18854,
+      "same_process_active": false
+    },
+    {
+      "run": "ideal_startup_failed_01",
+      "process": "mavros",
+      "pid": 19442,
+      "same_process_active": false
+    },
+    {
+      "run": "noise_only",
+      "process": "px4",
+      "pid": 29353,
+      "same_process_active": false
+    },
+    {
+      "run": "noise_only",
+      "process": "gazebo",
+      "pid": 29352,
+      "same_process_active": false
+    },
+    {
+      "run": "noise_only",
+      "process": "mavros",
+      "pid": 29939,
+      "same_process_active": false
+    },
+    {
+      "run": "ideal",
+      "process": "px4",
+      "pid": 22025,
+      "same_process_active": false
+    },
+    {
+      "run": "ideal",
+      "process": "gazebo",
+      "pid": 22024,
+      "same_process_active": false
+    },
+    {
+      "run": "ideal",
+      "process": "mavros",
+      "pid": 22668,
+      "same_process_active": false
+    },
+    {
+      "run": "delay_30ms",
+      "process": "px4",
+      "pid": 26892,
+      "same_process_active": false
+    },
+    {
+      "run": "delay_30ms",
+      "process": "gazebo",
+      "pid": 26891,
+      "same_process_active": false
+    },
+    {
+      "run": "delay_30ms",
+      "process": "mavros",
+      "pid": 27491,
+      "same_process_active": false
+    },
+    {
+      "run": "interface_unconverged_time_01",
+      "process": "px4",
+      "pid": 13500,
+      "same_process_active": false
+    },
+    {
+      "run": "interface_unconverged_time_01",
+      "process": "gazebo",
+      "pid": 13496,
+      "same_process_active": false
+    },
+    {
+      "run": "interface_unconverged_time_01",
+      "process": "mavros",
+      "pid": 14054,
+      "same_process_active": false
+    }
+  ],
+  "local_sitl_tcp_ports": "State   Recv-Q   Send-Q     Local Address:Port     Peer Address:Port  Process   \n"
+}

@@ -1,0 +1,551 @@
+{
+  "source": "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_tracking_diagnosis_20261015",
+  "flight": "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_tracking_diagnosis_20261015/horizontal_ff_flight",
+  "ulog": "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_tracking_diagnosis_20261015/horizontal_ff_sitl_instance/rootfs/log/2026-10-14/16_35_09.ulg",
+  "no_new_flight": true,
+  "clock": {
+    "ros_minus_hrt_s": 0.3919999999999959,
+    "input_identity_matches": 42,
+    "offset_range_s": 0.004000000000019099,
+    "start_hrt_s": 98.84,
+    "contact_hrt_s": 102.50793950648095,
+    "contact_ros_s": 102.89993950648095,
+    "previous_quoted_last_precontact_s": 3.660077440999885,
+    "wall_precontact_duration_s": 3.660072691996902,
+    "physical_precontact_duration_s": 3.6599999999999966,
+    "sync_offset_median_s": 0.3919945585,
+    "sync_roundtrip_max_ms": 4.0
+  },
+  "common_origin": {
+    "ekf_lat_lon_alt": [
+      47.397742,
+      8.5455939,
+      488.1165466308594
+    ],
+    "groundtruth_lat_lon_alt": [
+      47.397742,
+      8.545594,
+      488.20001220703125
+    ],
+    "truth_enu_translation_to_ekf": [
+      0.007526839899801472,
+      0.0,
+      0.083465576171875
+    ],
+    "method": "Recorded geographic origins; no start-position anchoring; NE map projection cross-checked against global groundtruth",
+    "local_vs_global_truth_common_origin": {
+      "rmse_xyz": [
+        2.1030723565389426e-08,
+        2.242242765685615e-09,
+        2.9537113839046102e-05
+      ],
+      "rmse_norm": 2.9537121411196372e-05,
+      "max_abs_xyz": [
+        1.1892261575496832e-07,
+        1.0583969450861375e-08,
+        3.0517578125e-05
+      ],
+      "max_norm": 3.051780990782935e-05
+    }
+  },
+  "marker": {
+    "reference_p": [
+      2.0000000000264544,
+      8.673617379884035e-19,
+      1.138
+    ],
+    "reference_v": [
+      1.4999999893758666,
+      0.0,
+      7.300651241408931e-17
+    ],
+    "estimated_p": [
+      1.7482355836464947,
+      0.09806306038211512,
+      1.1292241573997395
+    ],
+    "estimated_v": [
+      1.482593944443025,
+      -0.08956864207555838,
+      0.0083492149973671
+    ],
+    "truth_p": [
+      1.780759253605517,
+      0.15567316469826095,
+      1.1293261696082328
+    ],
+    "truth_v": [
+      1.490793959427668,
+      0.009999999776482582,
+      -0.019999999552965164
+    ],
+    "control_v": [
+      1.7189479641052157,
+      -0.09300230444006592,
+      0.00882273185462492
+    ],
+    "control_a": [
+      0.6386782676254743,
+      -0.13839126416496092,
+      -0.024865865835200274
+    ],
+    "estimate_position_error": [
+      -0.2517644163799597,
+      0.09806306038211512,
+      -0.00877584260026043
+    ],
+    "truth_position_error": [
+      -0.21924074642093738,
+      0.15567316469826095,
+      -0.008673830391767057
+    ]
+  },
+  "reproduced_previous_wall_statistics": {
+    "position_error_change_xyz": [
+      -0.2712822887450337,
+      0.06710147862500544,
+      -0.0020339525343420206
+    ],
+    "velocity_error_integral_xyz": [
+      -0.2724864848303066,
+      -0.21658397003524282,
+      0.03239487091280606
+    ],
+    "residual_xyz": [
+      0.0012041960852728906,
+      0.28368544866024825,
+      -0.03442882344714808
+    ]
+  },
+  "native_consistency": {
+    "px4_estimate": {
+      "precontact": {
+        "delta_position": [
+          1.725644154818263,
+          0.06704663724370528,
+          0.1359992704886811
+        ],
+        "velocity_integral": [
+          1.7309120325180822,
+          -0.21782213924756746,
+          0.17107513979013578
+        ],
+        "residual": [
+          -0.005267877699819179,
+          0.28486877649127273,
+          -0.035075869301454676
+        ]
+      },
+      "full_playback": {
+        "delta_position": [
+          3.4523727281695162,
+          0.03217970843668323,
+          0.10354224328641537
+        ],
+        "velocity_integral": [
+          3.3726609008604314,
+          -0.5419129684533459,
+          0.2506599782921454
+        ],
+        "residual": [
+          0.07971182730908488,
+          0.5740926768900292,
+          -0.14711773500573005
+        ]
+      }
+    },
+    "truth": {
+      "precontact": {
+        "delta_position": [
+          1.750651894387135,
+          0.10674739834942183,
+          0.09924194109260798
+        ],
+        "velocity_integral": [
+          1.741232982425866,
+          0.08797939309831661,
+          0.1128412058580667
+        ],
+        "residual": [
+          0.009418911961268872,
+          0.018768005251105224,
+          -0.013599264765458724
+        ]
+      },
+      "full_playback": {
+        "delta_position": [
+          3.46204534471035,
+          0.05115070760250061,
+          0.025396728515625133
+        ],
+        "velocity_integral": [
+          3.4403591339053223,
+          0.043859999019652346,
+          0.053999997302889326
+        ],
+        "residual": [
+          0.021686210805027528,
+          0.007290708582848263,
+          -0.028603268787264192
+        ]
+      }
+    },
+    "ros_estimate": {
+      "precontact": {
+        "delta_position": [
+          1.7256470349683177,
+          0.06720289804302446,
+          0.13596655027408788
+        ],
+        "velocity_integral": [
+          1.725587004226736,
+          -0.21729321040087668,
+          0.1705034665208567
+        ],
+        "residual": [
+          6.003074158167365e-05,
+          0.28449610844390116,
+          -0.03453691624676883
+        ]
+      },
+      "full_playback": {
+        "delta_position": [
+          3.452365136890373,
+          0.03223636456187083,
+          0.10350118577880973
+        ],
+        "velocity_integral": [
+          3.367282446260371,
+          -0.5412878168117952,
+          0.24998737867639917
+        ],
+        "residual": [
+          0.08508269063000196,
+          0.573524181373666,
+          -0.14648619289758943
+        ]
+      }
+    },
+    "reference": {
+      "precontact": {
+        "delta_position": [
+          2.0000000000264544,
+          0.0,
+          0.1379999999999999
+        ],
+        "velocity_integral": [
+          1.9980539694847614,
+          3.2009330237974174e-21,
+          0.13801286196672785
+        ],
+        "residual": [
+          0.0019460305416929558,
+          -3.2009330237974174e-21,
+          -1.2861966727950591e-05
+        ]
+      },
+      "full_playback": {
+        "delta_position": [
+          3.3500000000000005,
+          0.0,
+          0.1379999999999999
+        ],
+        "velocity_integral": [
+          3.347178399935672,
+          3.2009330237974174e-21,
+          0.13801286196672785
+        ],
+        "residual": [
+          0.002821600064328411,
+          -3.2009330237974174e-21,
+          -1.2861966727950591e-05
+        ]
+      }
+    }
+  },
+  "consistency_decomposition": {
+    "truth_kinematic_residual": [
+      0.009418911961268872,
+      0.018768005251105224,
+      -0.013599264765458724
+    ],
+    "position_estimation_bias_start": [
+      -0.007516228112363063,
+      -0.01790821909904504,
+      -0.036859359741210906
+    ],
+    "position_estimation_bias_contact": [
+      -0.032523967681235,
+      -0.05760898020476159,
+      -0.00010203034513778242
+    ],
+    "position_bias_change": [
+      -0.025007739568871937,
+      -0.03970076110571655,
+      0.036757329396073124
+    ],
+    "velocity_bias_integral": [
+      -0.010320949907783872,
+      -0.3058015323458841,
+      0.058233933932069076
+    ],
+    "residual_reconstructed": [
+      -0.005267877699819193,
+      0.28486877649127273,
+      -0.035075869301454676
+    ],
+    "residual_observed": [
+      -0.005267877699819179,
+      0.28486877649127273,
+      -0.035075869301454676
+    ]
+  },
+  "bag_vs_ulog_position": {
+    "rmse_xyz": [
+      0.0014504606872342892,
+      0.00035495112634428394,
+      0.0005953011086137575
+    ],
+    "rmse_norm": 0.001607547796248065,
+    "max_abs_xyz": [
+      0.007598334252837735,
+      0.0014356352660690602,
+      0.0033669471740722656
+    ],
+    "max_norm": 0.007604725225553731
+  },
+  "bag_vs_ulog_velocity": {
+    "rmse_xyz": [
+      0.0023358110178638035,
+      0.00028271773159135204,
+      0.0027993904689909074
+    ],
+    "rmse_norm": 0.0036568469238959433,
+    "max_abs_xyz": [
+      0.008499002158649405,
+      0.0007891482260107691,
+      0.015230041135246564
+    ],
+    "max_norm": 0.015230421909795093
+  },
+  "estimate_minus_truth_position_precontact": {
+    "rmse_xyz": [
+      0.011550005059463304,
+      0.03865606962057296,
+      0.022603929553978417
+    ],
+    "rmse_norm": 0.046245345351347854,
+    "max_abs_xyz": [
+      0.032377360987454695,
+      0.06164547979831729,
+      0.0375902795791625
+    ],
+    "max_norm": 0.06624544361865319
+  },
+  "estimate_minus_truth_velocity_precontact": {
+    "rmse_xyz": [
+      0.006296165502503942,
+      0.08399254298515405,
+      0.016909161262611633
+    ],
+    "rmse_norm": 0.0859087231412089,
+    "max_abs_xyz": [
+      0.01377448081970023,
+      0.1024115038663151,
+      0.028417847156524564
+    ],
+    "max_norm": 0.10717008203329954
+  },
+  "attitude_estimate_minus_truth_deg_precontact": {
+    "rmse_xyz": [
+      0.769487514721115,
+      0.2070088456835195,
+      0.7644078246494407
+    ],
+    "rmse_norm": 1.104211492372811,
+    "max_abs_xyz": [
+      0.8451804684156683,
+      0.25679109892532276,
+      0.8183112237621231
+    ],
+    "max_norm": 1.1956529955397264
+  },
+  "attitude_target_minus_estimate_deg_approach": {
+    "rmse_xyz": [
+      0.06492581141484337,
+      0.7345863688488757,
+      0.014115325342075843
+    ],
+    "rmse_norm": 0.7375850708196073,
+    "max_abs_xyz": [
+      0.1619462234433695,
+      1.2461495186223006,
+      0.027744134758904693
+    ],
+    "max_norm": 1.2486160172860516
+  },
+  "attitude_bias_mean_deg_precontact": [
+    0.7683320835035675,
+    -0.20415887292524262,
+    0.7630501801638678
+  ],
+  "gravity_tilt_estimate_minus_truth_mean_precontact": [
+    0.03513174622046101,
+    -0.13928021281616096,
+    0.0
+  ],
+  "acceleration_chain_weighted_integrals_m": {
+    "reference_minus_internal": [
+      -0.7911343038618248,
+      0.9317576606899363,
+      0.17916812340836044
+    ],
+    "internal_minus_target_tilt": [
+      -0.030698199490005445,
+      -0.004414267861471919,
+      -0.041103808680769426
+    ],
+    "target_minus_estimated_tilt": [
+      0.37410899626865235,
+      -0.026051811815031124,
+      0.0
+    ],
+    "estimated_minus_true_tilt": [
+      0.25157198257083246,
+      -0.9414527966327108,
+      0.0
+    ],
+    "true_tilt_minus_true_acceleration": [
+      0.4168240599503864,
+      0.09561569401836953,
+      -0.1128412058580676
+    ]
+  },
+  "drag_proxy": {
+    "fitted_coefficient_per_s": 0.36966435804637976,
+    "fit_error_mps2": {
+      "rmse_xyz": [
+        0.025358363269072592
+      ],
+      "rmse_norm": 0.025358363269072592,
+      "max_abs_xyz": [
+        0.05034455448103997
+      ],
+      "max_norm": 0.05034455448103997
+    },
+    "window": "1s..contact and truth vx>0.2; no time shift",
+    "assumptions": "g-based tilt proxy, no vertical-force correction; aerodynamic/model/sampling residual, not directly measured drag"
+  },
+  "active_estimator_instance": 3,
+  "selected_ekf": {
+    "estimator_innovations": {
+      "gps_hvel[0]": {
+        "mean": -0.07826489955186844,
+        "min": -0.11040039360523224,
+        "max": -0.03825674206018448
+      },
+      "gps_hvel[1]": {
+        "mean": 0.0022664391435682774,
+        "min": -0.016797659918665886,
+        "max": 0.017045259475708008
+      },
+      "gps_hpos[0]": {
+        "mean": -0.027435975149273872,
+        "min": -0.04799570143222809,
+        "max": 0.003468327224254608
+      },
+      "gps_hpos[1]": {
+        "mean": -0.0032058802898973227,
+        "min": -0.008500860072672367,
+        "max": 0.0012687891721725464
+      }
+    },
+    "estimator_status": {
+      "filter_fault_flags": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "innovation_check_flags": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "output_tracking_error[1]": {
+        "mean": 0.003867178224027157,
+        "min": 0.00126134033780545,
+        "max": 0.007657771464437246
+      },
+      "output_tracking_error[2]": {
+        "mean": 0.008344738744199276,
+        "min": 0.0025616446509957314,
+        "max": 0.01632962003350258
+      }
+    },
+    "estimator_sensor_bias": {
+      "accel_bias[0]": {
+        "mean": 0.0005562243750318885,
+        "min": 0.00043867446947842836,
+        "max": 0.0006410758360289037
+      },
+      "accel_bias[1]": {
+        "mean": 0.013789194636046886,
+        "min": 0.012933673337101936,
+        "max": 0.014676633290946484
+      },
+      "accel_bias[2]": {
+        "mean": 0.14795874059200287,
+        "min": 0.14709843695163727,
+        "max": 0.1486262083053589
+      }
+    }
+  },
+  "gps_minus_truth_velocity_at_receipt": {
+    "rmse_xyz": [
+      0.0684315708136802,
+      0.012843674393632688,
+      0.03212060582280829
+    ],
+    "rmse_norm": 0.07667837488093765,
+    "max_abs_xyz": [
+      0.13199998855591222,
+      0.029999997466802597,
+      0.054400000572207396
+    ],
+    "max_norm": 0.1357350247138058
+  },
+  "rate_controller_integral_peak_abs": [
+    0.0012385188601911068,
+    0.004780724393203891,
+    8.477765004499779e-05
+  ],
+  "inherited_actuator_checks": {
+    "peak_commanded_tilt_deg": 8.313424110412598,
+    "peak_normalized_thrust": 0.7664156556129456,
+    "mixer_status_values": [
+      1
+    ],
+    "mixer_logged_sample_count": 8,
+    "motor_output_range": [
+      [
+        1653.0,
+        1646.0,
+        1653.0,
+        1647.0
+      ],
+      [
+        1768.0,
+        1763.0,
+        1768.0,
+        1762.0
+      ]
+    ]
+  },
+  "data_limits": [
+    "ULog groundtruth local/global position comes from HIL geographical integer fields, ~1.11cm north,~0.75cm east; speed truncated to1cm/s.",
+    "No Gazebo model_states/joint speed bag or .state world recording in this flight; no exact rotor force reconstruction.",
+    "Groundtruth timestamp_sample is0; use timestamp (PX4 receive HRT). Sub-update inter-source latency not independently logged.",
+    "Native truth acceleration from velocity central difference at~10Hz: ~0.1m/s\u00b2 quantization uncertainty; shape/trend only.",
+    "Actual translational velocity integrator and filtered derivative are not logged. Integral proxy is not a measured internal state."
+  ]
+}

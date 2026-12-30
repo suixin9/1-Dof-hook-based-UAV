@@ -1,0 +1,12 @@
+{
+  "cases": [
+    "seed2_x+0mm_z+0mm",
+    "seed2_x+0mm_z-20mm",
+    "seed2_x+0mm_z+20mm"
+  ],
+  "load_z_at_3p9_m": {
+    "seed2_x+0mm_z+0mm": 0.04989222366141252,
+    "seed2_x+0mm_z-20mm": 0.029892223661412594,
+    "seed2_x+0mm_z+20mm": 0.06989222366141239
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "trajectory_started": false,
+  "abort": "25s initial settling deadline; longest passing interval 1.170846s < required 2s",
+  "px4_landed_and_disarmed_confirmed_in_log": true,
+  "followup": "Only waiting deadline extended to40s; .04m,.05m/s,2s unchanged"
+}

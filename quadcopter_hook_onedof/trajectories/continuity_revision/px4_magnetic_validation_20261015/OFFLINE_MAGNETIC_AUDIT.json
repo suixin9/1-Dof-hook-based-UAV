@@ -1,0 +1,29 @@
+{
+  "baseline_fusion_parameters": {
+    "EKF2_AID_MASK": 1,
+    "EKF2_DECL_TYPE": 7,
+    "EKF2_HEAD_NOISE": 0.30000001192092896,
+    "EKF2_MAG_ACCLIM": 0.5,
+    "EKF2_MAG_B_NOISE": 9.999999747378752e-05,
+    "EKF2_MAG_CHECK": 0,
+    "EKF2_MAG_DECL": 0.0,
+    "EKF2_MAG_DELAY": 0.0,
+    "EKF2_MAG_E_NOISE": 0.0010000000474974513,
+    "EKF2_MAG_GATE": 3.0,
+    "EKF2_MAG_NOISE": 0.05000000074505806,
+    "EKF2_MAG_TYPE": 0,
+    "EKF2_MAG_YAWLIM": 0.25,
+    "EKF2_MULTI_MAG": 2,
+    "EKF2_NOAID_NOISE": 10.0,
+    "EKF2_NOAID_TOUT": 5000000,
+    "EKF2_RNG_AID": 1,
+    "EKF2_SYNT_MAG_Z": 0
+  },
+  "model_sources": {
+    "gazebo": "IGRF2018 coarse table; plugin comment labels WMM2018",
+    "px4": "WMM2020 table, version0.5.1.11, date2021.2356"
+  },
+  "coordinates": "reference field NED Gauss; body FRD generated using ENU/FLU true pose conversion; MAVROS mag is FLU Tesla",
+  "scope": "replace generated reference field lookup (declination+inclination+strength) only; cannot isolate declination alone",
+  "protocol": "same C5, strict gate,30s extra hold,100Hz,XY FF, same noise and firmware"
+}

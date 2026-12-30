@@ -1,0 +1,6 @@
+{
+  "mavros_version": "1.20.1",
+  "mavros_vision_pose_source": "https://raw.githubusercontent.com/mavlink/mavros/1.20.1/mavros_extras/src/plugins/vision_pose_estimate.cpp",
+  "px4_v112_external_pose_documentation": "https://docs.px4.io/v1.12/en/ros/external_position_estimation",
+  "local_binary_receiver_evidence": "PX4 mavlink_receiver.cpp/EKF2.cpp copied; actual receive quaternion/position/timestamp checked from ULog"
+}

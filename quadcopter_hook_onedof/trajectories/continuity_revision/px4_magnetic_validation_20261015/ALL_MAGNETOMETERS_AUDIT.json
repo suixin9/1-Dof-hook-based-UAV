@@ -1,0 +1,38 @@
+{
+  "baseline": {
+    "0": {
+      "device_id": 197388,
+      "samples": 499,
+      "mean_declination_deg": 2.5690559964935065,
+      "std_declination_deg": 1.0503033626603089,
+      "mean_inclination_deg": 63.25353644958096,
+      "mean_strength_gauss": 0.4804405128178416
+    },
+    "1": {
+      "device_id": 197644,
+      "samples": 499,
+      "mean_declination_deg": 2.5575266654771327,
+      "std_declination_deg": 1.0525429339600085,
+      "mean_inclination_deg": 63.256764189532,
+      "mean_strength_gauss": 0.480426798035969
+    }
+  },
+  "matched": {
+    "0": {
+      "device_id": 197388,
+      "samples": 498,
+      "mean_declination_deg": 2.81385150039239,
+      "std_declination_deg": 0.9777432672007437,
+      "mean_inclination_deg": 63.06324670150619,
+      "mean_strength_gauss": 0.4806695028403048
+    },
+    "1": {
+      "device_id": 197644,
+      "samples": 498,
+      "mean_declination_deg": 2.813563150444873,
+      "std_declination_deg": 0.9775271027803166,
+      "mean_inclination_deg": 63.061654960982565,
+      "mean_strength_gauss": 0.48065633042367495
+    }
+  }
+}

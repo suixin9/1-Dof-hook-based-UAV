@@ -1,0 +1,19 @@
+{
+  "reference.py": "ebec1688afad71e59b1135851743aa8a3056806217698884d3fbc8a5537bfba0",
+  "guard.py": "7b3b29892ff6b94157b0ab2c0b948736f6b1b33864ffae7bcb12d72503192f7e",
+  "summarize_diagnosis.py": "5e4ba03787bd577317dbb25efc37a93b0bfdc830866e37ae49d21d6180ad36b4",
+  "xy_tracking_analysis.py": "19e21ba1f22ffe3bf3a2271e2398296b41cddd037a310f3617d89e1034a9a5e9",
+  "launch_sitl.py": "820d58ccecc19d1ed3a09b8d4049208afea0435894ef684a30983477363fcad2",
+  "logger_topics.txt": "002eb0b62b277a6004473be78f19ca90b55c16d9c5030a8ea204b297625ecb61",
+  "setpoint_policy.py": "773894fed3e5e0184fc982bd4df38af9aeff4e9b56a260fcd4b5442dc4b00531",
+  "record_gazebo_truth.py": "cdab50cb02e818effb91cd0c290e8bdbe40d5890a6070f507cfd5d85d70eb4dc",
+  "precontact_config.json": "21464cad66bee65ba1a7bda82f0e90fa6345136c5a3f62922775b9282f3bb0c5",
+  "player.py": "eccc2dd4429b178ae002a942d43061974da3775e00787454a2fadc60bdbc37a8",
+  "reference.csv": "803c454f598e392d046fe221ad398164f9e7e058b7df6a781c34633fef81930d",
+  "__init__.py": "67bdc0bb196f2db68481d7a5131bab78550e6db14465ad29cad00f6ade0dc0f1",
+  "analyze_tracking.py": "f5a93ac206399d3e02490aa47f3dc97e6531ac253bd5c20e83b5cfde5aed8fd9",
+  "run_experiment.py": "de48c74bc13667dcffabf014378c1477aec9964b76ed021fc5070d6e8a5c2dee",
+  "diagnose_tracking.py": "cd3356de8f282306023f57ae893fc2fbe73bb325294565d3f677db5355afa1c2",
+  "initialization.py": "b0d61327674d1cecbab09548cb081b1ed79a785ee70e53146ce0b859d17c669e",
+  "run_estimator_validation.py": "c7a169f1c3bbdef399c0dcd2ade4861496d7ce3eec864595d53e84ca7a9145a7"
+}

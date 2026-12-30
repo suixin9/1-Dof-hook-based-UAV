@@ -1,0 +1,26 @@
+{
+  "nominal_conditions": [
+    [
+      0.75,
+      "original"
+    ],
+    [
+      1.25,
+      "original"
+    ],
+    [
+      1.0,
+      "earlier_lift"
+    ]
+  ],
+  "earlier_lift_vertical_normalized_time": "s + 0.6*s*(1-s)",
+  "longitudinal_correction_start_s": 2.0,
+  "longitudinal_correction_knot_s": 2.33,
+  "longitudinal_correction_knot_pva": [
+    -0.032,
+    -0.15,
+    0.0
+  ],
+  "longitudinal_correction_end_s": 3.65,
+  "paired_rule": "At most one additional candidate. Select among improved nominal successes that also reduce mean-normalized peak force and joint angle vs +1 original in nominal."
+}

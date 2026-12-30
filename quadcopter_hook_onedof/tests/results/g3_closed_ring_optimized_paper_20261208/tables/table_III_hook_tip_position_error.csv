@@ -1,0 +1,7 @@
+condition,method,success_n,trials_n,crossing_radial_mm_mean,crossing_radial_mm_std,crossing_radial_mm_n
+clean,CoM with hovering,50,50,4.678095927353942,0.30199130611736497,50
+clean,CoM without hovering,21,50,2.859344808109475,1.502990350176382,21
+clean,Hook tip without hovering,50,50,2.045856244069363,0.5111807258759282,50
+noisy,CoM with hovering,36,50,3.5974934142143016,1.130569771606603,36
+noisy,CoM without hovering,18,50,2.6500903654309913,1.414490492847011,18
+noisy,Hook tip without hovering,50,50,2.486637319900447,1.3533725771283776,50

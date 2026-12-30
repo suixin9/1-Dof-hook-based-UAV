@@ -1,0 +1,4 @@
+candidate_count,entry_count,entry_state_rank,feasible_count,point_candidate_index,point_score,selected_candidate_index,selected_capture_speed_cmd,selected_dp_z_cmd,selected_pitch_cmd_deg,selected_score,selected_speed_error,selected_yaw_cmd_deg,span_entry_beta,span_entry_dbeta,span_entry_vn,span_entry_vt,task_approach_speed,training_E,training_N,training_S,unique_entry_count
+90,55,4,90,37,0.4771622906207094,73,1.25,0.01,0.0,0.9742665897005186,0.0,0.0,0.6401753348756776,4.661329830918727,1.9913077005710336,1.515316488751168,1.25,0,0,8,55
+90,38,4,60,127,0.9129855643871707,163,1.5,0.01,0.0,0.9855643909557099,0.0,0.0,0.49650247710695294,3.6532673231258954,1.5138897477841176,0.39303227260497153,1.5,0,0,8,38
+90,27,4,45,217,0.8426064030727902,253,1.75,0.01,0.0,0.9675686564439938,0.0,0.0,0.5273286102062184,3.663181147191015,1.710184196198297,0.5971632789623529,1.75,0,0,8,27

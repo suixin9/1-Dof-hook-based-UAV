@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="907.2pt" height="466.745156pt" viewBox="0 0 907.2 466.745156" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-12T16:10:46.677178</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.5.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 466.745156 
+L 907.2 466.745156 
+L 907.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 51.84 365.990156 
+L 266.112 365.990156 
+Q 297.36 365.990156 297.36 351.437156 
+L 297.36 139.379156 
+Q 297.36 124.826156 266.112 124.826156 
+L 51.84 124.826156 
+Q 20.592 124.826156 20.592 139.379156 
+L 20.592 351.437156 
+Q 20.592 365.990156 51.84 365.990156 
+z
+" clip-path="url(#ped5b06f919)" style="fill: #ffffff; stroke: #0072b2; stroke-width: 3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 69.696 180.959156 
+L 248.256 180.959156 
+Q 266.112 180.959156 266.112 172.643156 
+L 266.112 149.774156 
+Q 266.112 141.458156 248.256 141.458156 
+L 69.696 141.458156 
+Q 51.84 141.458156 51.84 149.774156 
+L 51.84 172.643156 
+Q 51.84 180.959156 69.696 180.959156 
+z
+" clip-path="url(#ped5b06f919)" style="fill: #0072b2; stroke: #0072b2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 346.464 365.990156 
+L 560.736 365.990156 
+Q 591.984 365.990156 591.984 351.437156 
+L 591.984 139.379156 
+Q 591.984 124.826156 560.736 124.826156 
+L 346.464 124.826156 
+Q 315.216 124.826156 315.216 139.379156 
+L 315.216 351.437156 
+Q 315.216 365.990156 346.464 365.990156 
+z
+" clip-path="url(#ped5b06f919)" style="fill: #ffffff; stroke: #e69f00; stroke-width: 3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 364.32 180.959156 
+L 542.88 180.959156 
+Q 560.736 180.959156 560.736 172.643156 
+L 560.736 149.774156 
+Q 560.736 141.458156 542.88 141.458156 
+L 364.32 141.458156 
+Q 346.464 141.458156 346.464 149.774156 
+L 346.464 172.643156 
+Q 346.464 180.959156 364.32 180.959156 
+z
+" clip-path="url(#ped5b06f919)" style="fill: #e69f00; stroke: #e69f00; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 641.088 365.990156 
+L 855.36 365.990156 
+Q 886.608 365.990156 886.608 351.437156 
+L 886.608 139.379156 
+Q 886.608 124.826156 855.36 124.826156 
+L 641.088 124.826156 
+Q 609.84 124.826156 609.84 139.379156 
+L 609.84 351.437156 
+Q 609.84 365.990156 641.088 365.990156 
+z
+" clip-path="url(#ped5b06f919)" style="fill: #ffffff; stroke: #009e73; stroke-width: 3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 658.944 180.959156 
+L 837.504 180.959156 
+Q 855.36 180.959156 855.36 172.643156 
+L 855.36 149.774156 
+Q 855.36 141.458156 837.504 141.458156 
+L 658.944 141.458156 
+Q 641.088 141.458156 641.088 149.774156 
+L 641.088 172.643156 
+Q 641.088 180.959156 658.944 180.959156 
+z
+" clip-path="url(#ped5b06f919)" style="fill: #009e73; stroke: #009e73; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 282.50216 245.408156 
+Q 306.288566 245.408156 327.279887 245.408156 
+" clip-path="url(#ped5b06f919)" style="fill: none; stroke: #263238; stroke-width: 2.5; stroke-linecap: round"/>
+    <path d="M 320.879887 242.208156 
+L 327.279887 245.408156 
+L 320.879887 248.608156 
+L 320.879887 242.208156 
+z
+" clip-path="url(#ped5b06f919)" style="fill: #263238; stroke: #263238; stroke-width: 2.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 577.12616 245.408156 
+Q 600.912566 245.408156 621.903887 245.408156 
+" clip-path="url(#ped5b06f919)" style="fill: none; stroke: #263238; stroke-width: 2.5; stroke-linecap: round"/>
+    <path d="M 615.503887 242.208156 
+L 621.903887 245.408156 
+L 615.503887 248.608156 
+L 615.503887 242.208156 
+z
+" clip-path="url(#ped5b06f919)" style="fill: #263238; stroke: #263238; stroke-width: 2.5; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 78.624 264.119156 
+L 239.328 264.119156 
+" clip-path="url(#ped5b06f919)" style="fill: none; stroke: #0072b2; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 373.248 264.119156 
+L 533.952 264.119156 
+" clip-path="url(#ped5b06f919)" style="fill: none; stroke: #e69f00; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 667.872 264.119156 
+L 828.576 264.119156 
+" clip-path="url(#ped5b06f919)" style="fill: none; stroke: #009e73; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #ffffff; font: 700 17px 'sans-serif'; text-anchor: middle" x="158.976" y="166.371791" transform="rotate(-0, 158.976, 166.371791)">研究内容一</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #263238; font: 700 18px 'sans-serif'" transform="translate(104.976 213.717469)">动态捕获建模</text>
+    <text style="fill: #263238; font: 700 18px 'sans-serif'" transform="translate(95.976 237.696281)">与接触状态分析</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #666666; font: 14px 'sans-serif'" transform="translate(123.976 291.267562)">耦合动力学</text>
+    <text style="fill: #666666; font: 14px 'sans-serif'" transform="translate(116.976 311.746281)">实际接触变量</text>
+    <text style="fill: #666666; font: 14px 'sans-serif'" transform="translate(116.976 332.225)">内侧承载判据</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #ffffff; font: 700 17px 'sans-serif'; text-anchor: middle" x="453.6" y="166.371791" transform="rotate(-0, 453.6, 166.371791)">研究内容二</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #263238; font: 700 18px 'sans-serif'" transform="translate(363.6 213.717469)">目标位置不确定性下的</text>
+    <text style="fill: #263238; font: 700 18px 'sans-serif'" transform="translate(372.6 237.696281)">接触预测与在线优化</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #666666; font: 14px 'sans-serif'" transform="translate(404.578125 291.267562)">分支 + 连续状态</text>
+    <text style="fill: #666666; font: 14px 'sans-serif'" transform="translate(418.6 311.746281)">承载可行域</text>
+    <text style="fill: #666666; font: 14px 'sans-serif'" transform="translate(411.6 332.225)">平滑轨迹更新</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #ffffff; font: 700 17px 'sans-serif'; text-anchor: middle" x="748.224" y="166.371791" transform="rotate(-0, 748.224, 166.371791)">研究内容三</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #263238; font: 700 18px 'sans-serif'" transform="translate(703.224 213.717469)">方法验证与</text>
+    <text style="fill: #263238; font: 700 18px 'sans-serif'" transform="translate(685.224 237.696281)">自适应性能增强</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #666666; font: 14px 'sans-serif'" transform="translate(713.224 291.267562)">对照与消融</text>
+    <text style="fill: #666666; font: 14px 'sans-serif'" transform="translate(703.479781 311.746281)">鲁棒仿真/实物</text>
+    <text style="fill: #666666; font: 14px 'sans-serif'" transform="translate(699.224 332.225)">可选自适应模块</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #666666; font: 12px 'sans-serif'; text-anchor: middle" x="306.288" y="226.697156" transform="rotate(-0, 306.288, 226.697156)">状态表征</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #666666; font: 12px 'sans-serif'; text-anchor: middle" x="600.912" y="226.697156" transform="rotate(-0, 600.912, 226.697156)">方法输出</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #263238; font: 700 17px 'sans-serif'; text-anchor: middle" x="453.6" y="409.649156" transform="rotate(-0, 453.6, 409.649156)">建模与机理  →  不确定性下的方法设计  →  公平验证与性能边界</text>
+   </g>
+   <g id="text_13">
+    <text style="font: 700 27px 'sans-serif'; text-anchor: middle" x="453.6" y="28.745156" transform="rotate(-0, 453.6, 28.745156)">三个研究内容的递进关系</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="ped5b06f919">
+   <rect x="7.2" y="43.745156" width="892.8" height="415.8"/>
+  </clipPath>
+ </defs>
+</svg>

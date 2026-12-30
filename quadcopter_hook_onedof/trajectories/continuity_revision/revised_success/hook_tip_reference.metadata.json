@@ -1,0 +1,789 @@
+{
+  "schema_version": 1,
+  "planner_function": "hook_tip_continuous.construct_continuous_hook_tip_reference",
+  "parameter_basis": "Legacy capture targets/geometry retained; shared derivative boundaries 0..5",
+  "config": {
+    "planner": {
+      "init_pos_load": [
+        0.0,
+        0.0,
+        0.64
+      ],
+      "load_yaw": 0.0,
+      "load_mass": 0.1,
+      "target_speed": 1.5,
+      "cruise_speed": 2.0,
+      "dt": 0.01,
+      "approach_distance": 2.0,
+      "capture_x_offset": -0.04,
+      "capture_y_offset": -0.03,
+      "capture_z_offset": 0.0,
+      "hook_height_margin": -0.03,
+      "capture_acceleration": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lift_height": 1.0,
+      "cruise_extra_s": 5.69,
+      "terminal_mode": "position_velocity_acceleration",
+      "travel_axis": "x"
+    },
+    "frame": {
+      "enu_yaw_deg": 0.0,
+      "enu_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "variant": "c5_continuous",
+    "continuity": {
+      "timing_mode": "grid_aligned",
+      "post_capture_branch": "success"
+    }
+  },
+  "source_sha256": {
+    "planning/hook_tip_continuous.py": "a49bd038aae7414b6ee7a23555318feb177a929d7f786c883825c03bac845fc6",
+    "planning/hook_tip_flatness.py": "16a5d39ad68821a0a5de2ef8c8f2d643f15a38573f4c6c178b53e227e99c4187"
+  },
+  "columns": [
+    "t",
+    "x",
+    "y",
+    "z",
+    "vx",
+    "vy",
+    "vz",
+    "ax",
+    "ay",
+    "az",
+    "yaw",
+    "hook_x",
+    "hook_y",
+    "hook_z",
+    "hook_vx",
+    "hook_vy",
+    "hook_vz",
+    "hook_ax",
+    "hook_ay",
+    "hook_az",
+    "cable_dx",
+    "cable_dy",
+    "cable_dz",
+    "specific_tension",
+    "phase_id",
+    "t_contact",
+    "is_planned_capture",
+    "jx",
+    "jy",
+    "jz",
+    "hook_jx",
+    "hook_jy",
+    "hook_jz",
+    "hook_sx",
+    "hook_sy",
+    "hook_sz",
+    "hook_cx",
+    "hook_cy",
+    "hook_cz"
+  ],
+  "units": {
+    "time": "s",
+    "position": "m",
+    "velocity": "m/s",
+    "acceleration": "m/s^2",
+    "yaw": "rad",
+    "cable_direction": "unit vector",
+    "specific_tension": "m/s^2"
+  },
+  "coordinate_frame": {
+    "source": "planner_world: right-handed, z up; horizontal compass alignment unspecified",
+    "output": "local ENU by explicit user-configurable alignment assumption",
+    "alignment": "Rz(enu_yaw_deg) maps planner axes into local ENU; offset maps origins",
+    "identity_assumption": "At zero rotation, planner +x is East, +y is North, +z is Up",
+    "R_enu_from_planner": [
+      [
+        1.0,
+        -0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "offset_enu_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "yaw_convention": "counterclockwise from output +x about +z, wrapped to [-pi, pi)"
+  },
+  "sampling": {
+    "dt_s": 0.01,
+    "clock": "global index * dt",
+    "rows": 1102,
+    "end_csv_s": 11.01,
+    "total_nominal_duration_s": 11.010000000000002,
+    "phases": [
+      {
+        "phase_id": 0,
+        "name": "hook_tip_takeoff",
+        "start_row": 0,
+        "row_count": 100,
+        "duration_nominal_s": 1.0,
+        "start_nominal_s": 0.0,
+        "start_csv_s": 0.0,
+        "last_csv_s": 0.99,
+        "controller_mode": "geom"
+      },
+      {
+        "phase_id": 1,
+        "name": "hook_tip_approach",
+        "start_row": 100,
+        "row_count": 267,
+        "duration_nominal_s": 2.67,
+        "start_nominal_s": 1.0,
+        "start_csv_s": 1.0,
+        "last_csv_s": 3.66,
+        "controller_mode": "geom"
+      },
+      {
+        "phase_id": 2,
+        "name": "hook_tip_lift",
+        "start_row": 367,
+        "row_count": 115,
+        "duration_nominal_s": 1.1500000000000001,
+        "start_nominal_s": 3.67,
+        "start_csv_s": 3.67,
+        "last_csv_s": 4.8100000000000005,
+        "controller_mode": "geom_load0.100"
+      },
+      {
+        "phase_id": 3,
+        "name": "hook_tip_cruise",
+        "start_row": 482,
+        "row_count": 620,
+        "duration_nominal_s": 6.19,
+        "start_nominal_s": 4.82,
+        "start_csv_s": 4.82,
+        "last_csv_s": 11.01,
+        "controller_mode": "geom_load0.100"
+      }
+    ],
+    "timing_mode": "grid_aligned",
+    "legacy_nominal_durations_s": [
+      1.0,
+      2.6666666666666665,
+      1.1428571428571428,
+      6.190000000000001
+    ],
+    "duration_changes_s": [
+      0.0,
+      0.0033333333333334103,
+      0.0071428571428573395,
+      -8.881784197001252e-16
+    ]
+  },
+  "planned_capture": {
+    "row": 367,
+    "t_csv_s": 3.67,
+    "t_nominal_s": 3.67,
+    "sampling_delay_s": 0.0,
+    "legacy_t_nominal_s": 3.6666666666666665,
+    "legacy_t_csv_s": 3.67,
+    "quad_position_enu_m": [
+      -0.04,
+      0.0010000000000000009,
+      0.638
+    ],
+    "quad_velocity_enu_mps": [
+      1.5,
+      0.0,
+      0.0
+    ],
+    "quad_acceleration_enu_mps2": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "yaw_enu_rad": 0.0,
+    "hook_position_enu_m": [
+      -0.04,
+      -0.03,
+      0.129
+    ],
+    "hook_velocity_enu_mps": [
+      1.5,
+      0.0,
+      0.0
+    ],
+    "hook_acceleration_enu_mps2": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload_hook_point_enu_m": [
+      -0.011,
+      0.0,
+      0.159
+    ],
+    "meaning": "Planned endpoint, not a measured physical impact state"
+  },
+  "diagnostics": {},
+  "limitations": [
+    "Planning reference only; actual contact/impact states are not reset or prescribed.",
+    "Success/failure branches are offline alternatives, not an implemented event detector or physical load model.",
+    "C5 continuity does not establish vehicle thrust/acceleration limits or grasp success.",
+    "Success branch still ends at nonzero cruise velocity; future stop/continuation policy is required.",
+    "Capture targets are preserved, but trajectory shape and pre-impact CoM state change; revalidate in MuJoCo.",
+    "Exact-boundary timing mode requires timestamp-aware consumers, not index-only legacy simulation code."
+  ],
+  "files": {
+    "hook_tip_reference.csv": {
+      "rows": 1102,
+      "sha256": "803c454f598e392d046fe221ad398164f9e7e058b7df6a781c34633fef81930d",
+      "round_trip_verified": true
+    },
+    "hook_tip_precontact_reference.csv": {
+      "rows": 368,
+      "sha256": "253377834cadb8b6314f58cec257b44978ef09cf68abb1b08b74a2fef0ac3fba",
+      "round_trip_verified": true
+    }
+  },
+  "analytic_boundary_states_planner_world": [
+    {
+      "t_s": 1.0,
+      "from_phase": "hook_tip_takeoff",
+      "to_phase": "hook_tip_approach",
+      "left": {
+        "hook_derivatives_0_to_5": [
+          [
+            -2.04,
+            -0.03,
+            0.129
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "cable_derivatives_0_to_3": [
+          [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.0
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.0
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.0
+          ]
+        ],
+        "quad_derivatives_0_to_3": [
+          [
+            -2.04,
+            0.0010000000000000009,
+            0.638
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "right": {
+        "hook_derivatives_0_to_5": [
+          [
+            -2.04,
+            -0.03,
+            0.129
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "cable_derivatives_0_to_3": [
+          [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.0
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.0
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.0
+          ]
+        ],
+        "quad_derivatives_0_to_3": [
+          [
+            -2.04,
+            0.0010000000000000009,
+            0.638
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "jump_norm_hook_0_to_5": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "jump_norm_quad_0_to_3": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "t_s": 3.67,
+      "from_phase": "hook_tip_approach",
+      "to_phase": "hook_tip_lift",
+      "left": {
+        "hook_derivatives_0_to_5": [
+          [
+            -0.04,
+            -0.03,
+            0.129
+          ],
+          [
+            1.5,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "cable_derivatives_0_to_3": [
+          [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.0
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.0
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.0
+          ]
+        ],
+        "quad_derivatives_0_to_3": [
+          [
+            -0.04,
+            0.0010000000000000009,
+            0.638
+          ],
+          [
+            1.5,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "right": {
+        "hook_derivatives_0_to_5": [
+          [
+            -0.04,
+            -0.03,
+            0.129
+          ],
+          [
+            1.5,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "cable_derivatives_0_to_3": [
+          [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.0
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.0
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.0
+          ]
+        ],
+        "quad_derivatives_0_to_3": [
+          [
+            -0.04,
+            0.0010000000000000009,
+            0.638
+          ],
+          [
+            1.5,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "jump_norm_hook_0_to_5": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "jump_norm_quad_0_to_3": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "t_s": 4.82,
+      "from_phase": "hook_tip_lift",
+      "to_phase": "hook_tip_cruise",
+      "left": {
+        "hook_derivatives_0_to_5": [
+          [
+            1.96,
+            -0.03,
+            0.491
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "cable_derivatives_0_to_3": [
+          [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.0
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.0
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.0
+          ]
+        ],
+        "quad_derivatives_0_to_3": [
+          [
+            1.96,
+            0.0010000000000000009,
+            1.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "right": {
+        "hook_derivatives_0_to_5": [
+          [
+            1.96,
+            -0.03,
+            0.491
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "cable_derivatives_0_to_3": [
+          [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.0
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.0
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.0
+          ]
+        ],
+        "quad_derivatives_0_to_3": [
+          [
+            1.96,
+            0.0010000000000000009,
+            1.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "jump_norm_hook_0_to_5": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "jump_norm_quad_0_to_3": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "derivatives": "Analytic Hook-tip 0..5; analytic normalized cable 0..3; analytic quad 0..3. jx/jy/jz are analytic CoM jerk."
+}

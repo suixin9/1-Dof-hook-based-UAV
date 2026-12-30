@@ -1,0 +1,77 @@
+{
+  "model": "A3-Extended consistent_mass_harder.xml",
+  "planned_contact_event_s": 4.2,
+  "X_speed_targets_mps": [
+    1.2,
+    1.3,
+    1.4
+  ],
+  "local_reference_window_s": [
+    3.95,
+    4.2,
+    4.55
+  ],
+  "fixed_event_X_position_m": -0.035637381431162525,
+  "contact_speed_gate": {
+    "passed": true,
+    "criterion": "For each seed, adjacent planned speeds produce at least 0.01 m/s distinct actual normal closing speeds, in a monotonic order, with the same first-contact geom pair",
+    "direction_is_prespecified": false,
+    "independent_geometry_match_required_for_causal_claim": true,
+    "separation": [
+      {
+        "seed_index": 0,
+        "actual_normal_closing_speed_adjacent_changes_mps": [
+          -0.014253691081178688,
+          -0.01577831922066214
+        ],
+        "first_contact_pair_identical": true,
+        "first_contact_time_span_ms": 3.49999999999806,
+        "hinge_angle_span_deg": 9.377175606042957
+      },
+      {
+        "seed_index": 1,
+        "actual_normal_closing_speed_adjacent_changes_mps": [
+          -0.01189725494042232,
+          -0.015899670363534235
+        ],
+        "first_contact_pair_identical": true,
+        "first_contact_time_span_ms": 2.9999999999983373,
+        "hinge_angle_span_deg": 10.399694257745812
+      },
+      {
+        "seed_index": 2,
+        "actual_normal_closing_speed_adjacent_changes_mps": [
+          -0.013126777564729686,
+          -0.01582371130397675
+        ],
+        "first_contact_pair_identical": true,
+        "first_contact_time_span_ms": 3.49999999999806,
+        "hinge_angle_span_deg": 10.084544192607973
+      }
+    ],
+    "failures": [],
+    "pilot_trials": 9
+  },
+  "full_0p5ms_runs": 9,
+  "force_replay_window_s": 0.2,
+  "end_time_s": 13.39,
+  "representative_0p25ms_runs": 4,
+  "representative_0p25ms_cases": [
+    {
+      "seed_index": 0,
+      "planned_x_speed_mps": 1.2
+    },
+    {
+      "seed_index": 0,
+      "planned_x_speed_mps": 1.3
+    },
+    {
+      "seed_index": 0,
+      "planned_x_speed_mps": 1.4
+    },
+    {
+      "seed_index": 2,
+      "planned_x_speed_mps": 1.3
+    }
+  ]
+}

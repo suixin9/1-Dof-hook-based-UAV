@@ -1,0 +1,8 @@
+{
+  "unshaped_approach_s": 4.8100000000000005,
+  "nominal_waypoint_axial_clearance_m": 0.09000000000000008,
+  "forward_error_limit_m": 0.02250000000000002,
+  "transverse_error_limit_m": 0.0024999999999999974,
+  "tip_speed_limit_mps": 0.03,
+  "timeout_s": 2.0
+}

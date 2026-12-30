@@ -1,0 +1,12 @@
+{
+  "/home/sx/PX4-Autopilot/Tools/sitl_gazebo/src/geo_mag_declination.cpp": "14589d54c8580b25289cd2e928e655e247eeb75f12054f7c709f3e7129679352",
+  "/home/sx/PX4-Autopilot/Tools/sitl_gazebo/src/gazebo_magnetometer_plugin.cpp": "1d5b30ca8849b21f340a46533c1642a6c1a0e61347ccba259ec08a3a6e6e4698",
+  "/home/sx/PX4-Autopilot/Tools/sitl_gazebo/include/gazebo_magnetometer_plugin.h": "b19d8065f029d1b98089b07233e16f24fa9a2bd04d58239afcd0335fb1bd2a7e",
+  "/home/sx/PX4-Autopilot/Tools/sitl_gazebo/models/iris/iris.sdf": "366bf1264ce86c0c65b837a5323410c7cd695b0ffa23cdd29e6c52f6315dc00e",
+  "/home/sx/PX4-Autopilot/Tools/sitl_gazebo/models/gps/gps.sdf": "ed28b2b88fb667218d2e9c360fac77bd7cd73b4c620a1bd4237b690ddb146a99",
+  "/home/sx/PX4-Autopilot/src/lib/ecl/geo_lookup/geo_magnetic_tables.hpp": "82c4ed436ca0e4719cbe9f9265a33394fb11139fecb2f7a0f8be743dafb8b575",
+  "/home/sx/PX4-Autopilot/src/lib/ecl/EKF/ekf_helper.cpp": "524ce64ff7c7754a9205d71a4efa8017b856c28dcad2a7cefddacbe45fe5ede9",
+  "/home/sx/PX4-Autopilot/src/lib/ecl/EKF/mag_control.cpp": "3d41b165d513365fb4ae1d4fc6e94de2dc5ef5df4478f1a036463f6e0ebc45ee",
+  "/home/sx/PX4-Autopilot/src/modules/ekf2/ekf2_params.c": "a418f37b7266dd8969a2ad9806538589b5f91761a1a86aafb7c1b6d13bcd7f3c",
+  "/home/sx/PX4-Autopilot/src/modules/simulator/simulator_mavlink.cpp": "843c1cb93c0046cc39c7d332015e52eec4f0db6c2000cfb24535e7b821196212"
+}

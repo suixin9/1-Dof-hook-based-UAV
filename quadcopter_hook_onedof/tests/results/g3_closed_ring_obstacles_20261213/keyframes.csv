@@ -1,0 +1,14 @@
+file,event,simulation_sample,simulation_time_s,nearest_video_frame,video_frame_time_s,video_frame_source_sample,video_frame_source_time_s,drone_screen_x_px,payload_screen_x_px
+keyframes/01_start.png,start,0,0.0000,0,0.0,0,0.0000,1782.55,613.83
+keyframes/02_bypass_cylinder_1.png,bypass_cylinder_1,1915,0.9575,57,0.95,1900,0.9500,1671.88,613.83
+keyframes/03_between_cylinders.png,between_cylinders,3338,1.6690,100,1.6666666666666667,3333,1.6665,1493.23,613.83
+keyframes/04_turn.png,turn,4874,2.4370,146,2.433333333333333,4867,2.4335,1314.67,613.83
+keyframes/05_bypass_cylinder_2.png,bypass_cylinder_2,6879,3.4395,206,3.433333333333333,6867,3.4335,1149.08,613.83
+keyframes/06_heading_alignment.png,heading_alignment,8576,4.2880,257,4.283333333333333,8567,4.2835,1039.84,613.83
+keyframes/07_aligned_entry.png,aligned_entry,9600,4.8000,288,4.8,9600,4.8000,930.64,613.83
+keyframes/08_approach_acceleration.png,approach_acceleration,10519,5.2595,316,5.266666666666667,10533,5.2665,825.55,613.83
+keyframes/09_dynamic_approach.png,dynamic_approach,11219,5.6095,337,5.616666666666666,11233,5.6165,720.41,613.83
+keyframes/10_first_hook_contact.png,first_hook_contact,12032,6.0160,361,6.016666666666667,12033,6.0165,587.50,613.83
+keyframes/11_hook_engaged.png,hook_engaged,13103,6.5515,393,6.55,13100,6.5500,441.03,553.27
+keyframes/12_load_lift_100mm.png,load_lift_100mm,14508,7.2540,435,7.25,14500,7.2500,294.45,278.73
+keyframes/13_lift_before_swing_back.png,lift_before_swing_back,15232,7.6160,457,7.616666666666666,15233,7.6165,259.14,180.73

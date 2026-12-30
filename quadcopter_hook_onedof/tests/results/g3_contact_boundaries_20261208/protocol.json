@@ -1,0 +1,51 @@
+{
+  "model": "G3",
+  "g3_sha256": "5441b02e76fc61dd766754fd297152c6b755feb0b69164852f57c7925d640709",
+  "approach_distance_m": 1.0,
+  "nominal_terminal_speed_mps": 1.5,
+  "nominal_approach_time_s": 1.33,
+  "dt_s": 0.0005,
+  "control_dt_s": 0.01,
+  "solref": [
+    0.005,
+    1.0
+  ],
+  "nominal_terminal_ax_mps2": [
+    -2.0,
+    -1.0,
+    0.0,
+    1.0,
+    2.0
+  ],
+  "terminal_ay_mps2": 0.0,
+  "terminal_az_mps2": 0.0,
+  "selected_archive_sha256": "f0473e11cda9ee03d9d2ede19fd7a676ed9b038344f933b9f3eac2d0df0793b6",
+  "A3_selection_rule": "First three ascending frozen trial numbers with successful CoM and first forward crossing outside the effective disk; use no force or trajectory metrics.",
+  "velocity_sign": "payload-facing unit normal dotted with carrier minus payload material-point velocity; positive means closing",
+  "impact_window_s": 0.02,
+  "bearing_window_s": 0.1,
+  "bearing_tip_depth_m": 0.012499999999999997,
+  "bearing_geom_pairs_from_fixture": [
+    [
+      6,
+      14
+    ],
+    [
+      6,
+      15
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      7,
+      15
+    ]
+  ],
+  "bearing_rule": "On 80% of a 100 ms window, depth reaches verified G3 static depth, a static supporting pair is geometrically touching, hook contact exists, and carrier vertical contact force is positive; box stays >1 mm above floor and mean vertical force >= half weight.",
+  "stability_reference_epsilon_per_s": 0.27400455,
+  "success_rule_source": "paper_final_grasping_20261208/protocol.json",
+  "reversal_screen": "Original actuator and approach screens; backward lift excursion >5 mm is flagged as unsuitable for use. Run all otherwise executable nominal diagnostics at the requested acceleration without changing lift duration or endpoints.",
+  "initial_reversal_gate": "Frozen actuator and approach checks, plus no backward excursion of >5 mm in lift reference"
+}

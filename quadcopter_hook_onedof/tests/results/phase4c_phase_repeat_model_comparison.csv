@@ -1,0 +1,8 @@
+auc,balanced_accuracy,brier,features,grouping,log_loss,model
+0.6524216524216524,0.5997150997150997,0.20790532542274884,nominal_wait_phase_deg,leave-one-repeat-out,0.5912948638874712,R0 commanded wait phase
+0.6210826210826211,0.5014245014245015,0.2146037912077039,contact_amplitude_deg,leave-one-repeat-out,0.61265731072841,R1 contact amplitude
+0.8205128205128205,0.6566951566951567,0.16141925730023537,contact_phase_deg,leave-one-repeat-out,0.48010178224003025,R2 realized contact phase
+0.8347578347578347,0.6951566951566952,0.15498959479580512,"contact_phase_deg, contact_amplitude_deg",leave-one-repeat-out,0.4536165146443625,R3 phase+amplitude
+0.8347578347578347,0.7150997150997151,0.15323464801484435,"contact_beta_rad, contact_dbeta_rad_s",leave-one-repeat-out,0.448847810830895,R4 beta+dbeta
+0.8803418803418803,0.7336182336182336,0.13421800892121144,"contact_vn_fixed_basis_mps, contact_vt_fixed_basis_mps, contact_amplitude_deg",leave-one-repeat-out,0.399948378875418,R5 vn+vt+amplitude
+0.8689458689458689,0.7336182336182336,0.13815836621687633,"contact_vn_fixed_basis_mps, contact_vt_fixed_basis_mps, contact_amplitude_deg, contact_phase_deg",leave-one-repeat-out,0.4076886521290103,R6 vn+vt+amplitude+phase

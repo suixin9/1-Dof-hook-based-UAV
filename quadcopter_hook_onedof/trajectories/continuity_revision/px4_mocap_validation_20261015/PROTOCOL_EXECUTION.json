@@ -1,0 +1,26 @@
+[
+  {
+    "variant": "ideal",
+    "completed": true,
+    "abort_reason": null,
+    "armed_at_exit": false
+  },
+  {
+    "variant": "rate_50hz",
+    "completed": true,
+    "abort_reason": null,
+    "armed_at_exit": false
+  },
+  {
+    "variant": "delay_30ms",
+    "completed": true,
+    "abort_reason": null,
+    "armed_at_exit": false
+  },
+  {
+    "variant": "noise_only",
+    "completed": true,
+    "abort_reason": null,
+    "armed_at_exit": false
+  }
+]

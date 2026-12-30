@@ -1,0 +1,22 @@
+{
+  "geometry": "G3 closed ring, 20 mm clear bore and 5 mm effective tip radius",
+  "ring_model_sha256": "d279357cb992f306dfcde3da11a53d98b65d4d95bcba8473be4e778aefce8f86",
+  "distances_m": [
+    1.2,
+    1.3,
+    1.4
+  ],
+  "mujoco_version": "2.1.5",
+  "initial_conditions": "First five frozen paper initial-state samples, with identical reference and no target noise or external disturbance",
+  "speed_mps": 1.0,
+  "ramp_time_s": 1.1,
+  "ramp_displacement_m": 0.55,
+  "ramp_velocity": "Seventh-degree time polynomial with Bernstein coefficients [0,0,0,0,v,v,v,v]",
+  "distance_definition": "Initial physical hook tip to the target plane, along its positive forward normal",
+  "cruise": "Maintain the prescribed forward speed through the target, then for at least 0.15 s past its planned crossing. Round lift start upward to a control tick.",
+  "lift": "Same three-second quintic PVA continuation and unchanged paper task success criterion",
+  "step_s": 0.0005,
+  "control_period_s": 0.01,
+  "sample_source": "tests/results/paper_final_grasping_20261208/paired_samples.csv",
+  "paired_samples_sha256": "2fea37119cda56115bc88ade174fc4e4dd08f376f3a5580208e56b463631f3b8"
+}

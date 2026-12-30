@@ -1,0 +1,19 @@
+{
+  "actual_flight": false,
+  "completed": true,
+  "abort_reason": null,
+  "requested_frequency_hz": 100,
+  "observed_mean_frequency_hz": 99.99700368543286,
+  "observed_median_frequency_hz": 99.9573581943043,
+  "max_publish_gap_s": 0.010417449999295059,
+  "execution_time_error_s": 0.0005402220002723723,
+  "position": null,
+  "velocity": null,
+  "virtual_contact_position_error": null,
+  "virtual_contact_velocity_error": null,
+  "modes": [
+    "AUTO.LAND",
+    "unknown"
+  ],
+  "acceleration_feedforward": false
+}

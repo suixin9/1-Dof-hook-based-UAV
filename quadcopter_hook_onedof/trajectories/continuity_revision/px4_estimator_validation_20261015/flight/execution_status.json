@@ -1,0 +1,132 @@
+{
+  "mode": "sitl",
+  "rate_hz": 100,
+  "actual_flight": true,
+  "completed": true,
+  "abort_reason": null,
+  "reference": {
+    "csv_sha256": "803c454f598e392d046fe221ad398164f9e7e058b7df6a781c34633fef81930d",
+    "source_rows": 1102,
+    "used_rows": 368,
+    "source_dt_min_s": 0.009999999999999787,
+    "source_dt_max_s": 0.010000000000000231,
+    "precontact_end_time_s": 3.67,
+    "virtual_contact_time_s": 3.67,
+    "virtual_contact_position_enu": [
+      2.0,
+      8.673617379884035e-19,
+      1.138
+    ],
+    "virtual_contact_velocity_enu": [
+      1.5,
+      0.0,
+      -1.9968041663407287e-28
+    ],
+    "duration_s": 5.37,
+    "xyz_min_m": [
+      -1.7763568394002505e-15,
+      -2.3418766925686896e-17,
+      1.0
+    ],
+    "xyz_max_m": [
+      3.3500000000000005,
+      2.862293735361732e-17,
+      1.138
+    ],
+    "peak_speed_mps": 1.5000000000000002,
+    "peak_acceleration_mps2": 1.7578125000000004,
+    "peak_jerk_mps3": 14.942812499999999,
+    "boundary_jump_max_pvaj": [
+      0.0,
+      2.220446049250313e-16,
+      2.220446049250313e-16,
+      1.776356839400434e-15
+    ],
+    "stopping_displacement_enu": [
+      1.3500000000000005,
+      0.0,
+      0.0
+    ],
+    "interpolation": "septic Hermite p/v/a/j when available, quintic p/v/a otherwise; velocity is derivative of interpolated position",
+    "limits_kind": "explicit SITL experiment envelope, not measured real-UAV capability",
+    "acceleration_feedforward": true,
+    "acceleration_feedforward_axes": "xy"
+  },
+  "virtual_contact_kind": "planned virtual marker, not actual contact",
+  "sitl_identity": {
+    "ros_master_uri": "http://127.0.0.1:11411",
+    "gazebo_master_uri": "http://127.0.0.1:11346",
+    "fcu_url": "udp://:14540@127.0.0.1:14580",
+    "px4_version": "v1.12.0",
+    "processes": {
+      "px4": {
+        "pid": 59954,
+        "start_ticks": "735183",
+        "executable": "/home/sx/PX4-Autopilot/build/px4_sitl_default/bin/px4"
+      },
+      "gazebo": {
+        "pid": 59953,
+        "start_ticks": "735182",
+        "executable": "/usr/bin/gzserver-11.15.1"
+      },
+      "mavros": {
+        "pid": 60518,
+        "start_ticks": "735449",
+        "executable": "/opt/ros/noetic/lib/mavros/mavros_node"
+      }
+    },
+    "px4_work_dir": "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_estimator_validation_20261015/sitl_instance/rootfs",
+    "world": "/home/sx/PX4-Autopilot/Tools/sitl_gazebo/worlds/empty.world",
+    "model": "/home/sx/PX4-Autopilot/Tools/sitl_gazebo/models/iris/iris.sdf",
+    "source_hashes": {
+      "/home/sx/PX4-Autopilot/build/px4_sitl_default/bin/px4": "84ce6e4338f9bf082cedfdff9d925547e20ab36807fb57e7040bd2df74576eaf",
+      "/home/sx/PX4-Autopilot/Tools/sitl_gazebo/worlds/empty.world": "26fa1651862737227d1fcaf3ac4808d06609c74debe733ad313fd93c7a29134b",
+      "/home/sx/PX4-Autopilot/Tools/sitl_gazebo/models/iris/iris.sdf": "366bf1264ce86c0c65b837a5323410c7cd695b0ffa23cdd29e6c52f6315dc00e"
+    },
+    "no_capture_objects": true,
+    "output_root": "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_estimator_validation_20261015/sitl_instance",
+    "parameters_changed": false,
+    "diagnostic_environment": {
+      "PX4_HOME_LAT": null,
+      "PX4_HOME_LON": null,
+      "PX4_HOME_ALT": null,
+      "PX4_SIM_SPEED_FACTOR": null
+    },
+    "diagnostic_logger": {
+      "path": "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/px4_estimator_validation_20261015/sitl_instance/rootfs/etc/logging/logger_topics.txt",
+      "sha256": "002eb0b62b277a6004473be78f19ca90b55c16d9c5030a8ea204b297625ecb61"
+    }
+  },
+  "estimator_observation_hover": {
+    "requested_s": 30.0,
+    "duration_wall_s": 30.000084766000327,
+    "ros_start_s": 97.56,
+    "ros_end_s": 127.532,
+    "samples": 3000,
+    "note": "Fixed original C5 start; truth only recorded externally, never used for control"
+  },
+  "initial_steady_confirmation": {
+    "wait_s": 14.905036322000342,
+    "sustained_s": 2.008717097999579,
+    "fresh_samples": 61,
+    "position_error_enu": [
+      0.02789219841361046,
+      0.009687933139503002,
+      0.008663058280944824
+    ],
+    "velocity_error_enu": [
+      -0.028763120993971825,
+      -0.007525335531681776,
+      -0.01129916775971651
+    ],
+    "pose_stamp": 142.411901944,
+    "velocity_stamp": 142.411901944,
+    "position_tolerance_m": 0.04,
+    "velocity_tolerance_mps": 0.05,
+    "required_duration_s": 2.0
+  },
+  "trajectory_epoch_ros": 142.424,
+  "execution_time_error_s": 0.000820375999755818,
+  "landing_mode": "AUTO.LAND",
+  "armed_at_exit": false
+}

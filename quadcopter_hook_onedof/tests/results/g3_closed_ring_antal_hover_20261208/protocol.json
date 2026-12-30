@@ -1,0 +1,36 @@
+{
+  "distance_m": 1.4,
+  "ring_effective_radius_m": 0.004999999999999995,
+  "physics_step_s": 0.0005,
+  "control_period_s": 0.01,
+  "mujoco_version": "2.1.5",
+  "hover_trial_count_per_method": 50,
+  "hover_pairing": "All 50 frozen initial perturbations, plus a separate unperturbed trial per planner",
+  "target_estimate_noise": null,
+  "external_force": null,
+  "hover_shaping": {
+    "weights": [
+      0.2819843433284841,
+      0.49807527350378533,
+      0.21994038316773043
+    ],
+    "delays_s": [
+      0.0,
+      0.664469670952851,
+      1.328939341905702
+    ],
+    "static_vertical_reference_correction_m": 0.0022890000000000007,
+    "rigid_hook_natural_frequency_rad_per_s": 4.731666134082739,
+    "damping_ratio": 0.039518317585974023
+  },
+  "lift_endpoint_source": "tests/results/g3_closed_ring_cruise_short_v1_repeat_20261208/reference/1.4m_01_com_commands.npz",
+  "unchanged_code_sha256": {
+    "ctrl/GeomControl.py": "e0ddd725eea80fbe5e14bd6846041f34a963f51dcc1a8a6573db69cf6b8dd14f",
+    "ctrl/RobustGeomControl.py": "7ea6f29963d202a5d1e97096be96d637029fffb6ed8c58670af503f85a2e4dab",
+    "tests/run_paper_final_grasping.py": "3111e5b01ce308898bc62db16e5268859077b9f254f3e81c8b0ac40ada9139a7",
+    "tests/export_paper_final_grasping.py": "15602dd62f4494295b44a6b964bfc728af14407eb7fcc3b6d144f42502fe717e",
+    "tests/run_hook_aperture_validation.py": "d11268741ab994f5bef75ee6eafccaa68b661e92c9aa0d86839b662875f417ab",
+    "planning/phase1_trajectory.py": "46cad2d6aeb058afb5e93eb9e06ac4003b958ef7430450a2768db04a9bca0717"
+  },
+  "paired_samples_sha256": "a86d19875bf8b8fee3e10013f202ccee73357c1660c666593d458a777fb62db3"
+}

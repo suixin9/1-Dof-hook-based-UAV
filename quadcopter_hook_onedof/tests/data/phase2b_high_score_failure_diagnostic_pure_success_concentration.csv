@@ -1,0 +1,8 @@
+metric,observed,null_mean,null_std,permutation_p
+mean_nearest_pure_success_distance_4d_z,1.0112107808308197,1.2227737262954634,0.13032404824147678,0.05069493050694931
+pure_success_fraction_among_1nn,0.23529411764705882,0.17939411764705882,0.1087101388131648,0.37276272372762725
+pure_success_fraction_among_3nn,0.3137254901960784,0.17912941176470587,0.0644865393100188,0.037196280371962806
+pure_success_fraction_among_5nn,0.36470588235294116,0.17921058823529412,0.050825876855374374,0.0018998100189981002
+nearest_neighbor_category_pure_success,4,nan,nan,nan
+nearest_neighbor_category_mixed,8,nan,nan,nan
+nearest_neighbor_category_pure_failure,5,nan,nan,nan

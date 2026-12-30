@@ -1,0 +1,7 @@
+condition,success_n,trials_n,method,success_rate_pct
+clean,50,50,CoM with hovering,100.0
+clean,21,50,CoM without hovering,42.0
+clean,50,50,Hook tip without hovering,100.0
+noisy,36,50,CoM with hovering,72.0
+noisy,18,50,CoM without hovering,36.0
+noisy,50,50,Hook tip without hovering,100.0

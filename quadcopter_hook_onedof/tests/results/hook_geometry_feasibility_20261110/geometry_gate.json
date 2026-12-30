@@ -1,0 +1,11 @@
+{
+  "geometry_passed": true,
+  "entry_channel_min_gap_mm": 0.09999999995775888,
+  "entry_channel_checks": 385,
+  "entry_channel_max_position_correction_mm": 2.2394206793610514,
+  "entry_channel_nonhook_penetration_count": 0,
+  "candidate_initial_min_gaps_mm": {
+    "A": 0.6777571293145688,
+    "B": 0.4345053005341166
+  }
+}

@@ -1,0 +1,573 @@
+{
+  "first_contact": {
+    "detected_time_s": 3.667999999999707,
+    "solver_geometry_time_s": 3.666999999999707,
+    "timestamp_resolution_s": 0.001,
+    "pre": {
+      "time": 3.666999999999707,
+      "hook_tip_pos": [
+        -0.030634401382796186,
+        -0.029978129316404024,
+        0.12624696128236612
+      ],
+      "hook_tip_vel": [
+        1.5095621942706579,
+        -1.6839109741122665e-06,
+        0.0009992816743312506
+      ],
+      "payload_hook_pos": [
+        -0.010999787899352832,
+        -8.759427693867383e-06,
+        0.2088254171061572
+      ],
+      "payload_hook_vel": [
+        3.667683619874589e-17,
+        2.2040231288753225e-16,
+        1.5192199375523925e-15
+      ],
+      "rel_vel": [
+        1.5095621942706579,
+        -1.6839109743326687e-06,
+        0.0009992816743297315
+      ],
+      "hook_tip_payload_frame": [
+        0.029953724819205246,
+        -0.01965835922392953,
+        -0.08257848282991538
+      ],
+      "R_payload_hook": [
+        [
+          0.0007963267107333194,
+          0.999999682930891,
+          1.373768660587225e-06
+        ],
+        [
+          -0.9999996829318347,
+          0.0007963267107324312,
+          1.0939689432240331e-09
+        ],
+        [
+          -8.243261115207807e-17,
+          -1.3737690961656064e-06,
+          0.9999999999990563
+        ]
+      ],
+      "alpha": -0.0015700909599830832,
+      "dalpha": 0.006214441805494624,
+      "quad_pos": [
+        -0.03429843781777726,
+        0.0010223756912326038,
+        0.635233742570698
+      ],
+      "quad_vel": [
+        1.4950294246924039,
+        -1.9560309185060667e-06,
+        0.0008946813913033731
+      ],
+      "quad_quat_wxyz": [
+        0.9999960402266753,
+        -4.957843693956511e-07,
+        -0.0028141660788346128,
+        -6.811433489137771e-08
+      ],
+      "quad_body_omega": [
+        5.393152811966866e-07,
+        -0.03476682773540685,
+        -5.93744125549726e-07
+      ]
+    },
+    "post": {
+      "time": 3.667999999999707,
+      "hook_tip_pos": [
+        -0.029305936573133174,
+        -0.029977194477843763,
+        0.1262469831304022
+      ],
+      "hook_tip_vel": [
+        1.3284646206338997,
+        0.0009348810744048228,
+        4.908166670331599e-05
+      ],
+      "payload_hook_pos": [
+        -0.010999061429446075,
+        -8.783911906669146e-06,
+        0.20882535641318087
+      ],
+      "payload_hook_vel": [
+        0.0007264699463702194,
+        -2.4484214080596927e-05,
+        -6.069354964318858e-05
+      ],
+      "rel_vel": [
+        1.3277381506875294,
+        0.0009593652884854198,
+        0.00010977521634650457
+      ],
+      "hook_tip_payload_frame": [
+        0.02995383045491134,
+        -0.018330398932483536,
+        -0.08257844488399795
+      ],
+      "R_payload_hook": [
+        [
+          0.0007963269745500656,
+          0.9999996829233927,
+          4.057554330095869e-06
+        ],
+        [
+          -0.9999996829316203,
+          0.0007963269749193258,
+          -8.94021766929892e-08
+        ],
+        [
+          -9.263328831090664e-08,
+          -4.057481850208807e-06,
+          0.9999999999917641
+        ]
+      ],
+      "alpha": -0.0012087397527817253,
+      "dalpha": 0.36135120720135777,
+      "quad_pos": [
+        -0.032803465426046265,
+        0.0010223840134694331,
+        0.6352349922477738
+      ],
+      "quad_vel": [
+        1.494972391730993,
+        8.322236829300724e-06,
+        0.0012496770758530392
+      ],
+      "quad_quat_wxyz": [
+        0.9999959919154746,
+        4.148085906686347e-07,
+        -0.0028312811198385125,
+        -1.8552099233617693e-07
+      ],
+      "quad_body_omega": [
+        0.0018205201887240533,
+        -0.03423021813712856,
+        -0.00023995448205451654
+      ]
+    },
+    "contact": {
+      "time": 3.667999999999707,
+      "point_world": [
+        -0.027232983936451502,
+        0.001224066635890143,
+        0.19228637885834005
+      ],
+      "normal_world": [
+        0.8452003792136895,
+        -0.2698494053233242,
+        -0.46132159869627143
+      ],
+      "distance": -0.0007900217240480872,
+      "payload_hook_pos_world": [
+        -0.010999787899352832,
+        -8.759427693867383e-06,
+        0.2088254171061572
+      ],
+      "geom1": "geom4",
+      "geom2": "geom15",
+      "body1": "hook0",
+      "body2": "hook1",
+      "kind": "hook_hook"
+    },
+    "relative_velocity_normal_mps": 1.275422003227035,
+    "relative_velocity_tangent_mps": -0.001544949286773875,
+    "relative_velocity_tangent_magnitude_mps": 0.8075133005853722,
+    "tangent_world": [
+      -0.0006876238320997901,
+      0.8626216914644356,
+      -0.5058491322405346
+    ],
+    "reference_time_s": 3.66,
+    "reference_position": [
+      -0.05499999639161156,
+      0.0009999999999999974,
+      0.638
+    ],
+    "reference_velocity": [
+      1.4999985620608722,
+      0.0,
+      1.0192150290333604e-14
+    ],
+    "reference_acceleration": [
+      0.000428684471143785,
+      0.0,
+      -7.099758686477225e-12
+    ],
+    "controller_command": [
+      5.9492220287737805,
+      3.8272668501751055e-05,
+      0.0007419487967837389,
+      6.848160904587782e-08
+    ],
+    "actuator_force": [
+      5.9492220287737805,
+      3.8272668501751055e-05,
+      0.0007419487967837389,
+      6.848160904587782e-08
+    ],
+    "contact_force_world_on_hook": [
+      -0.21814388685877611,
+      0.00733728147427934,
+      0.21337076320905507
+    ],
+    "contact_pairs": [
+      {
+        "geom_ids": [
+          3,
+          15
+        ],
+        "point_world": [
+          -0.027235987479342857,
+          0.0005016760989348658,
+          0.19270357022281595
+        ],
+        "force_world_on_hook": [
+          -0.09763774683619879,
+          -0.006771215527693458,
+          0.10083399106848223
+        ],
+        "wrench_contact_frame": [
+          0.1352707330910485,
+          0.021944922676140354,
+          -0.03109215109186587,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "distance_m": -0.0006400009581643239
+      },
+      {
+        "geom_ids": [
+          4,
+          15
+        ],
+        "point_world": [
+          -0.027232983936451502,
+          0.001224066635890143,
+          0.19228637885834005
+        ],
+        "force_world_on_hook": [
+          -0.12050614002257733,
+          0.014108497001972798,
+          0.11253677214057285
+        ],
+        "wrench_contact_frame": [
+          0.15757464840665567,
+          0.029507584653342363,
+          -0.04104676822917466,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "distance_m": -0.0007900217240480872
+      }
+    ],
+    "first_step_impulse_world_ns": [
+      -0.00021814388685877613,
+      7.33728147427934e-06,
+      0.00021337076320905506
+    ]
+  },
+  "capture": {
+    "outcome": "transient_escape",
+    "phase2_contact_outcome": "transient_escape",
+    "observation_start_s": 3.667999999999707,
+    "observation_duration_s": 2.0,
+    "geometry_window_duration_s": 0.6,
+    "geometric_contact_fraction": 0.8780609695152424,
+    "required_geometric_contact_fraction": 0.8,
+    "lock_ever_entered_early": true,
+    "lock_held_at_early_window_end": true,
+    "terminal_contact_window_s": 0.5,
+    "terminal_contact_fraction": 0.0,
+    "held_at_end": false,
+    "contact_break_count_after_first": 3,
+    "contact_reentry_count_after_first": 2,
+    "continuous_contact_entire_observation": false,
+    "first_contact_episode_s": 0.054,
+    "longest_contact_episode_s": 1.668,
+    "longest_geometric_lock_episode_s": 1.712,
+    "contact_episodes": [
+      {
+        "start_s": 3.667999999999707,
+        "end_s": 3.720999999999701,
+        "samples": 54,
+        "duration_s": 0.054
+      },
+      {
+        "start_s": 3.749999999999698,
+        "end_s": 3.7839999999996943,
+        "samples": 35,
+        "duration_s": 0.035
+      },
+      {
+        "start_s": 3.82399999999969,
+        "end_s": 5.491000000000168,
+        "samples": 1668,
+        "duration_s": 1.668
+      }
+    ],
+    "lock_episodes": [
+      {
+        "start_s": 3.7809999999996946,
+        "end_s": 5.492000000000169,
+        "samples": 1712,
+        "duration_s": 1.712
+      },
+      {
+        "start_s": 5.835000000000283,
+        "end_s": 5.838000000000284,
+        "samples": 4,
+        "duration_s": 0.004
+      }
+    ],
+    "early_lock_episodes": [
+      {
+        "start_s": 3.7809999999996946,
+        "end_s": 4.26799999999976,
+        "samples": 488,
+        "duration_s": 0.488
+      }
+    ],
+    "allows_breaks_and_recontacts": true
+  },
+  "metrics": {
+    "position_rmse_xyz_m": [
+      0.0295952995610213,
+      0.0010891816132125734,
+      0.1164046997018365
+    ],
+    "position_rms_norm_m": 0.120112955943012,
+    "max_position_error_m": 0.18768712068626747,
+    "velocity_rmse_xyz_mps": [
+      0.0954235198630045,
+      0.00195466315358895,
+      0.05578469028385021
+    ],
+    "max_velocity_error_mps": 0.36849288613553777,
+    "thrust_peak_n": 8.94660708205724,
+    "unclipped_thrust_peak_n": 8.94660708205724,
+    "saturation_fraction_per_actuator": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "saturation_seconds_per_actuator": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "saturation_any": false,
+    "first_contact_delay_s": -0.0020000000002928786,
+    "immediate": {
+      "start_s": 3.667999999999707,
+      "duration_s": 0.05,
+      "alpha_peak_rad": 0.14456633866107155,
+      "alpha_signed_peak_rad": 0.14456633866107155,
+      "alpha_peak_time_after_contact_s": 0.04999999999999449,
+      "dalpha_peak_radps": 3.334469710683297,
+      "contact_force_peak_n": 0.8628917834672094,
+      "contact_force_magnitudes_peak_n": 0.9428355975579845,
+      "contact_impulse_vector_ns": [
+        -0.0019589790063233234,
+        0.0018145847547661367,
+        0.01446467098554211
+      ],
+      "contact_impulse_vector_norm_ns": 0.01470907962108537,
+      "contact_impulse_magnitude_integral_ns": 0.015323511737640232,
+      "reference_velocity_abs_peak_xyz_mps": [
+        1.5009816918767316,
+        0.0,
+        3.719763027642983e-05
+      ],
+      "reference_acceleration_abs_peak_xyz_mps2": [
+        0.07097472136040904,
+        0.0,
+        0.004481190746935701
+      ],
+      "actual_velocity_abs_peak_xyz_mps": [
+        1.494972391730993,
+        0.0021512586031027948,
+        0.08954174248342713
+      ],
+      "position_rms_norm_m": 0.0203910002845248,
+      "thrust_peak_n": 6.921717041216828,
+      "saturation_fraction_per_actuator": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "early_lift": {
+      "start_s": 3.717999999999707,
+      "duration_s": 0.5499999999999999,
+      "alpha_peak_rad": 0.5073858184135853,
+      "alpha_signed_peak_rad": 0.5073858184135853,
+      "alpha_peak_time_after_contact_s": 0.3569999999999718,
+      "dalpha_peak_radps": 3.237017469478907,
+      "contact_force_peak_n": 3.488882113351535,
+      "contact_force_magnitudes_peak_n": 3.8345078565905073,
+      "contact_impulse_vector_ns": [
+        -0.2760538362412018,
+        0.0002084503946049106,
+        -0.5219982520874122
+      ],
+      "contact_impulse_vector_norm_ns": 0.590498043296813,
+      "contact_impulse_magnitude_integral_ns": 0.593399606965332,
+      "reference_velocity_abs_peak_xyz_mps": [
+        1.918133350986999,
+        0.0,
+        0.8314179573650917
+      ],
+      "reference_acceleration_abs_peak_xyz_mps2": [
+        1.2680017783282345,
+        0.0,
+        3.029664171807279
+      ],
+      "actual_velocity_abs_peak_xyz_mps": [
+        1.747372561563593,
+        0.0028165004096243965,
+        0.8798358801108815
+      ],
+      "position_rms_norm_m": 0.03753555895915279,
+      "thrust_peak_n": 8.94660708205724,
+      "saturation_fraction_per_actuator": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "late_lift": {
+      "start_s": 4.267999999999707,
+      "duration_s": 1.4,
+      "alpha_peak_rad": 0.9304537050799071,
+      "alpha_signed_peak_rad": -0.9304537050799071,
+      "alpha_peak_time_after_contact_s": 1.4710000000003438,
+      "dalpha_peak_radps": 4.668335490899329,
+      "contact_force_peak_n": 2.565621202079928,
+      "contact_force_magnitudes_peak_n": 4.946319824702743,
+      "contact_impulse_vector_ns": [
+        0.6996960262407572,
+        0.00023129062908817377,
+        -1.0776852018144651
+      ],
+      "contact_impulse_vector_norm_ns": 1.2849046567128417,
+      "contact_impulse_magnitude_integral_ns": 1.447462326589446,
+      "reference_velocity_abs_peak_xyz_mps": [
+        1.9230728895959794,
+        3.2997457423472236e-18,
+        0.8284333615476577
+      ],
+      "reference_acceleration_abs_peak_xyz_mps2": [
+        4.700645427696166,
+        4.927095561875868e-18,
+        2.9597543357961666
+      ],
+      "actual_velocity_abs_peak_xyz_mps": [
+        1.8600167591318049,
+        0.0015821050090338996,
+        0.8630608557330202
+      ],
+      "position_rms_norm_m": 0.04651199054662484,
+      "thrust_peak_n": 8.248140370314564,
+      "saturation_fraction_per_actuator": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "post_contact": {
+      "start_s": 3.667999999999707,
+      "duration_s": 2,
+      "alpha_peak_rad": 0.9304537050799071,
+      "alpha_signed_peak_rad": -0.9304537050799071,
+      "alpha_peak_time_after_contact_s": 1.4710000000003438,
+      "dalpha_peak_radps": 4.668335490899329,
+      "contact_force_peak_n": 3.488882113351535,
+      "contact_force_magnitudes_peak_n": 4.946319824702743,
+      "contact_impulse_vector_ns": [
+        0.422133139864577,
+        0.0022528180069864828,
+        -1.5841999257350508
+      ],
+      "contact_impulse_vector_norm_ns": 1.6394788402598672,
+      "contact_impulse_magnitude_integral_ns": 2.0550716642463867,
+      "reference_velocity_abs_peak_xyz_mps": [
+        1.9230728895959794,
+        3.2997457423472236e-18,
+        0.8314179573650917
+      ],
+      "reference_acceleration_abs_peak_xyz_mps2": [
+        4.700645427696166,
+        4.927095561875868e-18,
+        3.029664171807279
+      ],
+      "actual_velocity_abs_peak_xyz_mps": [
+        1.8600167591318049,
+        0.0028165004096243965,
+        0.8798358801108815
+      ],
+      "position_rms_norm_m": 0.04370806997439806,
+      "thrust_peak_n": 8.94660708205724,
+      "saturation_fraction_per_actuator": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "planned_contact_time_s": 3.67,
+  "scheduled_mass_switch_time_s": 3.671,
+  "solver_dt_s": 0.001,
+  "actuator_ctrlrange": [
+    [
+      0.0,
+      20.0
+    ],
+    [
+      -0.3,
+      0.3
+    ],
+    [
+      -0.3,
+      0.3
+    ],
+    [
+      -0.3,
+      0.3
+    ]
+  ],
+  "wall_seconds": 1.5678199190006126,
+  "trial_id": "v1.5_r07_c5_late_lift_ablation",
+  "pair_id": "v1.5_r07",
+  "method": "c5_late_lift_ablation",
+  "target_speed_mps": 1.5,
+  "repeat": 7,
+  "random_seed": 20260714,
+  "perturbation": {
+    "drone_pos": [
+      -0.0027465646247792283,
+      0.005752757851763346,
+      -0.0037636243708536864
+    ],
+    "drone_vel": [
+      0.0012906489102254975,
+      0.0026526062758093286,
+      0.00890712974118453
+    ],
+    "theta": -0.006441469514804558,
+    "alpha": 0.008934099110322218
+  },
+  "trace_file": "/home/sx/quadrotor-hook-1DoF/quadcopter_hook_onedof/trajectories/continuity_revision/stage1_revalidation_20261014/trials/v1.5_r07_c5_late_lift_ablation.npz",
+  "trace_sha256": "38ee9b932dba962f969ffecce6b345c5e989c6da7272c829f98468727297d72c"
+}
